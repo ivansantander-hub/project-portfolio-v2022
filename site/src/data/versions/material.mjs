@@ -192,8 +192,8 @@ const STYLE = `<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@
   --e2:0 1px 3px rgba(0,0,0,.2),0 1px 2px rgba(0,0,0,.12);--e4:0 2px 4px rgba(0,0,0,.2),0 3px 10px rgba(0,0,0,.14);
   --font:"Roboto","Helvetica Neue",Arial,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:var(--font);color:var(--ink);background:var(--bg);line-height:1.6}
-.mdapp{max-width:900px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative;overflow:hidden}
+body{font-family:var(--font);color:var(--ink);background:var(--bg);line-height:1.6;overflow-x:hidden}
+.mdapp{max-width:900px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative}
 a{color:var(--primary)}
 .ripple{position:relative;overflow:hidden}
 .ink{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:ripple .6s ease-out;pointer-events:none}
@@ -209,7 +209,7 @@ a{color:var(--primary)}
 .burger::before{top:-5px}.burger::after{top:5px}
 
 /* pestañas */
-.tabs{position:sticky;top:56px;z-index:19;display:flex;background:var(--primary);box-shadow:0 2px 5px rgba(0,0,0,.2);position:relative}
+.tabs{position:sticky;top:56px;z-index:19;display:flex;background:var(--primary);box-shadow:0 2px 5px rgba(0,0,0,.2)}
 .tab{flex:1;background:none;border:0;color:rgba(255,255,255,.72);font-family:var(--font);font-size:13px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;padding:14px 6px;cursor:pointer;white-space:nowrap}
 .tab.on{color:#fff}
 .inkbar{position:absolute;bottom:0;left:0;height:3px;background:var(--accent);transition:transform .25s cubic-bezier(.4,0,.2,1),width .25s cubic-bezier(.4,0,.2,1)}
