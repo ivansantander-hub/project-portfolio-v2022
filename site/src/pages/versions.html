@@ -20,6 +20,14 @@ title: Versions
   .v-intro p{color:#9a9a9a;margin-top:12px;font-size:.9rem;line-height:1.5}
   .v-list{display:flex;flex-direction:column}
 
+  /* ── Encabezado de cada grupo (Diseño web / Sistemas operativos) ── */
+  .v-grouph{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;
+    padding:40px 28px 14px;border-top:1px solid #1c1c22;background:#0b0b0d;color:#f2f2f2}
+  .v-grouph:first-child{border-top:0;padding-top:8px}
+  .v-grouph h2{font-family:var(--vfont);font-weight:800;font-size:clamp(1.3rem,3.4vw,1.9rem);
+    text-transform:uppercase;letter-spacing:-.015em;line-height:1}
+  .v-grouph .cnt{font-family:var(--vmono);font-size:.74rem;color:#6a6a6a;letter-spacing:.04em}
+
   .band{display:grid;grid-template-columns:72px 1fr auto 26px;align-items:center;gap:22px;
     padding:30px 28px;min-height:132px;text-decoration:none;position:relative;overflow:hidden;
     transition:filter .3s ease}
@@ -127,31 +135,36 @@ title: Versions
 
   <div class="v-intro">
     <h1>Versions</h1>
-    <p>El mismo portafolio, una versión por cada estilo de diseño de la historia de la interfaz. Cada franja ya está en su propia estética; entra para la versión completa.</p>
+    <p>El mismo portafolio, una versión por cada estilo de la historia de la interfaz, en dos familias: las tendencias del <strong>diseño web</strong> y las estéticas nacidas en un <strong>sistema operativo</strong>. Cada franja ya está en su propia estética; entra para la versión completa.</p>
   </div>
 
   <nav class="v-list" aria-label="Versiones por estilo">
+
+    <div class="v-grouph"><h2>Diseño web</h2><span class="cnt">14 estilos · 1991–2022</span></div>
     <a class="band band--web1" href="/versions/web-1991/"><span class="num">01</span><span class="name">Web temprana</span><span class="year">1991</span><span class="arr">→</span></a>
     <a class="band band--geo" href="/versions/geocities/"><span class="num">02</span><span class="name">Web amateur</span><span class="year">1994</span><span class="arr">→</span></a>
-    <a class="band band--aqua" href="/versions/aqua/"><span class="num">03</span><span class="name">Aqua</span><span class="year">2000</span><span class="arr">→</span></a>
-    <a class="band band--winxp" href="/versions/windows-xp/"><span class="num">04</span><span class="name">Windows XP</span><span class="year">2001</span><span class="arr">→</span></a>
-    <a class="band band--web2" href="/versions/web-2-0/"><span class="num">05</span><span class="name">Web 2.0 Gloss</span><span class="year">2004</span><span class="arr">→</span></a>
-    <a class="band band--aero" href="/versions/frutiger-aero/"><span class="num">06</span><span class="name">Frutiger Aero</span><span class="year">2006</span><span class="arr">→</span></a>
-    <a class="band band--skeuo" href="/versions/skeuomorphism/"><span class="num">07</span><span class="name">Esqueumorfismo</span><span class="year">2007</span><span class="arr">→</span></a>
-    <a class="band band--metro" href="/versions/metro/"><span class="num">08</span><span class="name">Metro</span><span class="year">2010</span><span class="arr">→</span></a>
-    <a class="band band--flat" href="/versions/flat/"><span class="num">09</span><span class="name">Flat Design</span><span class="year">2013</span><span class="arr">→</span></a>
-    <a class="band band--material" href="/versions/material/"><span class="num">10</span><span class="name">Material</span><span class="year">2014</span><span class="arr">→</span></a>
-    <a class="band band--brutal" href="/versions/brutalism/"><span class="num">11</span><span class="name">Brutalismo</span><span class="year">2014</span><span class="arr">→</span></a>
-    <a class="band band--min" href="/versions/minimalism/"><span class="num">12</span><span class="name">Minimalismo</span><span class="year">2015</span><span class="arr">→</span></a>
-    <a class="band band--neu" href="/versions/neumorphism/"><span class="num">13</span><span class="name">Neumorfismo</span><span class="year">2019</span><span class="arr">→</span></a>
-    <a class="band band--glass" href="/versions/glassmorphism/"><span class="num">14</span><span class="name">Glassmorphism</span><span class="year">2020</span><span class="arr">→</span></a>
-    <a class="band band--nbrut" href="/versions/neubrutalism/"><span class="num">15</span><span class="name">Neubrutalismo</span><span class="year">≈2021</span><span class="arr">→</span></a>
-    <a class="band band--aurora" href="/versions/aurora/"><span class="num">16</span><span class="name">Aurora / Mesh</span><span class="year">≈2021</span><span class="arr">→</span></a>
-    <a class="band band--clay" href="/versions/claymorphism/"><span class="num">17</span><span class="name">Claymorphism</span><span class="year">2022</span><span class="arr">→</span></a>
-    <a class="band band--bento" href="/versions/bento/"><span class="num">18</span><span class="name">Bento Grid</span><span class="year">≈2022</span><span class="arr">→</span></a>
-    <a class="band band--y2k" href="/versions/y2k/"><span class="num">19</span><span class="name">Revival Y2K</span><span class="year">≈2022</span><span class="arr">→</span></a>
-    <a class="band band--ai" href="/versions/ai-spatial/"><span class="num">20</span><span class="name">IA / Espacial</span><span class="year">2023</span><span class="arr">→</span></a>
+    <a class="band band--web2" href="/versions/web-2-0/"><span class="num">03</span><span class="name">Web 2.0 Gloss</span><span class="year">2004</span><span class="arr">→</span></a>
+    <a class="band band--flat" href="/versions/flat/"><span class="num">04</span><span class="name">Flat Design</span><span class="year">2013</span><span class="arr">→</span></a>
+    <a class="band band--material" href="/versions/material/"><span class="num">05</span><span class="name">Material</span><span class="year">2014</span><span class="arr">→</span></a>
+    <a class="band band--brutal" href="/versions/brutalism/"><span class="num">06</span><span class="name">Brutalismo</span><span class="year">2014</span><span class="arr">→</span></a>
+    <a class="band band--min" href="/versions/minimalism/"><span class="num">07</span><span class="name">Minimalismo</span><span class="year">2015</span><span class="arr">→</span></a>
+    <a class="band band--neu" href="/versions/neumorphism/"><span class="num">08</span><span class="name">Neumorfismo</span><span class="year">2019</span><span class="arr">→</span></a>
+    <a class="band band--glass" href="/versions/glassmorphism/"><span class="num">09</span><span class="name">Glassmorphism</span><span class="year">2020</span><span class="arr">→</span></a>
+    <a class="band band--nbrut" href="/versions/neubrutalism/"><span class="num">10</span><span class="name">Neubrutalismo</span><span class="year">≈2021</span><span class="arr">→</span></a>
+    <a class="band band--aurora" href="/versions/aurora/"><span class="num">11</span><span class="name">Aurora / Mesh</span><span class="year">≈2021</span><span class="arr">→</span></a>
+    <a class="band band--clay" href="/versions/claymorphism/"><span class="num">12</span><span class="name">Claymorphism</span><span class="year">2022</span><span class="arr">→</span></a>
+    <a class="band band--bento" href="/versions/bento/"><span class="num">13</span><span class="name">Bento Grid</span><span class="year">≈2022</span><span class="arr">→</span></a>
+    <a class="band band--y2k" href="/versions/y2k/"><span class="num">14</span><span class="name">Revival Y2K</span><span class="year">≈2022</span><span class="arr">→</span></a>
+
+    <div class="v-grouph"><h2>Sistemas operativos</h2><span class="cnt">6 interfaces · 2000–2023</span></div>
+    <a class="band band--aqua" href="/versions/aqua/"><span class="num">01</span><span class="name">Aqua</span><span class="year">2000</span><span class="arr">→</span></a>
+    <a class="band band--winxp" href="/versions/windows-xp/"><span class="num">02</span><span class="name">Windows XP</span><span class="year">2001</span><span class="arr">→</span></a>
+    <a class="band band--aero" href="/versions/frutiger-aero/"><span class="num">03</span><span class="name">Frutiger Aero</span><span class="year">2006</span><span class="arr">→</span></a>
+    <a class="band band--skeuo" href="/versions/skeuomorphism/"><span class="num">04</span><span class="name">Esqueumorfismo</span><span class="year">2007</span><span class="arr">→</span></a>
+    <a class="band band--metro" href="/versions/metro/"><span class="num">05</span><span class="name">Metro</span><span class="year">2010</span><span class="arr">→</span></a>
+    <a class="band band--ai" href="/versions/ai-spatial/"><span class="num">06</span><span class="name">IA / Espacial</span><span class="year">2023</span><span class="arr">→</span></a>
+
   </nav>
 
-  <div class="v-foot">El año marca el origen del estilo, no su final. Cada versión reinterpreta el mismo contenido del portafolio con el lenguaje visual de su época.</div>
+  <div class="v-foot">El año marca el origen del estilo, no su final. <strong>Diseño web</strong> reúne las tendencias de diseño de interfaces; <strong>sistemas operativos</strong>, las estéticas que nacieron dentro de un SO o plataforma (Mac OS X, Windows, iOS, visionOS). Cada versión reinterpreta el mismo contenido del portafolio con el lenguaje visual de su época.</div>
 </div>
