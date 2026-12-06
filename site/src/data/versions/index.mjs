@@ -12,7 +12,23 @@
 import web1991 from './web-1991.mjs';
 import geocities from './geocities.mjs';
 import aqua from './aqua.mjs';
+import windowsXp from './windows-xp.mjs';
+import web20 from './web-2-0.mjs';
+import frutigerAero from './frutiger-aero.mjs';
 import skeuomorphism from './skeuomorphism.mjs';
+import metro from './metro.mjs';
+import flat from './flat.mjs';
+import material from './material.mjs';
+import brutalism from './brutalism.mjs';
+import minimalism from './minimalism.mjs';
+import neumorphism from './neumorphism.mjs';
+import glassmorphism from './glassmorphism.mjs';
+import neubrutalism from './neubrutalism.mjs';
+import aurora from './aurora.mjs';
+import claymorphism from './claymorphism.mjs';
+import bento from './bento.mjs';
+import y2k from './y2k.mjs';
+import aiSpatial from './ai-spatial.mjs';
 
 /** @type {import('../portfolio.types.d.ts').VersionRenderer[]} */
-export const versionRenderers = [web1991, geocities, aqua, skeuomorphism];
+export const versionRenderers = [web1991, geocities, aqua, windowsXp, web20, frutigerAero, skeuomorphism, metro, flat, material, brutalism, minimalism, neumorphism, glassmorphism, neubrutalism, aurora, claymorphism, bento, y2k, aiSpatial];
