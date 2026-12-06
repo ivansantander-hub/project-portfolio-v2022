@@ -30,6 +30,8 @@ import { fileURLToPath } from 'node:url';
 import matter from 'gray-matter';
 import { marked } from 'marked';
 import { PALETTE, PALETTE_PICKER, PALETTES, LINK_V1 } from '../site.config.mjs';
+import { portfolio } from '../src/data/portfolio.mjs';
+import { versionRenderers } from '../src/data/versions/index.mjs';
 
 if (!PALETTES.includes(PALETTE)) {
   throw new Error(
@@ -769,6 +771,43 @@ if (existsSync(pagesDir)) {
   }
 }
 
+/* ── Versiones (/versions/) generadas desde la fuente única ──────────────────
+   Cada versión es un renderizador en src/data/versions/ que mapea el contenido
+   de src/data/portfolio.mjs (fuente única) a su propio diseño. El contenido se
+   edita una sola vez. Salen a .build/ (nunca a src/), igual que las páginas de
+   contenido; el sitio sigue 100% estático. */
+const versionsWritten = [];
+for (const r of versionRenderers) {
+  /* Dos formas de renderizador: `pages` (varias páginas reales con URL propia,
+     como los sitios de los 90/2000) o `render` (una sola landing). La portada
+     va a `versions/<slug>.html` → /versions/<slug>/; una subpágina 'trabajo' va
+     a `versions/<slug>/trabajo.html` → /versions/<slug>/trabajo/ (en mini-astro
+     `x/index.html` saldría como /x/index/, por eso la portada no es un index). */
+  const outputs = typeof r.pages === 'function'
+    ? r.pages(portfolio)
+    : [{ path: '', title: r.title, body: r.render(portfolio) }];
+
+  for (const pg of outputs) {
+    const rel = pg.path
+      ? join('versions', r.slug, `${pg.path}.html`)
+      : join('versions', `${r.slug}.html`);
+    const outPath = join(buildPagesDir, rel);
+    /* Guarda: una versión generada no puede pisar un placeholder escrito a mano
+       en src/pages/versions/ (se copian antes). Si choca, hay que borrar el
+       placeholder: su contenido ahora vive en src/data/. */
+    if (existsSync(outPath)) {
+      throw new Error(
+        `La versión generada "${rel}" colisiona con una página en src/pages/versions/.\n` +
+        `  Borra el placeholder correspondiente (ahora se genera desde src/data/).`,
+      );
+    }
+    mkdirSync(dirname(outPath), { recursive: true });
+    const fm = ['---', 'layout: Blank', `title: ${pg.title}`, '---', ''].join('\n');
+    writeFileSync(outPath, fm + pg.body, 'utf8');
+    versionsWritten.push(rel);
+  }
+}
+
 const work = readCollection('work');
 const pages = readCollection('pages');
 const written = [];
@@ -951,4 +990,6 @@ writeFileSync(
 console.log(`[paleta]  ${PALETTE}${PALETTE_PICKER ? '  (selector ACTIVO)' : ''}`);
 console.log(`[content] ${written.length} página(s) generada(s) desde src/content/`);
 for (const w of written) console.log(`           ${w.replace(/\\/g, '/')}`);
+console.log(`[versions] ${versionsWritten.length} versión(es) generada(s) desde src/data/portfolio.mjs`);
+for (const v of versionsWritten) console.log(`           ${v.replace(/\\/g, '/')}`);
 console.log(`[seo]     sitemap.xml (${urls.length} URLs), robots.txt`);

@@ -1,0 +1,157 @@
+---
+layout: Blank
+title: Versions
+---
+
+<style>
+  /* ── /versions/ — índice estilo A24: franjas horizontales ────────────────
+     Página independiente (layout Blank). Cada franja está renderizada EN su
+     propio estilo de diseño desde la primera vista; el hover solo la realza. */
+  :root{--vfont:"Bricolage Grotesque",Georgia,serif;--vmono:"JetBrains Mono",ui-monospace,monospace}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#0b0b0d}
+  .v-wrap{min-height:100vh;background:#0b0b0d;color:#f2f2f2;font-family:var(--vmono);display:flex;flex-direction:column}
+  .v-top{display:flex;align-items:center;justify-content:space-between;padding:22px 28px}
+  .v-top .mark{font-family:var(--vfont);font-weight:800;font-size:1.05rem;letter-spacing:.02em}
+  .v-top .back{color:#9a9a9a;text-decoration:none;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+  .v-top .back:hover{color:#fff}
+  .v-intro{padding:26px 28px 22px;max-width:62ch}
+  .v-intro h1{font-family:var(--vfont);font-weight:800;font-size:clamp(2rem,6vw,3.2rem);line-height:1;letter-spacing:-.02em;text-transform:uppercase}
+  .v-intro p{color:#9a9a9a;margin-top:12px;font-size:.9rem;line-height:1.5}
+  .v-list{display:flex;flex-direction:column}
+
+  .band{display:grid;grid-template-columns:72px 1fr auto 26px;align-items:center;gap:22px;
+    padding:30px 28px;min-height:132px;text-decoration:none;position:relative;overflow:hidden;
+    transition:filter .3s ease}
+  .band:hover{filter:brightness(1.06) saturate(1.06)}
+  .band:focus-visible{outline:3px solid #fff;outline-offset:-5px}
+  .band .num{font-family:var(--vmono);font-size:.82rem;opacity:.55}
+  .band .year{font-family:var(--vmono);font-size:.82rem;opacity:.55;font-variant-numeric:tabular-nums}
+  .band .arr{font-family:var(--vmono);opacity:.4;transform:translateX(-4px);transition:opacity .3s,transform .3s;text-align:right}
+  .band:hover .arr{opacity:1;transform:translateX(0)}
+  .band .name{font-family:var(--vfont);font-weight:800;font-size:clamp(1.5rem,4.6vw,2.9rem);
+    text-transform:uppercase;letter-spacing:-.015em;line-height:1}
+
+  /* ── Cada franja, en su propio estilo (estado base) ── */
+
+  .band--web1{background:#c0c0c0;color:#000;font-family:"Times New Roman",Georgia,serif}
+  .band--web1 .name{font-family:"Times New Roman",Georgia,serif;font-weight:700;text-transform:none;text-decoration:underline;color:#00338d}
+  .band--web1 .num,.band--web1 .year{font-family:"Times New Roman",serif}
+
+  .band--geo{color:#ffff00;background:#101060 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Crect width='20' height='20' fill='%23101060'/%3E%3Cpath d='M0 10h20M10 0v20' stroke='%23f0f' stroke-width='1'/%3E%3C/svg%3E")}
+  .band--geo .name{font-family:"Comic Sans MS","Figtree",cursive;color:#ffff00;text-transform:none;text-shadow:2px 2px #ff00ff}
+
+  .band--aqua{color:#17407a;background:repeating-linear-gradient(#eef3fb,#eef3fb 3px,#e2e9f5 3px,#e2e9f5 6px)}
+  .band--aqua .name{color:#17407a;text-shadow:0 1px 0 #fff}
+
+  .band--winxp{background:linear-gradient(#4b86d6 0%,#8fc4ef 34%,#cde98a 56%,#7bb43e 72%,#4f8a2b 100%);color:#0c3b16}
+  .band--winxp .name{color:#fff;text-shadow:0 2px 4px rgba(0,50,0,.55),0 0 2px rgba(0,0,0,.3)}
+
+  .band--skeuo{background:linear-gradient(#cdbfa6,#a98f6d);color:#241c12}
+  .band--skeuo .name{text-shadow:0 1px 0 rgba(255,255,255,.55),0 2px 2px rgba(0,0,0,.25)}
+
+  .band--web2{background:linear-gradient(#a7d85a,#5a9216);color:#0f2e00}
+  .band--web2 .name{color:#fff;text-shadow:0 1px 0 rgba(255,255,255,.4),0 2px 3px rgba(0,60,0,.4)}
+
+  .band--aero{background:linear-gradient(100deg,#7fd3ff 0%,#bdeaff 45%,#cdeeb0 60%,#9ed36a 100%);color:#0b3a5e}
+  .band--aero .name{text-shadow:0 1px 1px rgba(255,255,255,.6)}
+
+  .band--metro{background:#00a4ef;color:#fff}
+  .band--metro .name{font-weight:800;letter-spacing:-.02em}
+
+  .band--flat{background:#1abc9c;color:#06251f}
+  .band--flat .name{color:#fff}
+
+  .band--material{background:#3f51b5;color:#fff;box-shadow:inset 0 10px 24px rgba(0,0,0,.18)}
+  .band--material .name{color:#fff}
+  .band--material .arr{color:#ff4081;opacity:.9}
+
+  .band--brutal{background:#fff;color:#000;font-family:"Times New Roman",Georgia,serif}
+  .band--brutal .name{font-family:"Times New Roman",Georgia,serif;font-weight:700;text-transform:none;text-decoration:underline}
+  .band--brutal .num,.band--brutal .year{font-family:"Times New Roman",serif;opacity:.7}
+
+  .band--min{background:#f4f3ef;color:#111}
+  .band--min .name{font-weight:800;letter-spacing:-.02em}
+
+  .band--neu{background:#e0e5ec;color:#5b6472}
+  .band--neu .name{color:#4a5260;text-shadow:3px 3px 6px #b9c2d0,-3px -3px 6px #ffffff}
+
+  .band--glass{background:linear-gradient(120deg,#ff6ec4,#7873f5 55%,#4ad7d9);color:#fff}
+  .band--glass .name{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.55);
+    border-radius:14px;padding:.18em .5em;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    box-shadow:0 8px 24px rgba(0,0,0,.18)}
+
+  .band--nbrut{background:#ffe14d;color:#000}
+  .band--nbrut .name{background:#4d8bff;color:#fff;border:3px solid #000;border-radius:4px;
+    padding:.1em .35em;box-shadow:6px 6px 0 #000}
+
+  .band--aurora{background:#0b0b16;color:#fff;position:relative}
+  .band--aurora::before{content:"";position:absolute;inset:-30%;z-index:0;filter:blur(10px);
+    background:radial-gradient(40% 60% at 18% 40%,#7b61ff 0%,transparent 60%),
+              radial-gradient(45% 70% at 80% 30%,#ff61dc 0%,transparent 60%),
+              radial-gradient(50% 80% at 55% 90%,#21d4fd 0%,transparent 60%)}
+  .band--aurora>*{position:relative;z-index:1}
+
+  .band--clay{background:#d7d4ff;color:#4b3fb0}
+  .band--clay .name{background:#a99bff;color:#fff;border-radius:18px;padding:.14em .45em;
+    box-shadow:0 10px 18px rgba(120,100,220,.4),inset -4px -4px 8px rgba(100,80,200,.45),inset 4px 4px 8px rgba(255,255,255,.6)}
+
+  .band--bento{background:#f0f0f3;color:#111;
+    background-image:linear-gradient(#e4e4ea 1px,transparent 1px),linear-gradient(90deg,#e4e4ea 1px,transparent 1px);
+    background-size:34px 34px}
+  .band--bento .name{background:#fff;border-radius:12px;padding:.1em .4em;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+
+  .band--y2k{background:radial-gradient(circle at 50% 25%,#e3d7ff,#8f7bd6 72%,#5a46a0);color:#2a2340}
+  .band--y2k .name{background:linear-gradient(#ffffff,#cfcfe0 45%,#8a8aa8);-webkit-background-clip:text;
+    background-clip:text;color:transparent;text-shadow:0 1px 0 rgba(255,255,255,.4)}
+
+  .band--ai{background:linear-gradient(135deg,#101524,#1b1030);color:#eef}
+  .band--ai .name{background:linear-gradient(90deg,#8e7bff,#55e6ff);-webkit-background-clip:text;
+    background-clip:text;color:transparent}
+
+  .v-foot{padding:34px 28px 60px;background:#0b0b0d;color:#6a6a6a;font-size:.78rem;line-height:1.6}
+
+  @media (max-width:560px){
+    .band{grid-template-columns:40px 1fr auto;gap:12px;padding:22px;min-height:104px}
+    .band .arr{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){.band{transition:none}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<div class="v-wrap">
+  <div class="v-top">
+    <span class="mark">IVÁN SANTANDER</span>
+    <a class="back" href="/">← Volver al sitio</a>
+  </div>
+
+  <div class="v-intro">
+    <h1>Versions</h1>
+    <p>El mismo portafolio, una versión por cada estilo de diseño de la historia de la interfaz. Cada franja ya está en su propia estética; entra para la versión completa.</p>
+  </div>
+
+  <nav class="v-list" aria-label="Versiones por estilo">
+    <a class="band band--web1" href="/versions/web-1991/"><span class="num">01</span><span class="name">Web temprana</span><span class="year">1991</span><span class="arr">→</span></a>
+    <a class="band band--geo" href="/versions/geocities/"><span class="num">02</span><span class="name">Web amateur</span><span class="year">1994</span><span class="arr">→</span></a>
+    <a class="band band--aqua" href="/versions/aqua/"><span class="num">03</span><span class="name">Aqua</span><span class="year">2000</span><span class="arr">→</span></a>
+    <a class="band band--winxp" href="/versions/windows-xp/"><span class="num">04</span><span class="name">Windows XP</span><span class="year">2001</span><span class="arr">→</span></a>
+    <a class="band band--web2" href="/versions/web-2-0/"><span class="num">05</span><span class="name">Web 2.0 Gloss</span><span class="year">2004</span><span class="arr">→</span></a>
+    <a class="band band--aero" href="/versions/frutiger-aero/"><span class="num">06</span><span class="name">Frutiger Aero</span><span class="year">2006</span><span class="arr">→</span></a>
+    <a class="band band--skeuo" href="/versions/skeuomorphism/"><span class="num">07</span><span class="name">Esqueumorfismo</span><span class="year">2007</span><span class="arr">→</span></a>
+    <a class="band band--metro" href="/versions/metro/"><span class="num">08</span><span class="name">Metro</span><span class="year">2010</span><span class="arr">→</span></a>
+    <a class="band band--flat" href="/versions/flat/"><span class="num">09</span><span class="name">Flat Design</span><span class="year">2013</span><span class="arr">→</span></a>
+    <a class="band band--material" href="/versions/material/"><span class="num">10</span><span class="name">Material</span><span class="year">2014</span><span class="arr">→</span></a>
+    <a class="band band--brutal" href="/versions/brutalism/"><span class="num">11</span><span class="name">Brutalismo</span><span class="year">2014</span><span class="arr">→</span></a>
+    <a class="band band--min" href="/versions/minimalism/"><span class="num">12</span><span class="name">Minimalismo</span><span class="year">2015</span><span class="arr">→</span></a>
+    <a class="band band--neu" href="/versions/neumorphism/"><span class="num">13</span><span class="name">Neumorfismo</span><span class="year">2019</span><span class="arr">→</span></a>
+    <a class="band band--glass" href="/versions/glassmorphism/"><span class="num">14</span><span class="name">Glassmorphism</span><span class="year">2020</span><span class="arr">→</span></a>
+    <a class="band band--nbrut" href="/versions/neubrutalism/"><span class="num">15</span><span class="name">Neubrutalismo</span><span class="year">≈2021</span><span class="arr">→</span></a>
+    <a class="band band--aurora" href="/versions/aurora/"><span class="num">16</span><span class="name">Aurora / Mesh</span><span class="year">≈2021</span><span class="arr">→</span></a>
+    <a class="band band--clay" href="/versions/claymorphism/"><span class="num">17</span><span class="name">Claymorphism</span><span class="year">2022</span><span class="arr">→</span></a>
+    <a class="band band--bento" href="/versions/bento/"><span class="num">18</span><span class="name">Bento Grid</span><span class="year">≈2022</span><span class="arr">→</span></a>
+    <a class="band band--y2k" href="/versions/y2k/"><span class="num">19</span><span class="name">Revival Y2K</span><span class="year">≈2022</span><span class="arr">→</span></a>
+    <a class="band band--ai" href="/versions/ai-spatial/"><span class="num">20</span><span class="name">IA / Espacial</span><span class="year">2023</span><span class="arr">→</span></a>
+  </nav>
+
+  <div class="v-foot">El año marca el origen del estilo, no su final. Cada versión reinterpreta el mismo contenido del portafolio con el lenguaje visual de su época.</div>
+</div>

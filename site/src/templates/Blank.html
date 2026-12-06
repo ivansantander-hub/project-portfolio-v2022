@@ -1,0 +1,17 @@
+<!-- ── TEMPLATE: Blank ─────────────────────────────────────────────────────
+  Shell mínimo e independiente del sitio principal: NO carga el header, el
+  footer, las fuentes, los estilos ni los scripts del portafolio. Pensado para
+  páginas sueltas (p. ej. /versions/) que no deben tocar el sitio actual.
+──────────────────────────────────────────────────────────────────────────── -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, follow">
+  <title>{{ title }}</title>
+</head>
+<body>
+<slot />
+</body>
+</html>
