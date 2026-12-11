@@ -40,10 +40,12 @@ title: Versions
   nav{display:block}
   .row{display:block;text-decoration:none;color:var(--grn);padding:1px 8px;white-space:pre;
     display:flex;gap:0;align-items:baseline}
-  .row:hover,.row:focus-visible{background:var(--grn);color:#041006;text-shadow:none;outline:none}
-  .row:hover .ar,.row:focus-visible .ar{color:#041006}
+  .row:hover,.row:focus-visible,.row.sel{background:var(--grn);color:#041006;text-shadow:none;outline:none}
+  .row:hover .ar,.row:focus-visible .ar,.row.sel .ar{color:#041006}
+  .row.sel .ar{transform:translateX(3px)}
   .row .yr{width:6ch;flex:none;color:var(--dim)}
-  .row:hover .yr,.row:focus-visible .yr{color:#0a3d1c}
+  .row:hover .yr,.row:focus-visible .yr,.row.sel .yr{color:#0a3d1c}
+  .row .ar{transition:transform .12s steps(2)}
   .row .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
   .row .ar{color:var(--dim);flex:none}
 
@@ -67,7 +69,7 @@ title: Versions
 
     <h1 class="title">VERSIONS</h1>
     <p class="sub">El mismo portafolio, <span data-total>20</span> estilos a través de la historia de la interfaz.</p>
-    <p class="sub">Escribe una línea para abrir esa versión.</p>
+    <p class="sub">Navega con <span style="color:var(--grn)">↑ ↓</span> y <span style="color:var(--grn)">Enter</span>, o haz clic en una línea.</p>
 
     <div class="grp">~/diseño-web <span class="c">── <span data-count data-noun="estilo">16 estilos · 1991–2022</span></span></div>
     <nav aria-label="Versiones de diseño web">
@@ -97,7 +99,12 @@ title: Versions
       <a class="row" href="/versions/ai-spatial/"><span class="yr">2023</span><span class="nm">visionOS</span><span class="ar">→</span></a>
     </nav>
 
-    <p class="foot">El año marca el origen del estilo, no su final. <span style="color:var(--grn)">diseño-web</span> reúne las tendencias de interfaz; <span style="color:var(--grn)">sistemas-operativos</span>, las versiones calcadas de un SO real (Mac OS X, Windows, visionOS).</p>
+    <div class="grp">~/videogames <span class="c">── <span data-count data-noun="juego">1 juego</span></span></div>
+    <nav aria-label="Juegos" data-no-total>
+      <a class="row" href="/videogames/"><span class="yr">▶</span><span class="nm">Línea del tiempo — el portafolio jugable</span><span class="ar">→</span></a>
+    </nav>
+
+    <p class="foot">El año marca el origen del estilo, no su final. <span style="color:var(--grn)">diseño-web</span> reúne las tendencias de interfaz; <span style="color:var(--grn)">sistemas-operativos</span>, las versiones calcadas de un SO real (Mac OS X, Windows, visionOS); <span style="color:var(--grn)">videogames</span>, el portafolio jugable como un plataformas retro.</p>
     <p class="prompt" style="margin-top:14px">visitante@ivansantander:<b>~/versions</b>$ <a class="back" href="/">cd ..</a><span class="cursor"></span></p>
   </div>
 </div>
@@ -113,7 +120,8 @@ title: Versions
     var total=0;
     navs.forEach(function(nav){
       var rows=nav.querySelectorAll('.row');
-      var n=rows.length; total+=n;
+      var n=rows.length;
+      if(!nav.hasAttribute('data-no-total'))total+=n;
       var years=[];
       rows.forEach(function(r){var y=parseInt((r.querySelector('.yr')||{}).textContent,10);if(!isNaN(y))years.push(y);});
       var grp=nav.previousElementSibling; if(!grp)return;
@@ -125,5 +133,25 @@ title: Versions
       tag.textContent=n+' '+label+(range?' · '+range:'');
     });
     var t=document.querySelector('[data-total]'); if(t)t.textContent=total;
+
+    /* Navegación con flechas: ↑ ↓ mueven la selección por todas las filas de
+       ambos grupos, Enter abre. El ratón también selecciona la fila bajo él. */
+    var rows=Array.prototype.slice.call(document.querySelectorAll('.row'));
+    var sel=-1;
+    function setSel(i,scroll){
+      if(!rows.length)return;
+      if(sel>=0)rows[sel].classList.remove('sel');
+      sel=(i%rows.length+rows.length)%rows.length;
+      rows[sel].classList.add('sel');
+      if(scroll)rows[sel].scrollIntoView({block:'nearest'});
+    }
+    document.addEventListener('keydown',function(e){
+      if(e.key==='ArrowDown'||e.key==='j'){e.preventDefault();setSel(sel<0?0:sel+1,true);}
+      else if(e.key==='ArrowUp'||e.key==='k'){e.preventDefault();setSel(sel<0?rows.length-1:sel-1,true);}
+      else if(e.key==='Enter'){if(sel>=0){e.preventDefault();window.location.href=rows[sel].getAttribute('href');}}
+      else if(e.key==='Home'){e.preventDefault();setSel(0,true);}
+      else if(e.key==='End'){e.preventDefault();setSel(rows.length-1,true);}
+    });
+    rows.forEach(function(r,i){r.addEventListener('mousemove',function(){if(i!==sel)setSel(i,false);});});
   })();
 </script>
