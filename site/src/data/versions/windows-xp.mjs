@@ -186,8 +186,61 @@ function menubar(/** @type {string} */ active, /** @type {import('../portfolio.t
     </div>`;
 }
 
+/* Bliss: el fondo icónico de Windows XP, dibujado por código.
+   Cielo con degradado, cúmulos difusos y la colina ondulada con volumen. */
+const BLISS = `<div class="bliss" aria-hidden="true">
+<svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2d6bbf"/>
+      <stop offset="0.35" stop-color="#4a8ed6"/>
+      <stop offset="0.68" stop-color="#8ec3e9"/>
+      <stop offset="0.86" stop-color="#cfe7f5"/>
+      <stop offset="1" stop-color="#eaf4fb"/>
+    </linearGradient>
+    <linearGradient id="hill" x1="0" y1="0" x2="0.15" y2="1">
+      <stop offset="0" stop-color="#a6d45a"/>
+      <stop offset="0.28" stop-color="#7cb63f"/>
+      <stop offset="0.62" stop-color="#4f8f25"/>
+      <stop offset="1" stop-color="#2f6012"/>
+    </linearGradient>
+    <linearGradient id="crest" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d7ef9c" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#d7ef9c" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fffdf2" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#fffdf2" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="11"/>
+    </filter>
+    <filter id="softer" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="20"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#sky)"/>
+  <ellipse cx="560" cy="300" rx="520" ry="320" fill="url(#sun)"/>
+  <!-- nubes: cúmulos difusos, bajos y horizontales -->
+  <g fill="#ffffff" filter="url(#softer)" opacity="0.5">
+    <ellipse cx="300" cy="250" rx="230" ry="46"/>
+    <ellipse cx="1180" cy="190" rx="300" ry="52"/>
+    <ellipse cx="820" cy="430" rx="260" ry="40"/>
+  </g>
+  <g fill="#ffffff" filter="url(#soft)">
+    <g opacity="0.9"><ellipse cx="250" cy="235" rx="120" ry="40"/><ellipse cx="340" cy="220" rx="95" ry="52"/><ellipse cx="420" cy="245" rx="110" ry="36"/><ellipse cx="180" cy="250" rx="80" ry="30"/></g>
+    <g opacity="0.82"><ellipse cx="1120" cy="175" rx="150" ry="44"/><ellipse cx="1240" cy="160" rx="110" ry="56"/><ellipse cx="1340" cy="185" rx="120" ry="38"/></g>
+    <g opacity="0.7"><ellipse cx="760" cy="420" rx="120" ry="30"/><ellipse cx="860" cy="408" rx="95" ry="40"/><ellipse cx="940" cy="425" rx="90" ry="26"/></g>
+    <g opacity="0.6"><ellipse cx="1430" cy="340" rx="120" ry="30"/><ellipse cx="1520" cy="330" rx="90" ry="38"/></g>
+  </g>
+  <!-- colina Bliss: cumbre amplia al centro-izquierda, bajando a la derecha -->
+  <path d="M0,742 C 230,678 430,560 720,560 C 1010,560 1240,672 1600,712 L1600,1000 L0,1000 Z" fill="url(#hill)"/>
+  <path d="M0,742 C 230,678 430,560 720,560 C 1010,560 1240,672 1600,712 L1600,740 C 1240,702 1010,592 720,592 C 430,592 230,708 0,772 Z" fill="url(#crest)"/>
+</svg>
+</div>`;
+
 function chrome(/** @type {import('../portfolio.types.d.ts').Portfolio} */ p, /** @type {string} */ active, /** @type {string} */ winTitle, /** @type {string} */ content) {
-  return STYLE +
+  return STYLE + BLISS +
 `<div class="desktop">
   <div class="win" id="win">
     <div class="titlebar">
@@ -257,16 +310,10 @@ const STYLE = `<style>
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:var(--tahoma);font-size:13px;color:#15181c;min-height:100vh;position:relative;padding-bottom:62px;
-  background:linear-gradient(180deg,#2f6fc4 0%,#4c8bd8 24%,#86bce8 44%,#bfe0f2 50%,#bfe0f2 52%,transparent 52%) fixed;}
-/* Bliss: colina verde */
-body::before{content:"";position:fixed;left:-5%;right:-5%;bottom:0;height:52%;z-index:-1;
-  background:radial-gradient(130% 120% at 50% 100%,#8ec63f 0%,#67ab2a 38%,#3f7d16 78%,#2f6410 100%);
-  border-radius:48% 52% 0 0 / 26% 24% 0 0}
-/* nubes */
-body::after{content:"";position:fixed;inset:0 0 50% 0;z-index:-1;pointer-events:none;
-  background:radial-gradient(60px 22px at 22% 30%,rgba(255,255,255,.85),transparent 70%),
-             radial-gradient(90px 26px at 70% 20%,rgba(255,255,255,.7),transparent 70%),
-             radial-gradient(50px 18px at 85% 38%,rgba(255,255,255,.6),transparent 70%)}
+  background:#5b9bd5;}
+/* Bliss: cielo, nubes y colina, en un SVG fijo que cubre la pantalla */
+.bliss{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bliss svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 
 .desktop{display:flex;justify-content:center;padding:28px 14px 0}
 .win{width:100%;max-width:940px;border:1px solid var(--luna-dk);border-top:0;border-radius:8px 8px 0 0;

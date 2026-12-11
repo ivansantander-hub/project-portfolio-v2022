@@ -20,6 +20,9 @@ summary:
     v: "You declare what may be served; the toolkit gives the whole screen. No resolver, hook, page or form per model."
   - k: What it supports
     v: "SQLite, Postgres and MySQL, with Prisma 7 or Drizzle; server-side filtering, sorting and paging."
+media:
+  image: /img/casos/shellkit/code.webp
+  alt: "The shellkit API: one defineShell entry declaring the model and allowed fields, generating the whole screen"
 points:
   - "**One entry per screen:** declare the model and allowed fields; get a grid, filters, sorting, paging and a generated create/edit form."
   - "**Database- and ORM-agnostic:** the same API over SQLite, Postgres or MySQL, with Prisma 7 or Drizzle."

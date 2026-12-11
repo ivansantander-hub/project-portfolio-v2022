@@ -20,6 +20,9 @@ summary:
     v: "Declaras qué se puede servir; el toolkit da la pantalla entera. Sin resolver, hook, página ni formulario por modelo."
   - k: Qué soporta
     v: "SQLite, Postgres y MySQL, con Prisma 7 o Drizzle; filtrado, orden y paginación en el servidor."
+media:
+  image: /img/casos/shellkit/code.webp
+  alt: "La API de shellkit: una entrada defineShell que declara el modelo y los campos permitidos, y genera la pantalla entera"
 points:
   - "**Una entrada por pantalla:** declaras el modelo y los campos permitidos; obtienes grid, filtros, orden, paginación y formulario de alta/edición generados."
   - "**Agnóstico de base de datos y ORM:** la misma API sobre SQLite, Postgres o MySQL, con Prisma 7 o Drizzle."
