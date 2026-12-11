@@ -203,6 +203,7 @@ export const portfolio = {
     { title: 'Un generador de sitios estáticos propio', note: 'Autor único · mini-astro' },
     { title: 'Animación 3D escrita en código', note: 'Autor único · escenas, rig, render y sitio' },
     { title: 'Piezas reales diseñadas en código', note: 'Autor único · modelado, planos y cálculo · Mark-1' },
+    { title: 'Emuladores y juegos en el navegador, de C a WebAssembly', note: 'Autor único · CHIP-8, RetroArch, DOOM y Quake · Modo 7' },
     { title: 'Un agente de terminal con modelos locales', note: 'Autor único de la capa megabyte' },
     { title: 'Talonaria: un ERP multi-tenant para pymes', note: 'Autor único · diseño, arquitectura y desarrollo' },
     { title: 'Una app para practicar inglés a diario', note: 'Autor único · diseño y desarrollo' },
