@@ -263,7 +263,7 @@ function chrome(/** @type {import('../portfolio.types.d.ts').Portfolio} */ p, /*
 
   <div class="navbar">
 ${menu}
-    <span class="navextra">Global | Mi perfil | Mis amigos | Cuenta | Salir</span>
+    <span class="navextra"><a href="${url('')}">Global</a> | <a href="${url('')}">Mi perfil</a> | <a href="${url('sobre')}">Mis amigos</a> | <a href="${url('sobre')}">Cuenta</a> | <a href="/">Salir</a></span>
   </div>
 
   <div class="page">
@@ -345,6 +345,8 @@ a:hover{text-decoration:underline}
 .navbar a:hover{background:rgba(255,255,255,.18);text-decoration:none}
 .navbar a.on{background:#fff;color:var(--fbblue)}
 .navextra{margin-left:auto;color:#dde3f0;font-size:10px;padding:5px 6px}
+.navextra a{color:inherit;text-decoration:none}
+.navextra a:hover{color:#fff;text-decoration:underline}
 
 /* ── dos columnas sobre fondo blanco ──────────────────────────────────────────── */
 .page{display:flex;gap:14px;padding:14px;align-items:flex-start;background:#fff}
@@ -472,22 +474,23 @@ const SCRIPT = `<script>
     });
   });
 
-  // Búsqueda sobria: filtra la lista de amigos en vivo (gesto funcional).
+  // Búsqueda: filtra en vivo el contenido de la página (amigos en la portada;
+  // casos, trayectoria, stack y listas en las secciones), no solo la portada.
   var search=document.querySelector('.search input');
-  var friends=document.getElementById('friends');
-  var hint=document.getElementById('fhint');
-  if(search && friends){
-    var items=[].slice.call(friends.querySelectorAll('.friend'));
-    function norm(s){ return (s||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,''); }
+  if(search){
+    var hint=document.getElementById('fhint');
+    var hintDefault=hint?hint.textContent:'';
+    var sitems=[].slice.call(document.querySelectorAll('.friend,.wcase,ul.plain > li,.stackrow'));
+    function snorm(s){ return (s||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,''); }
     search.addEventListener('input',function(){
-      var q=norm(search.value.trim()), shown=0;
-      items.forEach(function(li){
-        var ok=!q || norm(li.textContent).indexOf(q)>=0;
-        li.style.display=ok?'':'none'; if(ok) shown++;
+      var q=snorm(search.value.trim()), shown=0;
+      sitems.forEach(function(el){
+        var ok=!q || snorm(el.textContent).indexOf(q)>=0;
+        el.style.display=ok?'':'none'; if(ok) shown++;
       });
       if(hint) hint.textContent = q
         ? (shown+' resultado'+(shown===1?'':'s')+' para \\u00ab'+search.value.trim()+'\\u00bb.')
-        : 'Herramientas y tecnolog\\u00edas con las que trabaja a diario.';
+        : hintDefault;
     });
   }
 })();

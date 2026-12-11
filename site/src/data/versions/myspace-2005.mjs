@@ -285,12 +285,15 @@ function chrome(/** @type {import('../portfolio.types.d.ts').Portfolio} */ p, /*
   <div class="topbar">
     <a class="logo" href="${url('')}">my<b>space</b><span class="dot">.</span></a>
     <span class="slogan">un lugar para amigos</span>
-    <span class="fakesearch"><input type="text" placeholder="Buscar en MySpace" aria-label="Buscar" disabled><span class="go">Buscar</span></span>
+    <form class="search" role="search" onsubmit="return false">
+      <input type="text" placeholder="Buscar en MySpace" aria-label="Buscar en MySpace">
+      <button type="submit" class="go">Buscar</button>
+    </form>
   </div>
 
   <div class="menubar">
 ${menu}
-    <span class="menuextra">Amigos | Blog | Fotos | Vídeos</span>
+    <span class="menuextra"><a href="${url('sobre')}">Amigos</a> | <a href="${url('proyectos')}">Blog</a> | <a href="${url('trabajo')}">Fotos</a> | <a href="${url('trabajo')}">V&iacute;deos</a></span>
   </div>
 
   <div class="page">
@@ -357,9 +360,10 @@ a:hover{color:#ff3300}
 .logo b{font-weight:800}
 .logo .dot{color:var(--msorange)}
 .slogan{color:#dce9f7;font-style:italic;font-size:11px}
-.fakesearch{margin-left:auto;display:flex;align-items:center;gap:0}
-.fakesearch input{font:inherit;font-size:11px;border:1px solid #2a4a66;padding:3px 6px;width:130px;background:#fff;color:#555}
-.fakesearch .go{background:var(--msorange);color:#fff;font-weight:700;padding:3px 8px;border:1px solid #c96f00;font-size:11px}
+.search{margin-left:auto;display:flex;align-items:center;gap:0}
+.search input{font:inherit;font-size:11px;border:1px solid #2a4a66;padding:3px 6px;width:130px;background:#fff;color:#333}
+.search .go{font:inherit;background:var(--msorange);color:#fff;font-weight:700;padding:3px 8px;border:1px solid #c96f00;border-left:0;font-size:11px;cursor:pointer}
+.search .go:hover{background:#f08500}
 
 /* menú naranja de secciones */
 .menubar{background:linear-gradient(var(--msorange),#f08500);border-bottom:1px solid #b96600;
@@ -368,6 +372,8 @@ a:hover{color:#ff3300}
 .menubar a:hover{background:rgba(255,255,255,.25)}
 .menubar a.on{background:#fff;color:#e07b00}
 .menuextra{margin-left:auto;color:#fff6e8;font-size:10px}
+.menuextra a{color:inherit;text-decoration:none}
+.menuextra a:hover{color:#fff;text-decoration:underline}
 
 /* dos columnas */
 .page{display:flex;gap:12px;padding:12px;align-items:flex-start;background:#fff}
@@ -492,8 +498,8 @@ ul.plain .t{color:#777}
   .top8{grid-template-columns:repeat(3,1fr)}
   .wcase{flex-direction:column}
   .shotcell{flex:none}
-  .fakesearch{margin-left:0;width:100%}
-  .fakesearch input{flex:1 1 auto;width:auto}
+  .search{margin-left:0;width:100%}
+  .search input{flex:1 1 auto;width:auto}
 }
 </style>
 
@@ -533,5 +539,20 @@ const SCRIPT = `<script>
     if(!reduce) t=setInterval(tick,120); }
   function stop(){ playing=false; if(btn) btn.innerHTML='\\u25B6'; if(t){clearInterval(t);t=null;} }
   if(btn) btn.addEventListener('click',function(){ playing?stop():start(); });
+
+  // Búsqueda «Buscar en MySpace»: filtra en vivo el contenido de la página
+  // (Top 8, comentarios, casos, listas, stack…). Ya no es un campo muerto.
+  var search=document.querySelector('.search input');
+  if(search){
+    var sitems=[].slice.call(document.querySelectorAll('.friend,.comment,.wcase,ul.plain > li,.stackrow'));
+    function snorm(s){ return (s||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,''); }
+    search.addEventListener('input',function(){
+      var q=snorm(search.value.trim());
+      sitems.forEach(function(el){
+        var ok=!q || snorm(el.textContent).indexOf(q)>=0;
+        el.style.display=ok?'':'none';
+      });
+    });
+  }
 })();
 </script>`;

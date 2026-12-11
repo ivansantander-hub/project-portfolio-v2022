@@ -64,15 +64,15 @@ function searchForm(/** @type {import('../portfolio.types.d.ts').Portfolio} */ p
     return `  <form class="sform home" id="sform" action="${url('trabajo')}" method="get" role="search">
     <input class="sbox" id="q" name="q" type="text" value="${term}" aria-label="Buscar" autocomplete="off">
     <div class="sbtns">
-      <button class="gbtn" id="go" type="submit">Google Search</button>
-      <button class="gbtn" id="lucky" type="button">I'm Feeling Lucky</button>
+      <button class="gbtn" id="go" type="submit">B&uacute;squeda en Google</button>
+      <button class="gbtn" id="lucky" type="button">Voy a tener suerte</button>
     </div>
   </form>`;
   }
   return `    <form class="sform bar" id="sform" action="${url('trabajo')}" method="get" role="search">
       <input class="sbox" id="q" name="q" type="text" value="${term}" aria-label="Buscar" autocomplete="off">
-      <button class="gbtn" id="go" type="submit">Google Search</button>
-      <button class="gbtn" id="lucky" type="button">I'm Feeling Lucky</button>
+      <button class="gbtn" id="go" type="submit">B&uacute;squeda en Google</button>
+      <button class="gbtn" id="lucky" type="button">Voy a tener suerte</button>
     </form>`;
 }
 
@@ -122,18 +122,20 @@ function homeMain(/** @type {import('../portfolio.types.d.ts').Portfolio} */ p) 
   return `  <div class="portal">
 ${logo('big')}
     <p class="beta">BETA</p>
+    <div class="band" aria-hidden="true"></div>
     <p class="tagline">Busca en el portafolio de ${esc(p.profile.name)} usando Google.</p>
 ${searchForm(p, 'home')}
-    <p class="corpus">Buscando en las <b>${results.length}</b> secciones indexadas sobre ${esc(p.profile.name)}.</p>
+    <p class="corpus">Buscando en las <b>${results.length}</b> secciones indexadas sobre ${esc(p.profile.name)}. Escribe y pulsa <b>B&uacute;squeda en Google</b>.</p>
   </div>
 
-  <hr class="rule">
-
-  <p class="rcount" id="rcount">Resultados <b>1</b> - <b>${results.length}</b> de aproximadamente <b>1.340</b> para <b>${esc(p.profile.name)}</b>. (0,08 segundos)</p>
-  <ul class="results" id="results">
+  <div class="serp" id="serp" hidden>
+    <hr class="rule">
+    <p class="rcount" id="rcount">Resultados <b>1</b> - <b>${results.length}</b> de aproximadamente <b>1.340</b> para <b>${esc(p.profile.name)}</b>. (0,08 segundos)</p>
+    <ul class="results" id="results">
 ${items}
-  </ul>
-  <p class="noresult" id="noresult" hidden>No se encontraron secciones que coincidan con la b&uacute;squeda.</p>`;
+    </ul>
+    <p class="noresult" id="noresult" hidden>No se encontraron secciones que coincidan con la b&uacute;squeda.</p>
+  </div>`;
 }
 
 /* ── Contenido de las secciones (páginas de resultado/contenido) ──────────────── */
@@ -316,7 +318,10 @@ a:hover{text-decoration:underline}
 .toplinks a{color:var(--blue)}
 .portal{padding:14px 0 6px}
 .beta{font-family:"Times New Roman",serif;color:var(--red);font-weight:700;font-size:13px;letter-spacing:3px;margin:2px 0 6px}
-.tagline{font-family:"Times New Roman",Georgia,serif;font-size:15px;color:#333;margin:4px 0 16px}
+/* banda turquesa clásica de la Google de la época */
+.band{height:9px;width:min(460px,86vw);margin:6px auto 2px;border-radius:2px;
+  background:linear-gradient(90deg,#3bb9c4,#58cdd6 45%,#3bb9c4);box-shadow:inset 0 -1px 0 rgba(0,0,0,.12)}
+.tagline{font-family:"Times New Roman",Georgia,serif;font-size:15px;color:#333;margin:10px 0 16px}
 
 /* caja + botones */
 .sform.home{display:inline-block;margin:0 auto}
@@ -410,16 +415,18 @@ const SCRIPT = `<script>
   var base=${JSON.stringify(BASE)};
   var sections=['trabajo','sobre','proyectos','contacto'];
 
-  // «I'm Feeling Lucky»: navega directo a una sección al azar.
+  // «Voy a tener suerte»: lleva directo a la primera sección/caso (Trabajo).
   if(lucky){
     lucky.addEventListener('click',function(){
-      var s=sections[Math.floor(Math.random()*sections.length)];
-      window.location.href=base+s+'/';
+      window.location.href=base+sections[0]+'/';
     });
   }
 
-  // En la portada: filtrar los resultados en vivo (gesto funcional de búsqueda).
+  // En la portada minimalista: la lista de resultados (SERP) está oculta hasta
+  // que se busca de verdad; al escribir o pulsar «Búsqueda en Google» aparece
+  // filtrada sobre el contenido real del portafolio.
   var results=document.getElementById('results');
+  var serp=document.getElementById('serp');
   if(sform && q && results){
     var items=[].slice.call(results.querySelectorAll('.result'));
     var none=document.getElementById('noresult');
@@ -427,8 +434,11 @@ const SCRIPT = `<script>
     function norm(s){ return (s||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,''); }
     function filter(){
       var query=norm(q.value.trim()), shown=0;
+      // en la home, sin texto la SERP se esconde (vuelve a la portada limpia).
+      if(serp){ serp.hidden = !query; }
+      if(!query){ return; }
       items.forEach(function(li){
-        var ok=!query || norm(li.textContent).indexOf(query)>=0;
+        var ok=norm(li.textContent).indexOf(query)>=0;
         li.style.display=ok?'':'none'; if(ok) shown++;
       });
       if(none) none.hidden=shown>0;
@@ -436,7 +446,7 @@ const SCRIPT = `<script>
     }
     q.addEventListener('input',filter);
     sform.addEventListener('submit',function(ev){
-      // Con texto escrito, filtra en la misma página; sin texto, deja navegar a Trabajo.
+      // Con texto escrito, muestra y filtra la SERP aquí; sin texto, navega a Trabajo.
       if(q.value.trim()){ ev.preventDefault(); filter(); q.blur(); }
     });
   }

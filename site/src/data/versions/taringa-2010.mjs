@@ -5,7 +5,7 @@
  * Familia «sitios icónicos»: el portafolio de Iván montado DENTRO del diseño
  * original de un sitio histórico. Aquí es un **post de Taringa!** de ~2010 —en su
  * época dorada, la enorme comunidad hispanoamericana de «posts» y puntos—: cabecera
- * verde con el logotipo «Taringa!» (la «T» y el signo «!»), buscador y menú de
+ * AZUL ROYAL con el logotipo «Taringa!» blanco (la «T» y el signo «!»), buscador y menú de
  * portal (Inicio, Posts, Comunidades, Quiero, Perfil), y una página de post de dos
  * columnas: el post a la izquierda, un sidebar de portal a la derecha.
  *
@@ -46,7 +46,7 @@ const NAV = [
   { path: 'contacto', label: 'Contacto' },
 ];
 
-/** Paleta fija (verdes, azules y acentos) para los avatares de taringueros. */
+/** Paleta fija de colores variados para los avatares de taringueros (no es la marca). */
 const AV_COLORS = ['#6aa121', '#2f7fb8', '#d8792a', '#7a4fb3', '#2b8f6b', '#b3415a', '#8a7a1f', '#4a79c7'];
 
 /** Punto base de cada post (contador de puntos semilla por sección). */
@@ -77,7 +77,7 @@ function avatar(/** @type {string} */ name, /** @type {number} */ i, /** @type {
   return `<span class="tgav${cls ? ' ' + cls : ''}" style="background:${AV_COLORS[i % AV_COLORS.length]}">${esc(initials(name))}</span>`;
 }
 
-/** Módulo del sidebar: cabecera verde + cuerpo blanco. El patrón de cada bloque. */
+/** Módulo del sidebar: cabecera azul + cuerpo blanco. El patrón de cada bloque. */
 function module(/** @type {string} */ title, /** @type {string} */ inner, /** @type {string} */ cls) {
   return `    <div class="mod${cls ? ' ' + cls : ''}">
       <div class="modhead">${title}</div>
@@ -198,7 +198,7 @@ ${items}
 
 /* ── Cuerpo del post por página ───────────────────────────────────────────────── */
 
-/** Un bloque con subtítulo verde (dentro del cuerpo del post). */
+/** Un bloque con subtítulo azul (dentro del cuerpo del post). */
 function sub(/** @type {string} */ title, /** @type {string} */ inner) {
   return `      <h2 class="psub">${title}</h2>
 ${inner}`;
@@ -332,7 +332,7 @@ function chrome(/** @type {import('../portfolio.types.d.ts').Portfolio} */ p, /*
 
   <div class="navbar">
 ${menu}
-    <span class="navextra">Posts | Comunidades | Quiero | Perfil</span>
+    <span class="navextra"><a href="${url('trabajo')}">Posts</a> | <a href="${url('proyectos')}">Comunidades</a> | <a href="${url('sobre')}">Quiero</a> | <a href="${url('')}">Perfil</a></span>
   </div>
 
   <div class="page">
@@ -382,17 +382,19 @@ export default {
 };
 
 /* ── Estilo (igual en todas las páginas) ───────────────────────────────────────
-   Verde Taringa sobre fondo gris claro, cajas blancas con cabecera verde, enlaces
-   azules, Arial/Tahoma. El post manda a la izquierda; sidebar de portal a la derecha. */
+   Azul royal de Taringa sobre fondo gris claro, cajas blancas con cabecera azul,
+   enlaces azules, Arial/Tahoma. El post manda a la izquierda; sidebar a la derecha. */
 
 const STYLE = `<style>
 /* ── /versions/taringa-2010/ — el portafolio como un post de Taringa! (~2010) ───
    GENERADA desde src/data/portfolio.mjs — no editar a mano. */
 :root{
-  --tg-green:#6aa121; --tg-green-d:#578417; --tg-green-dd:#466a12; --tg-head:#8cc63f;
-  --tg-link:#15659e; --tg-link-h:#0f4c78; --tg-text:#3a3a3a; --tg-muted:#8a8f82;
-  --tg-line:#dde2d4; --tg-soft:#f4f7ee; --tg-pale:#eef3e4; --tg-bg:#e9ece4;
-  --tg-pts:#578417; --tg-orange:#e0792a;
+  /* Azul royal de Taringa! (logo «TARINGA!» blanco sobre rectángulo azul). Los
+     nombres --tg-green* son internos: aquí llevan la paleta AZUL de la marca. */
+  --tg-green:#2456b8; --tg-green-d:#16397d; --tg-green-dd:#0f2f6b; --tg-head:#3568d6;
+  --tg-link:#15659e; --tg-link-h:#0f4c78; --tg-text:#3a3a3a; --tg-muted:#888d96;
+  --tg-line:#d6ddea; --tg-soft:#f2f5fc; --tg-pale:#eef2fb; --tg-bg:#e4e8f0;
+  --tg-pts:#1f4fb0; --tg-orange:#e0792a;
 }
 *{box-sizing:border-box}
 body{margin:0;color:var(--tg-text);line-height:1.45;font-size:12px;
@@ -402,7 +404,7 @@ a:hover{text-decoration:underline;color:var(--tg-link-h)}
 .skin{max-width:900px;margin:0 auto;background:#fff;border:1px solid #c7cdbd;
   box-shadow:0 0 16px rgba(60,80,30,.22)}
 
-/* ── cabecera verde con el logotipo Taringa! ──────────────────────────────────── */
+/* ── cabecera azul royal con el logotipo Taringa! ─────────────────────────────── */
 .topbar{background:linear-gradient(var(--tg-head),var(--tg-green));border-bottom:3px solid var(--tg-green-dd);
   padding:9px 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .logo{font-family:"Trebuchet MS",Arial,sans-serif;font-weight:800;font-size:26px;color:#fff;
@@ -413,20 +415,22 @@ a:hover{text-decoration:underline;color:var(--tg-link-h)}
 .search{margin-left:4px;display:flex;align-items:center;gap:0;flex:1 1 220px;max-width:360px}
 .search input{font:inherit;font-size:12px;border:1px solid var(--tg-green-dd);border-right:0;
   padding:4px 8px;flex:1 1 auto;min-width:0;background:#fff;color:#444;border-radius:4px 0 0 4px}
-.search button{font:inherit;font-size:12px;font-weight:700;color:var(--tg-green-dd);background:#eef3e4;
+.search button{font:inherit;font-size:12px;font-weight:700;color:var(--tg-green-dd);background:#eef2fb;
   border:1px solid var(--tg-green-dd);padding:4px 12px;cursor:pointer;border-radius:0 4px 4px 0}
 .search button:hover{background:#fff}
 .newpost{margin-left:auto;background:#fff;color:var(--tg-green-d);font-weight:700;
   border:1px solid var(--tg-green-dd);padding:4px 12px;border-radius:4px}
 .newpost:hover{background:var(--tg-pale);text-decoration:none}
 
-/* ── barra de navegación (verde oscuro) ───────────────────────────────────────── */
+/* ── barra de navegación (azul oscuro) ────────────────────────────────────────── */
 .navbar{background:var(--tg-green-d);border-bottom:1px solid var(--tg-green-dd);
   padding:0 8px;display:flex;align-items:center;gap:0;flex-wrap:wrap}
-.navbar a{color:#eaf3d8;font-weight:700;padding:6px 13px;border-right:1px solid rgba(255,255,255,.18)}
+.navbar a{color:#dbe6fb;font-weight:700;padding:6px 13px;border-right:1px solid rgba(255,255,255,.18)}
 .navbar a:hover{background:rgba(255,255,255,.14);text-decoration:none;color:#fff}
 .navbar a.on{background:#fff;color:var(--tg-green-d)}
-.navextra{margin-left:auto;color:#cfe3a8;font-size:10px;padding:6px 8px}
+.navextra{margin-left:auto;color:#cdddf7;font-size:10px;padding:6px 8px}
+.navextra a{color:#cdddf7;font-weight:700}
+.navextra a:hover{color:#fff;text-decoration:underline}
 
 /* ── cuerpo: post + sidebar ───────────────────────────────────────────────────── */
 .page{display:flex;gap:14px;padding:14px;align-items:flex-start;background:var(--tg-soft)}
@@ -459,18 +463,18 @@ a:hover{text-decoration:underline;color:var(--tg-link-h)}
   color:var(--tg-link);font-weight:700;font-size:11px;padding:6px 11px;border-radius:5px;cursor:pointer;
   font-family:inherit;line-height:1}
 .pt:hover{background:var(--tg-pale);text-decoration:none}
-.pt.pts{background:linear-gradient(#7fb52f,var(--tg-green-d));color:#fff;border-color:var(--tg-green-dd)}
-.pt.pts:hover{background:linear-gradient(#8cc63f,var(--tg-green))}
+.pt.pts{background:linear-gradient(#3568d6,var(--tg-green-d));color:#fff;border-color:var(--tg-green-dd)}
+.pt.pts:hover{background:linear-gradient(#3568d6,var(--tg-green))}
 .pt.pts .arrow{font-size:9px}
 .pt.pts .ptnum{background:rgba(255,255,255,.28);border-radius:9px;padding:0 7px;font-size:11px}
-.pt.pts.given{background:#eef3e4;color:var(--tg-green-d);border-color:var(--tg-line);cursor:default}
+.pt.pts.given{background:#eef2fb;color:var(--tg-green-d);border-color:var(--tg-line);cursor:default}
 .pt.pts.given .ptnum{background:var(--tg-green);color:#fff}
 .pt.on{background:var(--tg-green);color:#fff;border-color:var(--tg-green-dd)}
 .posttools.wide .pt{padding:9px 13px}
 
 /* ── cuerpo del post ──────────────────────────────────────────────────────────── */
 .postbody p{margin:0 0 9px}
-.postbody .lead{color:#5a5a50}
+.postbody .lead{color:#56565e}
 .psub{font-family:"Trebuchet MS",Arial,sans-serif;font-size:14px;color:var(--tg-green-d);font-weight:800;
   margin:16px 0 7px;padding-bottom:3px;border-bottom:1px solid var(--tg-pale)}
 
@@ -508,7 +512,7 @@ ul.plain .t{color:var(--tg-muted)}
 .tags.inline{margin:6px 0 0;padding-top:0;border-top:0}
 .tagslabel{color:var(--tg-muted);font-size:10px;text-transform:uppercase;letter-spacing:.05em;margin-right:4px}
 .tag{display:inline-block;font-size:10px;font-weight:700;color:var(--tg-green-d);background:var(--tg-pale);
-  border:1px solid #cfe0b0;padding:1px 8px;margin:1px;border-radius:9px}
+  border:1px solid #cdddf7;padding:1px 8px;margin:1px;border-radius:9px}
 .tag:hover{background:var(--tg-green);color:#fff;text-decoration:none}
 
 /* ── comentarios / shouts ─────────────────────────────────────────────────────── */
@@ -523,7 +527,7 @@ ul.plain .t{color:var(--tg-muted)}
 .chead .user{font-weight:700;color:var(--tg-link)}
 .cmeta{color:var(--tg-muted);font-size:10px;margin-left:6px}
 .cpts{display:inline-block;margin-left:7px;background:var(--tg-pale);color:var(--tg-pts);font-weight:700;
-  font-size:10px;border:1px solid #cfe0b0;border-radius:9px;padding:0 7px}
+  font-size:10px;border:1px solid #cdddf7;border-radius:9px;padding:0 7px}
 .ctext{margin:0 0 4px;color:#4a4a4a}
 .cactions{margin:0;font-size:10px;color:var(--tg-muted)}
 .cactions a{color:var(--tg-link);font-weight:700}
@@ -539,16 +543,16 @@ ul.plain .t{color:var(--tg-muted)}
 .username{margin:0 0 1px}
 .username .user{font-family:"Trebuchet MS",Arial,sans-serif;font-size:15px;font-weight:800;color:var(--tg-green-d)}
 .userrole{margin:0 0 5px;color:var(--tg-muted);font-size:10px}
-.userbadge{margin:0 0 9px;color:#5a5a50;font-weight:700;font-size:11px}
+.userbadge{margin:0 0 9px;color:#56565e;font-weight:700;font-size:11px}
 .userstats{list-style:none;display:flex;justify-content:space-between;margin:0 0 10px;padding:9px 0;
   border-top:1px solid var(--tg-pale);border-bottom:1px solid var(--tg-pale)}
 .userstats li{flex:1 1 0;text-align:center}
 .userstats b{display:block;color:var(--tg-green-d);font-size:14px;font-family:"Trebuchet MS",Arial,sans-serif}
 .userstats span{color:var(--tg-muted);font-size:9px;text-transform:uppercase;letter-spacing:.04em}
-.followbtn{display:block;background:linear-gradient(#7fb52f,var(--tg-green-d));color:#fff;font-weight:700;
+.followbtn{display:block;background:linear-gradient(#3568d6,var(--tg-green-d));color:#fff;font-weight:700;
   border:1px solid var(--tg-green-dd);padding:6px;border-radius:5px;text-align:center}
-.followbtn:hover{background:linear-gradient(#8cc63f,var(--tg-green));text-decoration:none}
-.followbtn.on{background:#eef3e4;color:var(--tg-green-d)}
+.followbtn:hover{background:linear-gradient(#3568d6,var(--tg-green));text-decoration:none}
+.followbtn.on{background:#eef2fb;color:var(--tg-green-d)}
 .userlinks{list-style:none;margin:9px 0 0;padding:9px 0 0;border-top:1px solid var(--tg-pale)}
 .userlinks li{padding:4px 0}
 
@@ -567,13 +571,13 @@ ul.plain .t{color:var(--tg-muted)}
 .sidenote{color:var(--tg-muted);font-size:10px;line-height:1.5;margin:4px 2px 0}
 
 /* ── pie ──────────────────────────────────────────────────────────────────────── */
-.foot{background:var(--tg-pale);border-top:1px solid var(--tg-line);padding:13px 15px;color:#6b6f60;
+.foot{background:var(--tg-pale);border-top:1px solid var(--tg-line);padding:13px 15px;color:#66666f;
   font-size:10px;line-height:1.6}
 .foot .net{font-family:"Trebuchet MS",Arial,sans-serif;font-weight:800;color:var(--tg-green-d);
   margin:0 0 8px;font-size:15px;letter-spacing:-.3px}
 .foot .net .bang{color:var(--tg-green)}
 .foot .net .slogan{font-weight:400;font-style:italic;font-size:10px;color:var(--tg-muted);margin-left:6px}
-.foot b{color:#51564a}
+.foot b{color:#4e4e58}
 .foot a{text-decoration:underline}
 
 @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
@@ -646,26 +650,34 @@ const SCRIPT = `<script>
       if(a.dataset.done) return; a.dataset.done='1'; a.textContent='+1 \\u2714'; });
   });
   document.querySelectorAll('[data-reply]').forEach(function(a){
-    a.addEventListener('click',function(ev){ ev.preventDefault(); });
+    a.addEventListener('click',function(ev){ ev.preventDefault();
+      if(a.dataset.done) return; a.dataset.done='1'; a.textContent='Respondido \\u2714'; });
   });
 
-  // Buscador: filtra los comentarios en vivo (gesto funcional de portal).
+  // Buscador de la cabecera: filtra EN VIVO el contenido del post en todas las
+  // páginas — comentarios (trayectoria), casos de trabajo, filas de listas, la
+  // tabla de intereses y el ranking de Top posts.
   var search=document.querySelector('.search input');
-  var comments=document.getElementById('comments');
-  var hint=document.getElementById('chint');
-  if(search && comments){
-    var items=[].slice.call(comments.querySelectorAll('.tgcomment'));
+  if(search){
+    var sels=['.tgcomment','.wcase','.postbody ul.plain > li','.itable tr','.toppost'];
+    var items=[];
+    sels.forEach(function(sel){ items=items.concat([].slice.call(document.querySelectorAll(sel))); });
+    var hint=document.getElementById('chint');
+    var hintDefault=hint?hint.textContent:'';
     function norm(s){ return (s||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,''); }
-    search.addEventListener('input',function(){
-      var q=norm(search.value.trim()), shown=0;
-      items.forEach(function(li){
-        var ok=!q || norm(li.textContent).indexOf(q)>=0;
-        li.style.display=ok?'':'none'; if(ok) shown++;
+    function run(){
+      var raw=search.value.trim(), q=norm(raw), shown=0;
+      items.forEach(function(el){
+        var ok=!q || norm(el.textContent).indexOf(q)>=0;
+        el.style.display=ok?'':'none'; if(ok) shown++;
       });
       if(hint) hint.textContent = q
-        ? (shown+' comentario'+(shown===1?'':'s')+' para \\u00ab'+search.value.trim()+'\\u00bb.')
-        : 'Firmas de los equipos con los que ha trabajado. Cada uno dej\\u00f3 sus puntos.';
-    });
+        ? (shown+' resultado'+(shown===1?'':'s')+' para \\u00ab'+raw+'\\u00bb.')
+        : hintDefault;
+    }
+    search.addEventListener('input',run);
+    var sf=search.closest('form');
+    if(sf) sf.addEventListener('submit',function(ev){ ev.preventDefault(); run(); });
   }
 })();
 </script>`;

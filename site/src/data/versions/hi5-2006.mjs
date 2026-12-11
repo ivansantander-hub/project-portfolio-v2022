@@ -5,11 +5,11 @@
  * Familia «sitios icónicos»: el portafolio de Iván montado DENTRO del diseño
  * original de un sitio histórico. Aquí es SU perfil de **hi5** de ~2006 —la red
  * social que reinó en Latinoamérica a mediados de los 2000—: cabecera blanca con
- * el logotipo «hi5» naranja (el «5» dentro de una pastilla destacada), barra de
- * navegación propia (Inicio, Perfil, Amigos, Fotos, Grupos, Buscar) y un layout
- * de dos columnas «ordenado en cajas»: cajas blancas con cabecera naranja
- * redondeada, acentos amarillo y azul, Verdana/Arial, enlaces azules y el guiño
- * «hi5 Networks».
+ * el logotipo «hi5» —«hi» en AZUL y el «5» en AMARILLO/NARANJA dentro de una
+ * pastilla, con una ESTRELLITA al lado—, barra de navegación propia (Inicio,
+ * Perfil, Amigos, Fotos, Grupos, Buscar) y un layout de dos columnas «ordenado en
+ * cajas»: cajas blancas con cabecera AZUL redondeada, acentos amarillo y naranja,
+ * Verdana/Arial, enlaces azules y el guiño «hi5 Networks».
  *
  * Perfil: foto (placeholder), nombre, estado/mood, datos (país = Medellín,
  * Colombia —hi5 reinó en LatAm—, «miembro desde» 2006, última conexión), un
@@ -22,9 +22,10 @@
  * MySpace 2005 es CAÓTICO y oscuro (fondo con patrón azul, HTML personalizado,
  * reproductor). Friendster 2003 es LIMPIO y celeste, con sus Testimonials.
  * Thefacebook 2004 es SOBRIO, azul marino y blanco, puras fichas. hi5 ~2006 va
- * por otro lado: VIVO pero ORDENADO EN CAJAS, blanco con naranja/amarillo y azul,
- * cajas con cabecera de color redondeada y un aire latino —nunca el azul de
- * Facebook, el celeste de Friendster ni el caos naranja oscuro de MySpace.
+ * por otro lado: VIVO pero ORDENADO EN CAJAS, blanco con AZUL de marca y acentos
+ * amarillo/naranja (el logo «hi» azul + «5» amarillo con estrella), cajas con
+ * cabecera azul redondeada y un aire latino —nunca una cabecera 100% naranja, ni
+ * el azul marino de Facebook, ni el caos naranja oscuro de MySpace.
  *
  * Fuentes: «Hi5» (Wikipedia; lanzado el 27 de junio de 2003 por Ramu
  * Yalamanchi; hacia 2007 segundo en tráfico solo por detrás de MySpace; «most
@@ -46,8 +47,8 @@ const NAV = [
   { path: 'contacto', label: 'Contacto' },
 ];
 
-/** Paleta fija (naranjas, amarillos y azules hi5) para las miniaturas de amigos y firmas. */
-const AV_COLORS = ['#f7941e', '#f6b42b', '#2f93d6', '#e8762a', '#6ab04c', '#d65a9a', '#f0a500', '#4a79c7'];
+/** Paleta fija (azules de marca + amarillos/naranjas hi5) para miniaturas y firmas. */
+const AV_COLORS = ['#2e5aa8', '#f6b42b', '#2f93d6', '#f7941e', '#4a79c7', '#6ab04c', '#2e5aa8', '#f0a500'];
 
 function shotImg(/** @type {import('../portfolio.types.d.ts').CaseMedia} */ m) {
   if (m.kind === 'phones') {
@@ -271,7 +272,7 @@ function chrome(/** @type {import('../portfolio.types.d.ts').Portfolio} */ p, /*
 `<div class="skin">
 
   <div class="topbar">
-    <a class="logo" href="${url('')}">hi<span class="five">5</span></a>
+    <a class="logo" href="${url('')}"><span class="hi">hi</span><span class="five">5</span><span class="star" aria-hidden="true">&#9733;</span></a>
     <span class="slogan">tu mundo, tu gente</span>
     <form class="search" role="search" onsubmit="return false">
       <input type="text" placeholder="Buscar personas" aria-label="Buscar en hi5">
@@ -281,7 +282,7 @@ function chrome(/** @type {import('../portfolio.types.d.ts').Portfolio} */ p, /*
 
   <div class="navbar">
 ${menu}
-    <span class="navextra">Perfil | Amigos | Fotos | Grupos</span>
+    <span class="navextra"><a href="${url('')}">Perfil</a> | <a href="${url('sobre')}">Amigos</a> | <a href="${url('trabajo')}">Fotos</a> | <a href="${url('proyectos')}">Grupos</a></span>
   </div>
 
   <div class="page">
@@ -335,42 +336,49 @@ const STYLE = `<style>
 /* ── /versions/hi5-2006/ — perfil de hi5 (~2006), multipágina ───────────────────
    GENERADA desde src/data/portfolio.mjs — no editar a mano. */
 :root{
+  /* Azul de marca (#2e5aa8) como color primario; amarillo/naranja como acentos
+     (el logo real: «hi» azul + «5» amarillo con estrella). */
   --h5orange:#f7941e; --h5orange2:#e8762a; --h5yellow:#f6b42b; --h5blue:#2f93d6;
-  --h5link:#1a6bb5; --h5head:#fef0dc; --h5line:#f0c48a; --h5pale:#fff8ee;
-  --h5text:#3a3a3a; --h5soft:#faf6ef;
+  --h5blue2:#2e5aa8; --h5link:#1a6bb5; --h5head:#fef0dc; --h5line:#bcd3ea;
+  --h5pale:#f4f8fd; --h5text:#3a3a3a; --h5soft:#f2f6fb;
 }
 *{box-sizing:border-box}
 body{margin:0;color:var(--h5text);line-height:1.45;font-size:11px;
   font-family:Verdana,Arial,Helvetica,sans-serif;
-  background:#f3ede2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Crect width='28' height='28' fill='%23f3ede2'/%3E%3Ccircle cx='14' cy='14' r='2' fill='%23f7941e' opacity='.18'/%3E%3C/svg%3E")}
+  background:#e7eef7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Crect width='28' height='28' fill='%23e7eef7'/%3E%3Ccircle cx='14' cy='14' r='2' fill='%232e5aa8' opacity='.16'/%3E%3C/svg%3E")}
 a{color:var(--h5link);text-decoration:none}
 a:hover{text-decoration:underline;color:var(--h5orange2)}
 .skin{max-width:780px;margin:0 auto;background:#ffffff;border:1px solid var(--h5line);
   box-shadow:0 0 16px rgba(120,80,20,.28)}
 
-/* ── cabecera blanca con el logotipo hi5 (el «5» en pastilla) ──────────────────── */
-.topbar{background:linear-gradient(#ffffff,#fdf3e3);border-bottom:3px solid var(--h5orange);
+/* ── cabecera blanca con el logotipo hi5 («hi» azul + «5» amarillo + estrella) ──── */
+.topbar{background:linear-gradient(#ffffff,#eef4fb);border-bottom:3px solid var(--h5blue2);
   padding:9px 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .logo{font-family:"Trebuchet MS",Verdana,Arial,sans-serif;font-weight:800;font-size:28px;
-  color:var(--h5orange);text-decoration:none;letter-spacing:-1px;line-height:1}
+  color:var(--h5blue2);text-decoration:none;letter-spacing:-1px;line-height:1;white-space:nowrap}
 .logo:hover{text-decoration:none}
-.logo .five{display:inline-block;background:var(--h5orange);color:#fff;border-radius:7px;
-  padding:0 7px;margin-left:2px;box-shadow:0 1px 0 #c96f00}
-.slogan{color:var(--h5orange2);font-style:italic;font-size:11px}
+.logo .hi{color:var(--h5blue2)}
+.logo .five{display:inline-block;background:linear-gradient(var(--h5yellow),var(--h5orange));color:#fff;
+  border-radius:7px;padding:0 7px;margin-left:2px;box-shadow:0 1px 0 #c96f00}
+.logo .star{color:var(--h5yellow);font-size:15px;vertical-align:super;margin-left:2px;
+  text-shadow:0 1px 0 rgba(200,120,0,.35)}
+.slogan{color:var(--h5blue2);font-style:italic;font-size:11px}
 .search{margin-left:auto;display:flex;align-items:center;gap:0}
 .search input{font:inherit;font-size:11px;border:1px solid var(--h5line);padding:3px 6px;width:120px;
   background:#fff;color:#444;border-radius:3px 0 0 3px}
-.search button{font:inherit;font-size:11px;font-weight:700;color:#fff;background:var(--h5orange);
-  border:1px solid #c96f00;border-left:0;padding:3px 10px;cursor:pointer;border-radius:0 3px 3px 0}
-.search button:hover{background:var(--h5orange2)}
+.search button{font:inherit;font-size:11px;font-weight:700;color:#fff;background:var(--h5blue2);
+  border:1px solid #244b86;border-left:0;padding:3px 10px;cursor:pointer;border-radius:0 3px 3px 0}
+.search button:hover{background:#244b86}
 
-/* ── barra de navegación naranja ──────────────────────────────────────────────── */
-.navbar{background:linear-gradient(var(--h5orange),#ef7f10);border-bottom:1px solid #c96f00;
+/* ── barra de navegación azul ─────────────────────────────────────────────────── */
+.navbar{background:linear-gradient(var(--h5blue2),#244b86);border-bottom:1px solid #1f4680;
   padding:0 8px;display:flex;align-items:center;gap:0;flex-wrap:wrap}
 .navbar a{color:#fff;font-weight:700;padding:5px 12px;border-right:1px solid rgba(255,255,255,.3)}
 .navbar a:hover{background:rgba(255,255,255,.25);text-decoration:none}
-.navbar a.on{background:#fff;color:var(--h5orange2)}
-.navextra{margin-left:auto;color:#fff4e4;font-size:10px;padding:5px 8px}
+.navbar a.on{background:#fff;color:var(--h5blue2)}
+.navextra{margin-left:auto;color:#dbe6f6;font-size:10px;padding:5px 8px}
+.navextra a{color:inherit;text-decoration:none}
+.navextra a:hover{color:#fff;text-decoration:underline}
 
 /* ── dos columnas sobre fondo cálido muy claro ────────────────────────────────── */
 .page{display:flex;gap:14px;padding:14px;align-items:flex-start;background:var(--h5soft)}
@@ -383,7 +391,7 @@ a:hover{text-decoration:underline;color:var(--h5orange2)}
   font-size:52px;font-weight:800;color:#fff;background:linear-gradient(150deg,#f6b42b,#f7941e);
   font-family:"Trebuchet MS",Verdana,Arial,sans-serif;letter-spacing:2px;border-radius:4px}
 .namebar{font-family:"Trebuchet MS",Verdana,Arial,sans-serif;font-size:16px;font-weight:800;
-  color:var(--h5orange2);line-height:1.2;margin-bottom:2px}
+  color:var(--h5blue2);line-height:1.2;margin-bottom:2px}
 .mood{margin:0 0 9px;color:#6a6a6a}
 .mood b{color:var(--h5orange2)}
 
@@ -399,10 +407,10 @@ a:hover{text-decoration:underline;color:var(--h5orange2)}
 
 /* ── cajas con cabecera de color redondeada ───────────────────────────────────── */
 .h5box{border:1px solid var(--h5line);margin-bottom:12px;background:#fff;border-radius:7px;overflow:hidden}
-.h5head{background:linear-gradient(var(--h5orange),#ef7f10);color:#fff;font-weight:700;font-size:11px;
+.h5head{background:linear-gradient(var(--h5blue2),#244b86);color:#fff;font-weight:700;font-size:11px;
   padding:5px 10px;font-family:"Trebuchet MS",Verdana,Arial,sans-serif}
 .h5head.yellow{background:linear-gradient(var(--h5yellow),#eaa017)}
-.h5head .count{float:right;font-weight:700;color:var(--h5orange2);background:#fff;border-radius:9px;
+.h5head .count{float:right;font-weight:700;color:var(--h5blue2);background:#fff;border-radius:9px;
   padding:0 8px;font-size:10px}
 .h5body{padding:8px 10px}
 .h5body p{margin:0 0 7px}
@@ -410,19 +418,19 @@ a:hover{text-decoration:underline;color:var(--h5orange2)}
 .col.left .h5body{padding:7px 9px}
 
 /* nombre y cargo del perfil */
-.pname{font-family:"Trebuchet MS",Verdana,Arial,sans-serif;font-size:20px;color:var(--h5orange2);
+.pname{font-family:"Trebuchet MS",Verdana,Arial,sans-serif;font-size:20px;color:var(--h5blue2);
   font-weight:800;margin:0 0 1px;line-height:1.2}
 .psub{color:#7a7266;margin:0 0 12px;font-size:11px}
 
 /* contador de visitas */
 .visits .h5body{background:var(--h5pale);text-align:center}
 .counter{margin:0 0 2px;color:#555;font-size:12px}
-.counter b{color:var(--h5orange2);font-size:18px;font-family:"Trebuchet MS",Verdana,Arial,sans-serif}
+.counter b{color:var(--h5blue2);font-size:18px;font-family:"Trebuchet MS",Verdana,Arial,sans-serif}
 .countnote{margin:0;color:#998f80;font-size:9px}
 
 /* tabla de ficha (etiqueta | valor) */
 .dtable,.itable{width:100%;border-collapse:collapse}
-.dtable th,.itable th{color:var(--h5orange2);text-align:left;vertical-align:top;font-weight:700;
+.dtable th,.itable th{color:var(--h5blue2);text-align:left;vertical-align:top;font-weight:700;
   white-space:nowrap;width:1%;padding:3px 10px 3px 0}
 .dtable td,.itable td{vertical-align:top;padding:3px 0;border-bottom:1px solid var(--h5pale);color:#4a4a4a}
 .dtable tr:last-child td,.dtable tr:last-child th{border-bottom:0}
@@ -435,7 +443,7 @@ a:hover{text-decoration:underline;color:var(--h5orange2)}
 
 /* amigos: miniaturas */
 .friendcount{color:#555;margin:0 0 4px}
-.friendcount b{color:var(--h5orange2);font-size:14px}
+.friendcount b{color:var(--h5blue2);font-size:14px}
 .hint{color:#8a8072;font-size:10px;margin:0 0 9px}
 .friends{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
 .friend{text-align:center}
@@ -468,7 +476,7 @@ a:hover{text-decoration:underline;color:var(--h5orange2)}
 .phones{display:inline-flex;gap:3px;justify-content:center;flex-wrap:wrap}
 .shot.phone{width:42px;height:88px;border-width:1px}
 .wbody{flex:1 1 auto;min-width:0}
-.cname{font-size:13px;font-weight:700;color:var(--h5orange2);margin:0 0 1px}
+.cname{font-size:13px;font-weight:700;color:var(--h5blue2);margin:0 0 1px}
 .cmeta{color:#9a9080;font-size:10px;text-transform:uppercase;letter-spacing:.04em;margin:0 0 6px}
 .tags{margin-top:6px}
 .tag{display:inline-block;font-size:10px;font-weight:700;color:var(--h5orange2);background:var(--h5head);
@@ -476,17 +484,17 @@ a:hover{text-decoration:underline;color:var(--h5orange2)}
 ul.plain{list-style:none;padding:0;margin:0}
 ul.plain li{padding:5px 0;border-bottom:1px solid var(--h5pale)}
 ul.plain li:last-child{border-bottom:0}
-ul.plain li b{color:var(--h5orange2)}
+ul.plain li b{color:var(--h5blue2)}
 ul.plain .r{font-weight:700;color:#333}
 ul.plain .t{color:#9a9080}
 .stackrow{margin:0 0 7px}
-.stackrow b{color:var(--h5orange2)}
+.stackrow b{color:var(--h5blue2)}
 .loc{color:#8a8072;margin-top:10px}
 
 /* ── pie ──────────────────────────────────────────────────────────────────────── */
 .foot{background:var(--h5pale);border-top:1px solid var(--h5line);padding:12px 14px;color:#7a7266;
   font-size:10px;line-height:1.6}
-.foot .net{font-family:"Trebuchet MS",Verdana,Arial,sans-serif;font-weight:800;color:var(--h5orange);
+.foot .net{font-family:"Trebuchet MS",Verdana,Arial,sans-serif;font-weight:800;color:var(--h5blue2);
   margin:0 0 8px;font-size:13px;letter-spacing:-.3px}
 .foot b{color:#5a5248}
 .foot a{text-decoration:underline}
@@ -532,22 +540,23 @@ const SCRIPT = `<script>
     el.textContent = n.toLocaleString('es');
   }
 
-  // Búsqueda: filtra la lista de amigos en vivo (gesto funcional).
+  // Búsqueda «Buscar personas»: filtra en vivo el contenido de la página
+  // (amigos, libro de visitas, casos, listas, stack…), no solo la portada.
   var search=document.querySelector('.search input');
-  var friends=document.getElementById('friends');
-  var hint=document.getElementById('fhint');
-  if(search && friends){
-    var items=[].slice.call(friends.querySelectorAll('.friend'));
-    function norm(s){ return (s||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,''); }
+  if(search){
+    var hint=document.getElementById('fhint');
+    var hintDefault=hint?hint.textContent:'';
+    var sitems=[].slice.call(document.querySelectorAll('.friend,.gbentry,.wcase,ul.plain > li,.stackrow'));
+    function snorm(s){ return (s||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,''); }
     search.addEventListener('input',function(){
-      var q=norm(search.value.trim()), shown=0;
-      items.forEach(function(li){
-        var ok=!q || norm(li.textContent).indexOf(q)>=0;
-        li.style.display=ok?'':'none'; if(ok) shown++;
+      var q=snorm(search.value.trim()), shown=0;
+      sitems.forEach(function(el){
+        var ok=!q || snorm(el.textContent).indexOf(q)>=0;
+        el.style.display=ok?'':'none'; if(ok) shown++;
       });
       if(hint) hint.textContent = q
         ? (shown+' resultado'+(shown===1?'':'s')+' para \\u00ab'+search.value.trim()+'\\u00bb.')
-        : 'Herramientas y tecnolog\\u00edas con las que trabaja a diario.';
+        : hintDefault;
     });
   }
 })();

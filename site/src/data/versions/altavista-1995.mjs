@@ -3,16 +3,19 @@
  * Renderizador de la versión «AltaVista 1995» — MULTIPÁGINA.
  *
  * Familia «sitios icónicos»: el portafolio de Iván montado DENTRO del diseño
- * original de un sitio histórico. Aquí, AltaVista tal como se veía en 1995-1997:
- * el primer gran buscador, pero NO minimalista como Google 1998 — un PORTAL
- * DENSO. Cabecera azul con el logotipo «AltaVista» (montaña + sol), una caja de
- * búsqueda ANCHA con menú desplegable («Buscar: la Web / Imágenes / Vídeo /
- * Noticias»), botón «Search» y enlaces «Advanced Search» y «Help»; una fila de
- * categorías del portal arriba y una columna lateral de categorías; y resultados
- * densos con título azul subrayado, descripción, la URL en verde y la línea de
- * detalles de la época (tamaño «3K», fecha, idioma, «[Traducir]» como guiño a
- * Babel Fish). Cada resultado es una sección o un caso del portafolio.
- * GENERADA desde src/data/portfolio.mjs — no editar a mano.
+ * original de un sitio histórico. Aquí, AltaVista tal como se veía como portal
+ * «AltaVista Connections» (1998-1999): el primer gran buscador, pero NO
+ * minimalista como Google 1998 — un PORTAL DENSO. Cabecera AZUL con una banda de
+ * MONTAÑAS NEVADAS, el logotipo «AltaVista» y el texto «AltaVista Connections»
+ * con el lema «The most powerful and useful guide to the Net» y la fecha a la
+ * derecha; debajo, el BLOQUE AMARILLO característico con el buscador —los radios
+ * «Páginas web · Imágenes · Vídeo · Audio» encima, la caja ANCHA, el botón
+ * «Search» y los enlaces «Advanced Search» y «Help»—; una fila de categorías del
+ * portal arriba (navegables) y una columna lateral de categorías (navegables); y
+ * resultados densos con título azul subrayado, descripción, la URL en verde y la
+ * línea de detalles de la época (tamaño «3K», fecha, idioma, «[Traducir]» como
+ * guiño a Babel Fish). Cada resultado es una sección o un caso del portafolio, y
+ * los radios filtran el tipo de resultado. GENERADA desde portfolio.mjs.
  *
  * Fuentes (Wikipedia, «AltaVista»): AltaVista abrió al público el 15 de diciembre
  * de 1995 como escaparate tecnológico de Digital Equipment Corporation (DEC),
@@ -34,13 +37,28 @@ const NAV = [
   { path: 'contacto', label: 'Contacto' },
 ];
 
-/** Las categorías del portal (fila superior) — guiño decorativo de la época. */
-const PORTAL_CATS = ['Imágenes', 'MP3/Audio', 'Vídeo', 'Directorio', 'Noticias', 'Mapas', 'Babel Fish', 'Compras'];
+/** Las categorías del portal (fila superior) — navegan a la sección más cercana. */
+const PORTAL_CATS = [
+  { label: 'Imágenes', path: 'trabajo' },
+  { label: 'MP3/Audio', path: 'proyectos' },
+  { label: 'Vídeo', path: 'proyectos' },
+  { label: 'Directorio', path: 'sobre' },
+  { label: 'Noticias', path: 'sobre' },
+  { label: 'Mapas', path: 'contacto' },
+  { label: 'Babel Fish', path: 'sobre' },
+  { label: 'Compras', path: 'proyectos' },
+];
 
-/** La columna lateral de categorías del portal — decorativa, estilo 1997. */
+/** La columna lateral de categorías del portal — navegan a la sección más cercana. */
 const SIDE_CATS = [
-  'Ordenadores e Internet', 'Negocios y finanzas', 'Ciencia y tecnología',
-  'Arte y cultura', 'Noticias y medios', 'Salud', 'Referencia', 'Regional',
+  { label: 'Ordenadores e Internet', path: 'trabajo' },
+  { label: 'Negocios y finanzas', path: 'sobre' },
+  { label: 'Ciencia y tecnología', path: 'proyectos' },
+  { label: 'Arte y cultura', path: 'proyectos' },
+  { label: 'Noticias y medios', path: 'sobre' },
+  { label: 'Salud', path: 'contacto' },
+  { label: 'Referencia', path: 'sobre' },
+  { label: 'Regional', path: 'contacto' },
 ];
 
 /** Las URL «de la época» que se pintan en verde bajo cada enlace azul. */
@@ -79,25 +97,27 @@ function shotImg(/** @type {import('../portfolio.types.d.ts').CaseMedia} */ m) {
 
 function searchForm(/** @type {import('../portfolio.types.d.ts').Portfolio} */ p) {
   const term = esc(p.profile.name);
-  return `    <form class="sform" id="sform" action="${url('trabajo')}" method="get" role="search">
+  return `  <div class="avsearch">
+    <div class="avradios" id="avradios" role="radiogroup" aria-label="Tipo de resultado">
+      <label class="avradio"><input type="radio" name="avkind" value="web" checked> P&aacute;ginas web</label>
+      <label class="avradio"><input type="radio" name="avkind" value="images"> Im&aacute;genes</label>
+      <label class="avradio"><input type="radio" name="avkind" value="video"> V&iacute;deo</label>
+      <label class="avradio"><input type="radio" name="avkind" value="audio"> Audio</label>
+    </div>
+    <form class="sform" id="sform" action="${url('trabajo')}" method="get" role="search">
       <div class="srow">
-        <label class="slbl" for="scope">Buscar:</label>
-        <select class="sscope" id="scope" name="scope" aria-label="Buscar en">
-          <option>la Web</option>
-          <option>Imágenes</option>
-          <option>Vídeo</option>
-          <option>Noticias</option>
-        </select>
+        <label class="slbl" for="q">Buscar:</label>
         <input class="sbox" id="q" name="q" type="text" value="${term}" aria-label="Términos de búsqueda" autocomplete="off">
         <button class="sbtn" id="go" type="submit">Search</button>
       </div>
       <div class="slinks">
-        <a href="#" id="advanced">Advanced Search</a> &middot;
-        <a href="#" id="help">Help</a> &middot;
+        <a href="${url('sobre')}" id="advanced">Advanced Search</a> &middot;
+        <a href="${url('sobre')}" id="help">Help</a> &middot;
         <label class="babel"><input type="checkbox" id="babel"> Babel Fish</label>
         <span class="tip">Consejo: usa <b>+casos</b> para forzar una palabra, <b>-ruido</b> para excluirla.</span>
       </div>
-    </form>`;
+    </form>
+  </div>`;
 }
 
 /* ── Página de inicio: la portada densa de AltaVista + resultados ─────────────── */
@@ -105,33 +125,34 @@ function searchForm(/** @type {import('../portfolio.types.d.ts').Portfolio} */ p
 function homeMain(/** @type {import('../portfolio.types.d.ts').Portfolio} */ p) {
   const sectionResults = [
     {
-      href: url('trabajo'), rurl: RESULT_URL.trabajo, lang: 'Spanish',
+      href: url('trabajo'), rurl: RESULT_URL.trabajo, lang: 'Spanish', kind: 'web',
       title: `${p.copy.casesTitle} — ${p.profile.name}`,
       snippet: `${p.copy.casesIntro} ${p.cases.length} casos con pantallas reales: ${p.cases.map(c => c.name).join(', ')}.`,
     },
     {
-      href: url('sobre'), rurl: RESULT_URL.sobre, lang: 'Spanish',
+      href: url('sobre'), rurl: RESULT_URL.sobre, lang: 'Spanish', kind: 'web',
       title: `${p.copy.aboutTitle}: ${p.copy.aboutHeading} — ${p.profile.name}`,
       snippet: `${p.copy.aboutLead} ${p.profile.roleFull} en ${p.profile.locationShort}.`,
     },
     {
-      href: url('proyectos'), rurl: RESULT_URL.proyectos, lang: 'Spanish',
+      href: url('proyectos'), rurl: RESULT_URL.proyectos, lang: 'Spanish', kind: 'web',
       title: `${p.copy.projectsTitle}: ${p.copy.projectsHeading}`,
       snippet: `${p.copy.projectsIntro} ${p.projects.length} proyectos propios, entre ellos ${p.projects.slice(0, 3).map(pr => pr.title).join('; ')}.`,
     },
     {
-      href: url('contacto'), rurl: RESULT_URL.contacto, lang: 'Spanish',
+      href: url('contacto'), rurl: RESULT_URL.contacto, lang: 'Spanish', kind: 'web',
       title: `${p.copy.contactTitle} — ${p.copy.contactHeading}`,
       snippet: `${p.copy.contactBody} LinkedIn, GitHub y correo.`,
     },
     {
-      href: url('sobre'), rurl: RESULT_URL.sobre + '#numeros', lang: 'Spanish',
+      href: url('sobre'), rurl: RESULT_URL.sobre + '#numeros', lang: 'Spanish', kind: 'web',
       title: `${p.copy.numbersTitle}: ${p.numbers.map(n => n.value).join(' · ')}`,
       snippet: p.numbers.map(n => `${n.value} ${n.label}`).join('. ') + '.',
     },
   ];
+  // Los casos llevan pantallas reales: cuentan como «Imágenes» para el filtro de radios.
   const caseResults = p.cases.map(c => ({
-    href: url('trabajo'), rurl: 'www.ivansantander.com/trabajo/' + esc(c.slug), lang: 'Spanish',
+    href: url('trabajo'), rurl: 'www.ivansantander.com/trabajo/' + esc(c.slug), lang: 'Spanish', kind: 'web images',
     title: `${c.name} — ${c.meta}`,
     snippet: `${c.description} Hecho con ${c.stack.join(', ')}.`,
   }));
@@ -139,7 +160,7 @@ function homeMain(/** @type {import('../portfolio.types.d.ts').Portfolio} */ p) 
 
   const items = results.map((r, i) => {
     const m = meta(i);
-    return `      <li class="result">
+    return `      <li class="result" data-kind="${esc(r.kind)}">
         <span class="rnum">${i + 1}.</span>
         <a class="rtitle" href="${r.href}">${esc(r.title)}</a>
         <div class="rsnippet">${esc(r.snippet)}</div>
@@ -239,7 +260,7 @@ function tabs(/** @type {string} */ active) {
 }
 
 function portalBar() {
-  return PORTAL_CATS.map(c => `      <a href="#">${esc(c)}</a>`).join('\n');
+  return PORTAL_CATS.map(c => `      <a href="${url(c.path)}">${esc(c.label)}</a>`).join('\n');
 }
 
 function sidebar() {
@@ -247,7 +268,7 @@ function sidebar() {
     <div class="sidebox">
       <p class="sidehead">CATEGOR&Iacute;AS</p>
       <ul class="sidelist">
-${SIDE_CATS.map(c => `        <li><a href="#">${esc(c)}</a></li>`).join('\n')}
+${SIDE_CATS.map(c => `        <li><a href="${url(c.path)}">${esc(c.label)}</a></li>`).join('\n')}
       </ul>
     </div>
     <div class="sidebox">
@@ -275,12 +296,24 @@ ${portalBar()}
   </div>
 
   <div class="header">
-    <a class="headlogo" href="${url('')}">${logo('big')}</a>
-    <div class="headsearch">
-      <p class="tagline">La gu&iacute;a m&aacute;s potente y &uacute;til de la Red para encontrar a ${esc(p.profile.name)}.</p>
-${searchForm(p)}
+    <svg class="mtns" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+      <polygon points="0,120 110,58 250,100 390,42 520,94 650,32 800,92 940,50 1080,96 1200,64 1200,120" fill="#bcd0ee"/>
+      <polygon points="110,58 142,82 78,82" fill="#ffffff"/>
+      <polygon points="390,42 430,70 350,70" fill="#ffffff"/>
+      <polygon points="650,32 694,64 606,64" fill="#ffffff"/>
+      <polygon points="940,50 978,76 902,76" fill="#ffffff"/>
+    </svg>
+    <div class="headrow">
+      <a class="headlogo" href="${url('')}">${logo('big')}</a>
+      <div class="headinfo">
+        <p class="connections">AltaVista Connections</p>
+        <p class="tagline">The most powerful and useful guide to the Net</p>
+      </div>
+      <p class="headdate"><span id="avdate">&mdash;</span></p>
     </div>
   </div>
+
+${searchForm(p)}
 
   <div class="tabrow">
 ${tabs(active)}
@@ -350,12 +383,24 @@ a:visited{color:var(--vlink)}
 .portalbar a:last-child{border-right:0}
 .portalbar a:hover{text-decoration:underline;background:#cfd9ec}
 
-/* ── cabecera azul con logo + caja ────────────────────────────────────────── */
-.header{background:linear-gradient(180deg,var(--navy2),var(--navy));color:#fff;
-  padding:12px 14px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+/* ── cabecera azul con banda de montañas nevadas + «AltaVista Connections» ──── */
+.header{position:relative;overflow:hidden;color:#fff;
+  background:linear-gradient(180deg,var(--navy2) 0%,var(--navy) 72%);padding:12px 14px 30px}
+.mtns{position:absolute;left:0;right:0;bottom:0;width:100%;height:46px;display:block;opacity:.85;pointer-events:none}
+.headrow{position:relative;z-index:1;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .headlogo{text-decoration:none;flex:0 0 auto}
 .headlogo:hover{text-decoration:none}
-.headsearch{flex:1 1 420px;min-width:260px}
+.headinfo{flex:1 1 auto;min-width:160px}
+.connections{margin:0;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-weight:700;
+  font-size:17px;color:#fff;letter-spacing:-.3px;line-height:1.1}
+.headdate{margin:0;align-self:flex-start;color:#cfe0ff;font-size:11.5px;white-space:nowrap}
+
+/* ── bloque amarillo del buscador (el elemento icónico de AltaVista) ───────── */
+.avsearch{background:linear-gradient(180deg,#ffe14a,#ffd21f);border-top:1px solid #e9b300;
+  border-bottom:1px solid #c79600;padding:9px 14px}
+.avradios{display:flex;flex-wrap:wrap;gap:3px 16px;margin:0 0 8px;font-size:12px;font-weight:700;color:#5a4600}
+.avradio{display:inline-flex;align-items:center;gap:4px;cursor:pointer}
+.avradio input{margin:0;vertical-align:middle}
 
 /* logotipo AltaVista: marca (montaña + sol) + palabra */
 .avlogo{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
@@ -379,19 +424,18 @@ a:visited{color:var(--vlink)}
 /* formulario de búsqueda */
 .sform{margin:0}
 .srow{display:flex;gap:6px;align-items:stretch;flex-wrap:wrap}
-.slbl{color:#fff;font-size:12px;align-self:center}
-.sscope{font-family:Arial,Helvetica,sans-serif;font-size:12px;border:1px solid #9bb3d8;padding:2px;background:#fff;color:#000}
-.sbox{font-family:Arial,Helvetica,sans-serif;font-size:14px;padding:3px 5px;border:2px inset #cfd6e4;
+.slbl{color:#5a4600;font-size:12px;font-weight:700;align-self:center}
+.sbox{font-family:Arial,Helvetica,sans-serif;font-size:14px;padding:3px 5px;border:2px inset #d8c060;
   flex:1 1 340px;min-width:160px;background:#fff;color:#000}
 .sbtn{font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:700;color:#002d6b;
-  background:linear-gradient(#fff,#d9e2f2);border:1px outset #cfd6e4;padding:3px 16px;cursor:pointer}
+  background:linear-gradient(#fff,#e7ecf6);border:1px outset #c7b25a;padding:3px 16px;cursor:pointer}
 .sbtn:active{border-style:inset}
-.slinks{margin-top:6px;font-size:11.5px;color:#cfdcf5}
-.slinks a{color:#ffe08a}
-.slinks .babel{color:#fff;margin-left:2px}
+.slinks{margin-top:6px;font-size:11.5px;color:#6b5400}
+.slinks a{color:var(--blue)}
+.slinks .babel{color:#5a4600;margin-left:2px}
 .slinks .babel input{vertical-align:middle;margin:0 3px 0 0}
-.slinks .tip{display:block;margin-top:4px;color:#aebfe0;font-size:11px}
-.slinks .tip b{color:#fff;font-family:"Courier New",monospace}
+.slinks .tip{display:block;margin-top:4px;color:#7a6200;font-size:11px}
+.slinks .tip b{color:#4a3a00;font-family:"Courier New",monospace}
 
 /* ── pestañas de sección (navegación real del portafolio) ─────────────────── */
 .tabrow{background:#c9d4e8;border-bottom:3px solid var(--navy);padding:5px 8px 0;font-size:12.5px}
@@ -471,7 +515,8 @@ table.stack .k{color:var(--green);font-weight:700;white-space:nowrap}
 
 @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
 @media (max-width:640px){
-  .header{gap:10px}
+  .headrow{gap:10px}
+  .headdate{width:100%}
   .avlogo.big .avword{font-size:24px}
   .body{flex-direction:column}
   .side{flex:1 1 auto;width:100%;display:flex;flex-wrap:wrap;gap:12px}
@@ -489,6 +534,15 @@ const SCRIPT = `<script>
   var sform=document.getElementById('sform');
   var q=document.getElementById('q');
   var base=${JSON.stringify(BASE)};
+  function norm(s){ return (s||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,''); }
+
+  // Fecha a la derecha de la cabecera (como el portal «AltaVista Connections»).
+  var dateEl=document.getElementById('avdate');
+  if(dateEl){
+    try{ dateEl.textContent=new Date().toLocaleDateString('es-ES',
+      {weekday:'long',year:'numeric',month:'long',day:'numeric'}); }
+    catch(e){ dateEl.textContent=''; }
+  }
 
   // Babel Fish: guiño inocuo — muestra/oculta los enlaces [Traducir].
   var babel=document.getElementById('babel');
@@ -500,23 +554,40 @@ const SCRIPT = `<script>
     babel.addEventListener('change',sync);
   }
 
-  // En la portada: filtrar los resultados en vivo (gesto funcional de búsqueda).
+  // En la portada: filtrar los resultados en vivo por TEXTO y por TIPO (radios).
   var results=document.getElementById('results');
   if(sform && q && results){
     var items=[].slice.call(results.querySelectorAll('.result'));
     var none=document.getElementById('noresult');
     var shown=document.getElementById('rshown');
-    function norm(s){ return (s||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,''); }
+    var videoWords=['3d','video','vid','motion','anima','render','cine'];
+    var audioWords=['audio','voz','sonido','music','musica','podcast','narr'];
+    function hasAny(t,arr){ for(var i=0;i<arr.length;i++){ if(t.indexOf(arr[i])>=0) return true; } return false; }
+    function selectedKind(){
+      var r=document.querySelector('input[name="avkind"]:checked');
+      return r?r.value:'web';
+    }
+    function matchKind(li,kind,t){
+      if(kind==='web') return true;
+      if(kind==='images') return (li.getAttribute('data-kind')||'').indexOf('images')>=0;
+      if(kind==='video') return hasAny(t,videoWords);
+      if(kind==='audio') return hasAny(t,audioWords);
+      return true;
+    }
     function filter(){
-      var query=norm(q.value.trim()), n=0;
+      var query=norm(q.value.trim()), kind=selectedKind(), n=0;
       items.forEach(function(li){
-        var ok=!query || norm(li.textContent).indexOf(query)>=0;
+        var t=norm(li.textContent);
+        var ok=(!query || t.indexOf(query)>=0) && matchKind(li,kind,t);
         li.style.display=ok?'':'none'; if(ok) n++;
       });
       if(none) none.hidden=n>0;
       if(shown) shown.textContent=String(n);
     }
     q.addEventListener('input',filter);
+    [].forEach.call(document.querySelectorAll('input[name="avkind"]'),function(r){
+      r.addEventListener('change',filter);
+    });
     sform.addEventListener('submit',function(ev){
       // Con texto escrito, filtra en la misma página; sin texto, deja navegar a Trabajo.
       if(q.value.trim()){ ev.preventDefault(); filter(); q.blur(); }
