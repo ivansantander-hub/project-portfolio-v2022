@@ -91,6 +91,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ivansantander.com/en/work/plataforma/"/>
   </url>
   <url>
+    <loc>https://ivansantander.com/trabajo/rosen/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ivansantander.com/trabajo/rosen/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ivansantander.com/en/work/rosen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ivansantander.com/en/work/rosen/"/>
+  </url>
+  <url>
     <loc>https://ivansantander.com/trabajo/scrum-poker/</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://ivansantander.com/trabajo/scrum-poker/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ivansantander.com/en/work/scrum-poker/"/>
@@ -203,6 +209,12 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://ivansantander.com/en/work/plataforma/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://ivansantander.com/trabajo/plataforma/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ivansantander.com/en/work/plataforma/"/>
+  </url>
+  <url>
+    <loc>https://ivansantander.com/en/work/rosen/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ivansantander.com/en/work/rosen/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ivansantander.com/trabajo/rosen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ivansantander.com/en/work/rosen/"/>
   </url>
   <url>
     <loc>https://ivansantander.com/en/work/scrum-poker/</loc>
