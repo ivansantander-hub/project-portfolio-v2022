@@ -48,6 +48,8 @@ import claymorphism from './claymorphism.mjs';
 import bento from './bento.mjs';
 import y2k from './y2k.mjs';
 import aiSpatial from './ai-spatial.mjs';
+import google1998 from './google-1998.mjs';
+import myspace2005 from './myspace-2005.mjs';
 
 /** @type {import('../portfolio.types.d.ts').VersionRenderer[]} */
-export const versionRenderers = [web1991, geocities, aqua, windows1, amigaWorkbench, nextstep, system7, windows31, magicCap, windows95, microsoftBob, linuxX11, windows98, windowsXp, kdeClasico, gnome2, ubuntuUnity, windowsVista, iphoneOs, windows7, web20, frutigerAero, skeuomorphism, metro, flat, material, brutalism, minimalism, neumorphism, glassmorphism, neubrutalism, aurora, claymorphism, bento, y2k, windows10, windows11, gnomeModerno, aiSpatial];
+export const versionRenderers = [web1991, geocities, aqua, windows1, amigaWorkbench, nextstep, system7, windows31, magicCap, windows95, microsoftBob, linuxX11, windows98, windowsXp, kdeClasico, gnome2, ubuntuUnity, windowsVista, iphoneOs, windows7, web20, frutigerAero, skeuomorphism, metro, flat, material, brutalism, minimalism, neumorphism, glassmorphism, neubrutalism, aurora, claymorphism, bento, y2k, windows10, windows11, gnomeModerno, aiSpatial, google1998, myspace2005];
