@@ -50,8 +50,10 @@ import y2k from './y2k.mjs';
 import aiSpatial from './ai-spatial.mjs';
 import cern1991 from './cern-1991.mjs';
 import yahoo1994 from './yahoo-1994.mjs';
+import altavista1995 from './altavista-1995.mjs';
 import google1998 from './google-1998.mjs';
+import thefacebook2004 from './thefacebook-2004.mjs';
 import myspace2005 from './myspace-2005.mjs';
 
 /** @type {import('../portfolio.types.d.ts').VersionRenderer[]} */
-export const versionRenderers = [web1991, geocities, aqua, windows1, amigaWorkbench, nextstep, system7, windows31, magicCap, windows95, microsoftBob, linuxX11, windows98, windowsXp, kdeClasico, gnome2, ubuntuUnity, windowsVista, iphoneOs, windows7, web20, frutigerAero, skeuomorphism, metro, flat, material, brutalism, minimalism, neumorphism, glassmorphism, neubrutalism, aurora, claymorphism, bento, y2k, windows10, windows11, gnomeModerno, aiSpatial, cern1991, yahoo1994, google1998, myspace2005];
+export const versionRenderers = [web1991, geocities, aqua, windows1, amigaWorkbench, nextstep, system7, windows31, magicCap, windows95, microsoftBob, linuxX11, windows98, windowsXp, kdeClasico, gnome2, ubuntuUnity, windowsVista, iphoneOs, windows7, web20, frutigerAero, skeuomorphism, metro, flat, material, brutalism, minimalism, neumorphism, glassmorphism, neubrutalism, aurora, claymorphism, bento, y2k, windows10, windows11, gnomeModerno, aiSpatial, cern1991, yahoo1994, altavista1995, google1998, thefacebook2004, myspace2005];
