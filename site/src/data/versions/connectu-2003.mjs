@@ -11,10 +11,12 @@
  * código) para Facebook; el pleito ConnectU v. Facebook se zanjó en 2008 con un
  * acuerdo de efectivo y acciones.
  *
- * Look: web universitaria de 2003-04, sobria y algo menos pulida que Thefacebook,
- * paleta VERDE sobria (#2e7d32 / #1b5e20) sobre gris y blanco —el ConnectU real
- * era VERDE, no granate— tipografía Verdana/Georgia, enlaces subrayados, cajas con cabecera verde y
- * mucho uso de tablas. El logotipo es el wordmark «ConnectU» (con el rótulo
+ * Look: TEMA OSCURO, el diseño REAL de connectu.com verificado en la Wayback
+ * Machine (snapshot del 27-sep-2004): fondo NEGRO, el wordmark «ConnectU» en
+ * BLANCO y una banda hero con SILUETAS de personas sobre un resplandor de luces
+ * AZUL ELÉCTRICO (#2b6bff → #cfe0ff). Acentos y cabeceras de caja en azul
+ * eléctrico, enlaces azul claro (#6ea8ff), bordes gris oscuro (#2a2f3a),
+ * tipografía Verdana/Georgia. El logotipo es el wordmark «ConnectU» (con el rótulo
  * anterior «antes HarvardConnection»). Cabecera con nav (Perfil, Trabajo, Sobre
  * mí, Proyectos, Contacto) y la seña de identidad de ConnectU: las tres pestañas
  * **Social / Citas / Profesional** —ConnectU era a la vez red social, de citas y
@@ -24,21 +26,20 @@
  * universitaria que llegó primero* (*según los Winklevoss)» y una nota al pie que
  * cuenta el pleito como historia de dominio público, sin difamar a nadie.
  *
- * Nota de honestidad: hay POCAS capturas del HarvardConnection/ConnectU original
- * (la Wayback Machine guarda poco y las demandas no publicaron el diseño), así que
- * esto es una **recreación en espíritu** —una red social universitaria de 2003-04,
- * «conecta con gente de tu escuela»— construida con criterio, no una copia de una
- * captura. Se dice así en el pie.
+ * Nota: el diseño está basado en el snapshot REAL de connectu.com en la Wayback
+ * Machine (web.archive.org/web/20040927023634/http://www.connectu.com/, 2004):
+ * negro + luces azul eléctrico + siluetas. La banda hero y el resplandor se
+ * recrean aquí con CSS y SVG; el contenido es el portafolio de Iván montado dentro.
  *
  * ── Qué lo distingue de las otras «redes sociales» de la familia
- * Thefacebook 2004 es azul minimalista; MySpace 2005 es naranja y caótico.
- * ConnectU es VERDE (su color real), sobrio pero algo tosco (aire de proyecto
- * universitario), y su rasgo propio son las tres pestañas Social / Citas /
+ * Thefacebook 2004 es azul minimalista y claro; MySpace 2005 es naranja y caótico.
+ * ConnectU es OSCURO (negro + azul eléctrico, su diseño real), con su banda de
+ * luces y siluetas, y su rasgo propio son las tres pestañas Social / Citas /
  * Profesional, que ninguna de las otras dos tiene.
  * GENERADA desde src/data/portfolio.mjs — no editar a mano.
  *
- * Fuentes: «ConnectU», «Cameron Winklevoss» y «Facebook» (Wikipedia);
- * «Newfangled Networking» (Harvard Magazine, 2004).
+ * Fuentes: snapshot de connectu.com (Wayback Machine, 27-sep-2004); «ConnectU»,
+ * «Cameron Winklevoss» y «Facebook» (Wikipedia).
  */
 
 const esc = (/** @type {string} */ s) =>
@@ -55,8 +56,8 @@ const NAV = [
   { path: 'contacto', label: 'Contacto' },
 ];
 
-/** Paleta fija y sobria para las miniaturas de contactos (verdes apagados). */
-const AV_COLORS = ['#2e7d32', '#1b5e20', '#43a047', '#2f6f31', '#4e944f', '#15521a', '#5a9e5c', '#103f14'];
+/** Paleta de azules eléctricos para las miniaturas de contactos (sobre negro). */
+const AV_COLORS = ['#2b6bff', '#1a4fff', '#4f86ff', '#2457d6', '#6ea8ff', '#1536a8', '#3f74ff', '#0f2f87'];
 
 function shotImg(/** @type {import('../portfolio.types.d.ts').CaseMedia} */ m) {
   if (m.kind === 'phones') {
@@ -305,6 +306,28 @@ function chrome(/** @type {import('../portfolio.types.d.ts').Portfolio} */ p, /*
     </form>
   </div>
 
+  <div class="hero">
+    <svg class="hero-art" viewBox="0 0 770 96" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <g stroke="#dbe6ff" stroke-width=".6" opacity=".4">
+        <line x1="70" y1="52" x2="190" y2="44"/>
+        <line x1="190" y1="44" x2="330" y2="56"/>
+        <line x1="330" y1="56" x2="470" y2="42"/>
+        <line x1="470" y1="42" x2="600" y2="54"/>
+        <line x1="600" y1="54" x2="700" y2="46"/>
+      </g>
+      <g fill="#05070e">
+        <g><circle cx="70" cy="56" r="11"/><path d="M52 96q0-30 18-30t18 30z"/></g>
+        <g><circle cx="150" cy="60" r="9"/><path d="M135 96q0-26 15-26t15 26z"/></g>
+        <g><circle cx="250" cy="54" r="12"/><path d="M230 96q0-32 20-32t20 32z"/></g>
+        <g><circle cx="360" cy="58" r="10"/><path d="M343 96q0-28 17-28t17 28z"/></g>
+        <g><circle cx="470" cy="55" r="11"/><path d="M452 96q0-30 18-30t18 30z"/></g>
+        <g><circle cx="580" cy="60" r="9"/><path d="M565 96q0-26 15-26t15 26z"/></g>
+        <g><circle cx="690" cy="56" r="11"/><path d="M672 96q0-30 18-30t18 30z"/></g>
+      </g>
+    </svg>
+    <p class="hero-tag">Tu conexi&oacute;n con estudiantes, exalumnos y amigos.</p>
+  </div>
+
   <div class="navbar">
 ${menu}
     <span class="navextra"><a href="${url('')}">Connect</a> | <a href="${url('sobre')}">Amigos</a> | <a href="#" data-focus-search="1">Buscar</a> | <a href="${url('sobre')}">Cuenta</a> | <a href="/">Salir</a></span>
@@ -324,13 +347,13 @@ ${wide}
     c&oacute;digo) para Facebook. El pleito <i>ConnectU v. Facebook</i> se zanj&oacute; en 2008 con un
     acuerdo de efectivo y acciones. Historia de dominio p&uacute;blico; aqu&iacute; va con humor, sin
     difamar a nadie.</p>
-    <p><b>Versi&oacute;n &laquo;sitio ic&oacute;nico: ConnectU / HarvardConnection (~2003-2004)&raquo;.</b>
-    ConnectU fue la red social universitaria &mdash;a la vez social, de citas y profesional&mdash; que precedi&oacute;
-    a Facebook. Hay <b>pocas capturas</b> del dise&ntilde;o original, as&iacute; que esto es una
-    <b>recreaci&oacute;n en espíritu</b> (una web de campus de 2003-04, &laquo;conecta con gente de tu
-    escuela&raquo;) hecha con criterio, no una copia de una captura. Aqu&iacute; el contenido es el
-    portafolio de ${esc(p.profile.name)}, montado dentro de ese dise&ntilde;o. Fuentes: &laquo;ConnectU&raquo;
-    y &laquo;Cameron Winklevoss&raquo; (Wikipedia).</p>
+    <p><b>Versi&oacute;n &laquo;sitio ic&oacute;nico: ConnectU / HarvardConnection (~2004)&raquo;.</b>
+    ConnectU &mdash;antes &laquo;HarvardConnection&raquo;, de los gemelos Winklevoss&mdash; fue la red social
+    universitaria que precedi&oacute; a Facebook. Su dise&ntilde;o real &mdash;fondo <b>negro</b> con una banda
+    de luces <b>azul el&eacute;ctrico</b> y siluetas de personas, verificado en la <b>Wayback Machine</b>
+    (snapshot de connectu.com, 27-sep-2004)&mdash; se recrea aqu&iacute; con CSS y SVG. El contenido es el
+    portafolio de ${esc(p.profile.name)}, montado dentro de ese dise&ntilde;o. Fuentes: snapshot de
+    connectu.com (Wayback Machine, 2004) y &laquo;ConnectU&raquo; / &laquo;Cameron Winklevoss&raquo; (Wikipedia).</p>
     <p>Todas las versiones: <a href="/versions/">/versions/</a> &middot; Sitio actual:
     <a href="/">ivansantander.com</a> &middot; <a href="${esc(p.links.linkedin)}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
     &middot; <a href="${esc(p.links.github)}" target="_blank" rel="noopener noreferrer">GitHub</a></p>
@@ -362,157 +385,168 @@ ${inner}
 };
 
 /* ── Estilo (igual en todas las páginas) ───────────────────────────────────────
-   Verde sobrio (#2e7d32 / #1b5e20) sobre gris y blanco —el ConnectU real era
-   verde, no granate—. Sobrio y algo tosco (aire de proyecto universitario): cajas
-   con cabecera verde, tablas, Verdana/Georgia, enlaces subrayados. */
+   TEMA OSCURO real de connectu.com (Wayback, 2004): fondo NEGRO, wordmark blanco,
+   banda hero con luces AZUL ELÉCTRICO (#2b6bff → #cfe0ff) y siluetas, cabeceras de
+   caja en azul eléctrico, enlaces azul claro (#6ea8ff), bordes gris oscuro
+   (#2a2f3a). Texto claro (#e8eefc) sobre oscuro con contraste AA. */
 
 const STYLE = `<style>
 /* ── /versions/connectu-2003/ — perfil de ConnectU (~2003-2004), multipágina ────
    GENERADA desde src/data/portfolio.mjs — no editar a mano. */
 :root{
-  /* Verde sobrio: el ConnectU real era verde, no granate. Nombres de variable
-     conservados por estabilidad; sus valores son ahora verdes. */
-  --cuwine:#2e7d32; --cudark:#1b5e20; --cumed:#3a7d44; --culight:#dcefdc;
-  --cupale:#eef6ef; --culine:#b7d3b9; --cutext:#263226; --cugray:#e9ece8;
+  /* Tema OSCURO real de connectu.com (Wayback, 2004): negro + azul eléctrico.
+     Nombres de variable conservados; sus valores son ahora negro/azul eléctrico. */
+  --cuwine:#2b6bff; --cudark:#1a4fff; --cumed:#4f86ff; --culight:#16233f;
+  --cupale:#0e1118; --culine:#2a2f3a; --cutext:#e8eefc; --cugray:#000000;
+  --culink:#6ea8ff; --cumut:#9aa4bc;
 }
 *{box-sizing:border-box}
 body{margin:0;color:var(--cutext);line-height:1.45;font-size:12px;
   font-family:Verdana,Geneva,Tahoma,Arial,sans-serif;background:var(--cugray)}
-a{color:var(--cuwine);text-decoration:underline}
-a:hover{color:var(--cudark)}
-.skin{max-width:770px;margin:0 auto;background:#ffffff;border:1px solid var(--culine);border-top:0}
+a{color:var(--culink);text-decoration:underline}
+a:hover{color:#9ec4ff}
+.skin{max-width:770px;margin:0 auto;background:#0a0a0a;border:1px solid var(--culine);border-top:0}
 
-/* ── cabecera granate con el wordmark ConnectU ───────────────────────────────── */
-.topbar{background:var(--cuwine);background:linear-gradient(var(--cumed),var(--cuwine));
-  padding:9px 12px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.logo{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:23px;color:#ffffff;
+/* ── cabecera negra con el wordmark ConnectU en blanco ────────────────────────── */
+.topbar{background:#000;padding:10px 14px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
+  border-bottom:1px solid var(--culine)}
+.logo{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:24px;color:#ffffff;
   letter-spacing:-.4px;text-decoration:none}
 .logo:hover{text-decoration:none}
-.logo .u{color:#d9f2db}
-.was{color:#d6ecd8;font-style:italic;font-size:10px}
+.logo .u{color:var(--cumed)}
+.was{color:var(--cumut);font-style:italic;font-size:10px}
 .search{margin-left:auto;display:flex;align-items:center;gap:0}
-.search input{font:inherit;font-size:11px;border:1px solid #15521a;padding:3px 6px;width:140px;background:#fff;color:#333}
-.search button{font:inherit;font-size:11px;font-weight:700;color:var(--cuwine);background:#e3f3e4;
-  border:1px solid #15521a;border-left:0;padding:3px 10px;cursor:pointer}
-.search button:hover{background:#cfe9d1}
+.search input{font:inherit;font-size:11px;border:1px solid var(--culine);padding:3px 6px;width:140px;
+  background:#11141b;color:var(--cutext)}
+.search input::placeholder{color:#7b8498}
+.search button{font:inherit;font-size:11px;font-weight:700;color:#fff;background:var(--cuwine);
+  border:1px solid var(--cudark);border-left:0;padding:3px 10px;cursor:pointer}
+.search button:hover{background:var(--cudark)}
 
-/* ── barra de navegación ──────────────────────────────────────────────────────── */
-.navbar{background:var(--cudark);border-top:1px solid #8fc193;border-bottom:1px solid #124517;
+/* ── banda hero: resplandor de luces azul eléctrico + siluetas sobre negro ─────── */
+.hero{position:relative;height:96px;overflow:hidden;border-bottom:1px solid var(--culine);
+  background:radial-gradient(120% 150% at 50% 125%, #cfe0ff 0%, #4f86ff 16%, #1a4fff 30%, #15265e 52%, #070b16 76%, #000 100%)}
+.hero-art{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero-tag{position:absolute;left:0;right:0;bottom:7px;margin:0;text-align:center;color:#eaf1ff;
+  font-size:11px;letter-spacing:.3px;text-shadow:0 1px 4px rgba(0,0,0,.85)}
+
+/* ── barra de navegación oscura ───────────────────────────────────────────────── */
+.navbar{background:#0d1017;border-bottom:1px solid var(--culine);
   padding:0 8px;display:flex;align-items:center;gap:0;flex-wrap:wrap}
-.navbar a{color:#fff;font-weight:700;padding:6px 12px;border-right:1px solid rgba(255,255,255,.16);
+.navbar a{color:#d6deef;font-weight:700;padding:6px 12px;border-right:1px solid var(--culine);
   text-decoration:none;font-size:11px}
-.navbar a:hover{background:rgba(255,255,255,.14)}
-.navbar a.on{background:#fff;color:var(--cuwine)}
-.navextra{margin-left:auto;color:#cfe6d1;font-size:10px;padding:6px}
+.navbar a:hover{background:#151a24;color:#fff}
+.navbar a.on{background:var(--cuwine);color:#fff}
+.navextra{margin-left:auto;color:var(--cumut);font-size:10px;padding:6px}
 .navextra a{color:inherit;text-decoration:none}
 .navextra a:hover{color:#fff;text-decoration:underline}
 
 /* ── sello/banner del guiño (discreto) ───────────────────────────────────────── */
-.ribbon{background:var(--culight);border-bottom:1px solid var(--culine);color:var(--cudark);
+.ribbon{background:#0b0e14;border-bottom:1px solid var(--culine);color:#c7d4f0;
   font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:12px;
   padding:5px 14px;text-align:center}
-.ribbon .aster{color:var(--cuwine);text-decoration:none;font-weight:700}
+.ribbon .aster{color:var(--culink);text-decoration:none;font-weight:700}
 .ribbon .aster:hover{text-decoration:underline}
 
-/* ── dos columnas sobre fondo blanco ──────────────────────────────────────────── */
-.page{display:flex;gap:14px;padding:14px;align-items:flex-start;background:#fff}
+/* ── dos columnas sobre fondo negro ───────────────────────────────────────────── */
+.page{display:flex;gap:14px;padding:14px;align-items:flex-start;background:#0a0a0a}
 .col.left{flex:0 0 160px;max-width:160px}
 .col.right{flex:1 1 auto;min-width:0}
 
-/* ── foto de perfil (placeholder sobrio) ─────────────────────────────────────── */
-.photo{border:1px solid var(--culine);padding:4px;background:#fff;margin-bottom:8px}
+/* ── foto de perfil (placeholder) ─────────────────────────────────────────────── */
+.photo{border:1px solid var(--culine);padding:4px;background:#0e1118;margin-bottom:8px}
 .avatar{width:100%;aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;
-  font-size:46px;font-weight:700;color:#fff;background:linear-gradient(160deg,#3a7d44,#1b5e20);
+  font-size:46px;font-weight:700;color:#fff;background:linear-gradient(160deg,#4f86ff,#1a4fff);
   font-family:Georgia,"Times New Roman",serif;letter-spacing:2px}
 
 /* ── botones de acción ────────────────────────────────────────────────────────── */
 .actions{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
-.act{display:block;background:var(--cupale);border:1px solid var(--culine);color:var(--cuwine);
+.act{display:block;background:#12151c;border:1px solid var(--culine);color:var(--culink);
   font-weight:700;padding:5px 8px;text-align:center;text-decoration:none}
-.act:hover{background:var(--culight);text-decoration:none}
-.act.primary{background:var(--cuwine);color:#fff;border-color:#15521a}
+.act:hover{background:#171b24;border-color:var(--cuwine);text-decoration:none}
+.act.primary{background:var(--cuwine);color:#fff;border-color:var(--cudark)}
 .act.primary:hover{background:var(--cudark);color:#fff}
 .actions.wide{flex-direction:row;flex-wrap:wrap}
 .actions.wide .act{flex:1 1 auto;min-width:160px}
 
-/* ── fichas de datos con cabecera granate ─────────────────────────────────────── */
-.cbox{border:1px solid var(--culine);margin-bottom:12px;background:#fff}
+/* ── fichas de datos con cabecera azul eléctrico ──────────────────────────────── */
+.cbox{border:1px solid var(--culine);margin-bottom:12px;background:#0e1118}
 .chead{background:var(--cuwine);color:#fff;font-weight:700;font-size:12px;
-  padding:4px 9px;border-bottom:1px solid #15521a;font-family:Georgia,"Times New Roman",serif}
-.chead .count{float:right;font-weight:400;color:#dcf0de;font-family:Verdana,sans-serif;font-size:11px}
-.cbody{padding:8px 9px}
+  padding:4px 9px;border-bottom:1px solid var(--cudark);font-family:Georgia,"Times New Roman",serif}
+.chead .count{float:right;font-weight:400;color:#dbe6ff;font-family:Verdana,sans-serif;font-size:11px}
+.cbody{padding:8px 9px;color:#cdd6ea}
 .cbody p{margin:0 0 7px}
 .cbody p:last-child{margin-bottom:0}
 .col.left .cbody{padding:7px 8px}
 
 /* nombre y cargo del perfil */
-.pname{font-family:Georgia,"Times New Roman",serif;font-size:20px;color:var(--cudark);
+.pname{font-family:Georgia,"Times New Roman",serif;font-size:20px;color:#ffffff;
   font-weight:700;margin:0 0 1px;line-height:1.2}
-.psub{color:#777;margin:0 0 12px;font-size:11px}
+.psub{color:var(--cumut);margin:0 0 12px;font-size:11px}
 
 /* pestañas Social / Citas / Profesional (seña de ConnectU) */
 .tabs{display:flex;gap:3px;border-bottom:2px solid var(--cuwine);margin:0 0 12px}
-.tab{padding:5px 14px;background:var(--cupale);border:1px solid var(--culine);border-bottom:0;
-  color:var(--cuwine);font-weight:700;text-decoration:none;font-size:12px;
+.tab{padding:5px 14px;background:#12151c;border:1px solid var(--culine);border-bottom:0;
+  color:var(--culink);font-weight:700;text-decoration:none;font-size:12px;
   font-family:Georgia,"Times New Roman",serif}
-.tab:hover{background:var(--culight);text-decoration:none}
-.tab.on{background:var(--cuwine);color:#fff;border-color:#15521a}
+.tab:hover{background:#171b24;text-decoration:none}
+.tab.on{background:var(--cuwine);color:#fff;border-color:var(--cudark)}
 .tabpanel[hidden]{display:none}
-.wink{color:#888;font-style:italic;font-size:11px}
+.wink{color:var(--cumut);font-style:italic;font-size:11px}
 
 /* tabla de ficha (etiqueta | valor) */
 .dtable{width:100%;border-collapse:collapse}
-.dtable th{color:var(--cuwine);text-align:left;vertical-align:top;font-weight:700;
+.dtable th{color:var(--culink);text-align:left;vertical-align:top;font-weight:700;
   white-space:nowrap;width:1%;padding:3px 10px 3px 0}
-.dtable td{vertical-align:top;padding:3px 0;border-bottom:1px solid var(--cupale);color:#444}
+.dtable td{vertical-align:top;padding:3px 0;border-bottom:1px solid #20242e;color:#cdd6ea}
 .dtable tr:last-child td,.dtable tr:last-child th{border-bottom:0}
 .dtable a{text-decoration:underline}
 
 /* enlaces de la columna izquierda */
 .links{list-style:none;margin:0;padding:0}
-.links li{padding:3px 0;border-bottom:1px solid var(--cupale)}
+.links li{padding:3px 0;border-bottom:1px solid #20242e}
 .links li:last-child{border-bottom:0}
 
 /* contactos: lista sencilla de miniaturas */
-.hint{color:#777;font-size:10px;margin:0 0 9px}
+.hint{color:var(--cumut);font-size:10px;margin:0 0 9px}
 .friends{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
 .friend{text-align:center}
 .fav{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:1/1;
   font-size:15px;font-weight:700;color:#fff;border:1px solid var(--culine);
   font-family:Georgia,"Times New Roman",serif}
-.fname{display:block;margin-top:3px;font-size:10px;line-height:1.2;color:var(--cuwine);text-decoration:none}
+.fname{display:block;margin-top:3px;font-size:10px;line-height:1.2;color:var(--culink);text-decoration:none}
 .fname:hover{text-decoration:underline}
 
 /* ── secciones (trabajo / sobre / proyectos / contacto) ───────────────────────── */
-.lead{color:#555;margin:0 0 10px}
-.wcase{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--cupale)}
+.lead{color:#b7c0d6;margin:0 0 10px}
+.wcase{display:flex;gap:12px;padding:10px 0;border-top:1px solid #20242e}
 .wcase:first-of-type{border-top:0}
 .shotcell{flex:0 0 160px;text-align:center}
 .shot{width:150px;height:112px;object-fit:cover;object-position:top center;border:1px solid var(--culine)}
 .phones{display:inline-flex;gap:3px;justify-content:center;flex-wrap:wrap}
 .shot.phone{width:42px;height:88px}
 .wbody{flex:1 1 auto;min-width:0}
-.cname{font-size:13px;font-weight:700;color:var(--cuwine);margin:0 0 1px}
-.cmeta{color:#888;font-size:10px;text-transform:uppercase;letter-spacing:.04em;margin:0 0 6px}
+.cname{font-size:13px;font-weight:700;color:#eaf0ff;margin:0 0 1px}
+.cmeta{color:var(--cumut);font-size:10px;text-transform:uppercase;letter-spacing:.04em;margin:0 0 6px}
 .tags{margin-top:6px}
-.tag{display:inline-block;font-size:10px;font-weight:700;color:var(--cuwine);background:var(--cupale);
+.tag{display:inline-block;font-size:10px;font-weight:700;color:var(--culink);background:#12151c;
   border:1px solid var(--culine);padding:0 7px;margin:1px}
 ul.plain{list-style:none;padding:0;margin:0}
-ul.plain li{padding:5px 0;border-bottom:1px solid var(--cupale)}
+ul.plain li{padding:5px 0;border-bottom:1px solid #20242e;color:#cdd6ea}
 ul.plain li:last-child{border-bottom:0}
-ul.plain li b{color:var(--cuwine)}
-ul.plain .r{font-weight:700;color:#333}
-ul.plain .t{color:#888}
-.stackrow{margin:0 0 7px}
-.stackrow b{color:var(--cuwine)}
-.loc{color:#777;margin-top:10px}
+ul.plain li b{color:#eaf0ff}
+ul.plain .r{font-weight:700;color:#e8eefc}
+ul.plain .t{color:var(--cumut)}
+.stackrow{margin:0 0 7px;color:#cdd6ea}
+.stackrow b{color:var(--culink)}
+.loc{color:var(--cumut);margin-top:10px}
 
 /* ── pie ──────────────────────────────────────────────────────────────────────── */
-.foot{background:var(--cupale);border-top:1px solid var(--culine);padding:12px 14px;color:#665f5f;
+.foot{background:#070a0f;border-top:1px solid var(--culine);padding:12px 14px;color:#9aa4bc;
   font-size:10px;line-height:1.6}
-.foot .aster-note{color:#6a5558;margin:0 0 8px}
-.foot b{color:#3a2d2e}
-.foot a{color:var(--cuwine)}
+.foot .aster-note{color:#aab4cc;margin:0 0 8px}
+.foot b{color:#dbe3f4}
+.foot a{color:var(--culink)}
 
 @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
 @media (max-width:640px){
