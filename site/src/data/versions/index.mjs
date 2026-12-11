@@ -18,6 +18,8 @@ import windows10 from './windows-10.mjs';
 import linuxX11 from './linux-x11.mjs';
 import kdeClasico from './kde-clasico.mjs';
 import gnome2 from './gnome-2.mjs';
+import ubuntuUnity from './ubuntu-unity.mjs';
+import gnomeModerno from './gnome-moderno.mjs';
 import windowsXp from './windows-xp.mjs';
 import windows95 from './windows-95.mjs';
 import nextstep from './nextstep.mjs';
@@ -48,4 +50,4 @@ import y2k from './y2k.mjs';
 import aiSpatial from './ai-spatial.mjs';
 
 /** @type {import('../portfolio.types.d.ts').VersionRenderer[]} */
-export const versionRenderers = [web1991, geocities, aqua, windows1, amigaWorkbench, nextstep, system7, windows31, magicCap, windows95, microsoftBob, linuxX11, windows98, windowsXp, kdeClasico, gnome2, windowsVista, iphoneOs, windows7, web20, frutigerAero, skeuomorphism, metro, flat, material, brutalism, minimalism, neumorphism, glassmorphism, neubrutalism, aurora, claymorphism, bento, y2k, windows10, windows11, aiSpatial];
+export const versionRenderers = [web1991, geocities, aqua, windows1, amigaWorkbench, nextstep, system7, windows31, magicCap, windows95, microsoftBob, linuxX11, windows98, windowsXp, kdeClasico, gnome2, ubuntuUnity, windowsVista, iphoneOs, windows7, web20, frutigerAero, skeuomorphism, metro, flat, material, brutalism, minimalism, neumorphism, glassmorphism, neubrutalism, aurora, claymorphism, bento, y2k, windows10, windows11, gnomeModerno, aiSpatial];
