@@ -12,8 +12,8 @@
  * acuerdo de efectivo y acciones.
  *
  * Look: web universitaria de 2003-04, sobria y algo menos pulida que Thefacebook,
- * paleta granate/carmesí de Harvard (#a51c30 / #8c1515) sobre gris y blanco,
- * tipografía Verdana/Georgia, enlaces subrayados, cajas con cabecera granate y
+ * paleta VERDE sobria (#2e7d32 / #1b5e20) sobre gris y blanco —el ConnectU real
+ * era VERDE, no granate— tipografía Verdana/Georgia, enlaces subrayados, cajas con cabecera verde y
  * mucho uso de tablas. El logotipo es el wordmark «ConnectU» (con el rótulo
  * anterior «antes HarvardConnection»). Cabecera con nav (Perfil, Trabajo, Sobre
  * mí, Proyectos, Contacto) y la seña de identidad de ConnectU: las tres pestañas
@@ -32,7 +32,7 @@
  *
  * ── Qué lo distingue de las otras «redes sociales» de la familia
  * Thefacebook 2004 es azul minimalista; MySpace 2005 es naranja y caótico.
- * ConnectU es GRANATE/CARMESÍ (Harvard), sobrio pero algo tosco (aire de proyecto
+ * ConnectU es VERDE (su color real), sobrio pero algo tosco (aire de proyecto
  * universitario), y su rasgo propio son las tres pestañas Social / Citas /
  * Profesional, que ninguna de las otras dos tiene.
  * GENERADA desde src/data/portfolio.mjs — no editar a mano.
@@ -55,8 +55,8 @@ const NAV = [
   { path: 'contacto', label: 'Contacto' },
 ];
 
-/** Paleta fija y sobria para las miniaturas de contactos (granates apagados). */
-const AV_COLORS = ['#a51c30', '#8c1515', '#b23a48', '#7a2230', '#9e2b25', '#6e1420', '#a33a3a', '#5e1118'];
+/** Paleta fija y sobria para las miniaturas de contactos (verdes apagados). */
+const AV_COLORS = ['#2e7d32', '#1b5e20', '#43a047', '#2f6f31', '#4e944f', '#15521a', '#5a9e5c', '#103f14'];
 
 function shotImg(/** @type {import('../portfolio.types.d.ts').CaseMedia} */ m) {
   if (m.kind === 'phones') {
@@ -307,7 +307,7 @@ function chrome(/** @type {import('../portfolio.types.d.ts').Portfolio} */ p, /*
 
   <div class="navbar">
 ${menu}
-    <span class="navextra">Connect | Amigos | Buscar | Cuenta | Salir</span>
+    <span class="navextra"><a href="${url('')}">Connect</a> | <a href="${url('sobre')}">Amigos</a> | <a href="#" data-focus-search="1">Buscar</a> | <a href="${url('sobre')}">Cuenta</a> | <a href="/">Salir</a></span>
   </div>
 
   <div class="ribbon">La red universitaria que lleg&oacute; primero<a href="#nota-pleito" class="aster">*</a></div>
@@ -362,16 +362,18 @@ ${inner}
 };
 
 /* ── Estilo (igual en todas las páginas) ───────────────────────────────────────
-   Granate/carmesí de Harvard (#a51c30 / #8c1515) sobre gris y blanco. Sobrio y
-   algo tosco (aire de proyecto universitario): cajas con cabecera granate, tablas,
-   Verdana/Georgia, enlaces subrayados. */
+   Verde sobrio (#2e7d32 / #1b5e20) sobre gris y blanco —el ConnectU real era
+   verde, no granate—. Sobrio y algo tosco (aire de proyecto universitario): cajas
+   con cabecera verde, tablas, Verdana/Georgia, enlaces subrayados. */
 
 const STYLE = `<style>
 /* ── /versions/connectu-2003/ — perfil de ConnectU (~2003-2004), multipágina ────
    GENERADA desde src/data/portfolio.mjs — no editar a mano. */
 :root{
-  --cuwine:#a51c30; --cudark:#8c1515; --cumed:#b23a48; --culight:#f1e3e4;
-  --cupale:#f7eff0; --culine:#cdb7b9; --cutext:#2f2a2a; --cugray:#eceae7;
+  /* Verde sobrio: el ConnectU real era verde, no granate. Nombres de variable
+     conservados por estabilidad; sus valores son ahora verdes. */
+  --cuwine:#2e7d32; --cudark:#1b5e20; --cumed:#3a7d44; --culight:#dcefdc;
+  --cupale:#eef6ef; --culine:#b7d3b9; --cutext:#263226; --cugray:#e9ece8;
 }
 *{box-sizing:border-box}
 body{margin:0;color:var(--cutext);line-height:1.45;font-size:12px;
@@ -386,22 +388,24 @@ a:hover{color:var(--cudark)}
 .logo{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:23px;color:#ffffff;
   letter-spacing:-.4px;text-decoration:none}
 .logo:hover{text-decoration:none}
-.logo .u{color:#ffd9dd}
-.was{color:#f3d4d8;font-style:italic;font-size:10px}
+.logo .u{color:#d9f2db}
+.was{color:#d6ecd8;font-style:italic;font-size:10px}
 .search{margin-left:auto;display:flex;align-items:center;gap:0}
-.search input{font:inherit;font-size:11px;border:1px solid #6e1420;padding:3px 6px;width:140px;background:#fff;color:#333}
-.search button{font:inherit;font-size:11px;font-weight:700;color:var(--cuwine);background:#ffe3e6;
-  border:1px solid #6e1420;border-left:0;padding:3px 10px;cursor:pointer}
-.search button:hover{background:#ffd0d6}
+.search input{font:inherit;font-size:11px;border:1px solid #15521a;padding:3px 6px;width:140px;background:#fff;color:#333}
+.search button{font:inherit;font-size:11px;font-weight:700;color:var(--cuwine);background:#e3f3e4;
+  border:1px solid #15521a;border-left:0;padding:3px 10px;cursor:pointer}
+.search button:hover{background:#cfe9d1}
 
 /* ── barra de navegación ──────────────────────────────────────────────────────── */
-.navbar{background:var(--cudark);border-top:1px solid #c7868c;border-bottom:1px solid #4e0b10;
+.navbar{background:var(--cudark);border-top:1px solid #8fc193;border-bottom:1px solid #124517;
   padding:0 8px;display:flex;align-items:center;gap:0;flex-wrap:wrap}
 .navbar a{color:#fff;font-weight:700;padding:6px 12px;border-right:1px solid rgba(255,255,255,.16);
   text-decoration:none;font-size:11px}
 .navbar a:hover{background:rgba(255,255,255,.14)}
 .navbar a.on{background:#fff;color:var(--cuwine)}
-.navextra{margin-left:auto;color:#f0cfd3;font-size:10px;padding:6px}
+.navextra{margin-left:auto;color:#cfe6d1;font-size:10px;padding:6px}
+.navextra a{color:inherit;text-decoration:none}
+.navextra a:hover{color:#fff;text-decoration:underline}
 
 /* ── sello/banner del guiño (discreto) ───────────────────────────────────────── */
 .ribbon{background:var(--culight);border-bottom:1px solid var(--culine);color:var(--cudark);
@@ -418,7 +422,7 @@ a:hover{color:var(--cudark)}
 /* ── foto de perfil (placeholder sobrio) ─────────────────────────────────────── */
 .photo{border:1px solid var(--culine);padding:4px;background:#fff;margin-bottom:8px}
 .avatar{width:100%;aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;
-  font-size:46px;font-weight:700;color:#fff;background:linear-gradient(160deg,#b23a48,#8c1515);
+  font-size:46px;font-weight:700;color:#fff;background:linear-gradient(160deg,#3a7d44,#1b5e20);
   font-family:Georgia,"Times New Roman",serif;letter-spacing:2px}
 
 /* ── botones de acción ────────────────────────────────────────────────────────── */
@@ -426,7 +430,7 @@ a:hover{color:var(--cudark)}
 .act{display:block;background:var(--cupale);border:1px solid var(--culine);color:var(--cuwine);
   font-weight:700;padding:5px 8px;text-align:center;text-decoration:none}
 .act:hover{background:var(--culight);text-decoration:none}
-.act.primary{background:var(--cuwine);color:#fff;border-color:#6e1420}
+.act.primary{background:var(--cuwine);color:#fff;border-color:#15521a}
 .act.primary:hover{background:var(--cudark);color:#fff}
 .actions.wide{flex-direction:row;flex-wrap:wrap}
 .actions.wide .act{flex:1 1 auto;min-width:160px}
@@ -434,8 +438,8 @@ a:hover{color:var(--cudark)}
 /* ── fichas de datos con cabecera granate ─────────────────────────────────────── */
 .cbox{border:1px solid var(--culine);margin-bottom:12px;background:#fff}
 .chead{background:var(--cuwine);color:#fff;font-weight:700;font-size:12px;
-  padding:4px 9px;border-bottom:1px solid #6e1420;font-family:Georgia,"Times New Roman",serif}
-.chead .count{float:right;font-weight:400;color:#ffdce0;font-family:Verdana,sans-serif;font-size:11px}
+  padding:4px 9px;border-bottom:1px solid #15521a;font-family:Georgia,"Times New Roman",serif}
+.chead .count{float:right;font-weight:400;color:#dcf0de;font-family:Verdana,sans-serif;font-size:11px}
 .cbody{padding:8px 9px}
 .cbody p{margin:0 0 7px}
 .cbody p:last-child{margin-bottom:0}
@@ -452,7 +456,7 @@ a:hover{color:var(--cudark)}
   color:var(--cuwine);font-weight:700;text-decoration:none;font-size:12px;
   font-family:Georgia,"Times New Roman",serif}
 .tab:hover{background:var(--culight);text-decoration:none}
-.tab.on{background:var(--cuwine);color:#fff;border-color:#6e1420}
+.tab.on{background:var(--cuwine);color:#fff;border-color:#15521a}
 .tabpanel[hidden]{display:none}
 .wink{color:#888;font-style:italic;font-size:11px}
 
@@ -555,22 +559,27 @@ const SCRIPT = `<script>
     });
   }
 
-  // Búsqueda sobria: filtra la lista de contactos en vivo (gesto funcional).
+  // Búsqueda: filtra en vivo el contenido de la página (contactos, trabajo,
+  // stack, listas…), no solo la portada — así funciona de verdad en cada ruta.
   var search=document.querySelector('.search input');
-  var friends=document.getElementById('friends');
-  var hint=document.getElementById('fhint');
-  if(search && friends){
-    var items=[].slice.call(friends.querySelectorAll('.friend'));
-    function norm(s){ return (s||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,''); }
+  if(search){
+    var hint=document.getElementById('fhint');
+    var hintDefault=hint?hint.textContent:'';
+    var sitems=[].slice.call(document.querySelectorAll('.friend,.wcase,ul.plain > li,.stackrow'));
+    function snorm(s){ return (s||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,''); }
     search.addEventListener('input',function(){
-      var q=norm(search.value.trim()), shown=0;
-      items.forEach(function(li){
-        var ok=!q || norm(li.textContent).indexOf(q)>=0;
-        li.style.display=ok?'':'none'; if(ok) shown++;
+      var q=snorm(search.value.trim()), shown=0;
+      sitems.forEach(function(el){
+        var ok=!q || snorm(el.textContent).indexOf(q)>=0;
+        el.style.display=ok?'':'none'; if(ok) shown++;
       });
       if(hint) hint.textContent = q
         ? (shown+' resultado'+(shown===1?'':'s')+' para \\u00ab'+search.value.trim()+'\\u00bb.')
-        : 'Herramientas y tecnolog\\u00edas con las que trabaja a diario.';
+        : hintDefault;
+    });
+    // «Buscar» de la barra: lleva el foco al campo de búsqueda (gesto real).
+    document.querySelectorAll('a[data-focus-search]').forEach(function(a){
+      a.addEventListener('click',function(ev){ ev.preventDefault(); search.focus(); });
     });
   }
 })();

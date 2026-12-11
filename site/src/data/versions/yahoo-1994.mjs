@@ -37,7 +37,7 @@ const NAV = [
   { path: 'contacto', label: 'Contacto' },
 ];
 
-/** El logotipo «Yahoo!» temprano: wordmark en morado con el signo «!» en rojo. */
+/** El logotipo «Yahoo!»: wordmark en el ROJO característico de Yahoo! sobre blanco. */
 function logo(/** @type {string} */ cls) {
   return `<span class="ylogo ${cls}" role="img" aria-label="Yahoo!"
     >Yahoo<span class="bang">!</span></span>`;
@@ -307,7 +307,7 @@ a:hover{text-decoration:underline}
 .page{max-width:760px;margin:0 auto;padding:12px 14px 30px}
 
 /* ── logotipo Yahoo! ──────────────────────────────────────────────────────── */
-.ylogo{font-family:"Times New Roman",Georgia,serif;font-weight:700;color:var(--purple);
+.ylogo{font-family:"Times New Roman",Georgia,serif;font-weight:700;color:var(--red);
   letter-spacing:-.5px;white-space:nowrap;display:inline-block;text-shadow:1px 1px 0 rgba(0,0,0,.18)}
 .ylogo .bang{color:var(--red);font-style:italic}
 .ylogo.big{font-size:60px;line-height:1}
@@ -338,11 +338,11 @@ a:hover{text-decoration:underline}
 .homelogo{text-decoration:none;display:inline-block}
 .homelogo:hover{text-decoration:none}
 .sform.bar{display:flex;align-items:center;gap:0;flex-wrap:wrap}
-.tabrow{border-bottom:2px solid var(--purple);margin:0 0 10px;padding:6px 0 0;font-size:12px}
+.tabrow{border-bottom:2px solid var(--red);margin:0 0 10px;padding:6px 0 0;font-size:12px}
 .tabrow a{display:inline-block;padding:3px 12px 5px;margin-right:2px;text-decoration:none;color:var(--blue);
   background:#f1f1f1;border:1px solid #e3e3e3;border-bottom:0;border-radius:4px 4px 0 0}
-.tabrow a.on{background:var(--purple);color:#fff;font-weight:700;border-color:var(--purple)}
-.crumbs{font-size:12px;background:#f3eef6;border-top:1px solid #e3d8ea;border-bottom:1px solid #e3d8ea;
+.tabrow a.on{background:var(--red);color:#fff;font-weight:700;border-color:var(--red)}
+.crumbs{font-size:12px;background:#fdecec;border-top:1px solid #f3d0d0;border-bottom:1px solid #f3d0d0;
   padding:4px 8px;margin:4px 0 14px}
 .crumbs a{color:var(--blue)}
 
@@ -364,7 +364,7 @@ table.dir td.col{vertical-align:top;width:50%;padding:0 18px 0 0}
 /* ── contenido de secciones (páginas de categoría) ────────────────────────── */
 .content{text-align:left}
 h2.sec{font-family:Arial,Helvetica,sans-serif;font-size:19px;color:#000;margin:4px 0 6px;font-weight:700}
-h3.sub{font-family:Arial,Helvetica,sans-serif;font-size:15px;color:var(--purple);margin:18px 0 4px;border-bottom:1px solid #e6e6e6;padding-bottom:2px}
+h3.sub{font-family:Arial,Helvetica,sans-serif;font-size:15px;color:var(--red);margin:18px 0 4px;border-bottom:1px solid #e6e6e6;padding-bottom:2px}
 .lead{font-size:13px;color:#333;margin:0 0 12px;max-width:64ch}
 .blue{color:var(--blue)}
 ul.plain{margin:4px 0 10px;padding-left:22px}

@@ -269,7 +269,7 @@ function chrome(/** @type {import('../portfolio.types.d.ts').Portfolio} */ p, /*
 
   <div class="navbar">
 ${menu}
-    <span class="navextra">Mi perfil | Mis amigos | Mensajes | Invitar</span>
+    <span class="navextra"><a href="${url('')}">Mi perfil</a> | <a href="${url('sobre')}">Mis amigos</a> | <a href="${url('contacto')}">Mensajes</a> | <a href="${url('contacto')}">Invitar</a></span>
   </div>
 
   <div class="page">
@@ -323,8 +323,9 @@ const STYLE = `<style>
 /* ── /versions/friendster-2003/ — perfil de Friendster (2003), multipágina ──────
    GENERADA desde src/data/portfolio.mjs — no editar a mano. */
 :root{
-  --fsblue:#3366cc; --fsceleste:#6699cc; --fslight:#99ccff; --fspale:#eef4fb;
-  --fshead:#cfe3f7; --fsline:#9bc0e6; --fstext:#2f3a46; --fsgray:#dbeafc;
+  /* Azul Friendster, algo más saturado sobre blanco (como el real). */
+  --fsblue:#2b5fd0; --fsceleste:#5a8fcf; --fslight:#8cc2ff; --fspale:#eaf2fc;
+  --fshead:#c3dcf6; --fsline:#8fb8e4; --fstext:#2f3a46; --fsgray:#dbeafc;
 }
 *{box-sizing:border-box}
 body{margin:0;color:var(--fstext);line-height:1.45;font-size:11px;
@@ -336,7 +337,7 @@ a:hover{text-decoration:underline}
   box-shadow:0 0 14px rgba(40,70,110,.3)}
 
 /* ── cabecera celeste con el logotipo en minúsculas ───────────────────────────── */
-.topbar{background:linear-gradient(#7aa9d8,#4f86c4);padding:8px 14px;display:flex;
+.topbar{background:linear-gradient(#4f89d6,#2a62bf);padding:8px 14px;display:flex;
   align-items:center;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--fslight)}
 .logo{font-family:"Trebuchet MS",Verdana,Arial,sans-serif;font-weight:700;font-size:24px;
   color:#ffffff;letter-spacing:-.6px;text-decoration:none;text-shadow:0 1px 1px rgba(20,50,90,.4)}
@@ -357,6 +358,8 @@ a:hover{text-decoration:underline}
 .navbar a:hover{background:rgba(255,255,255,.22);text-decoration:none}
 .navbar a.on{background:#fff;color:var(--fsblue)}
 .navextra{margin-left:auto;color:#eaf3fc;font-size:10px;padding:5px 8px}
+.navextra a{color:inherit;text-decoration:none}
+.navextra a:hover{color:#fff;text-decoration:underline}
 
 /* ── dos columnas sobre fondo azul muy claro ──────────────────────────────────── */
 .page{display:flex;gap:14px;padding:14px;align-items:flex-start;background:#f3f8fe}
@@ -495,22 +498,23 @@ const SCRIPT = `<script>
     });
   });
 
-  // Búsqueda: filtra la lista de Friends en vivo (gesto funcional).
+  // Búsqueda: filtra en vivo el contenido de la página (Friends y Testimonials
+  // en la portada; casos, trayectoria, stack y listas en las secciones).
   var search=document.querySelector('.search input');
-  var friends=document.getElementById('friends');
-  var hint=document.getElementById('fhint');
-  if(search && friends){
-    var items=[].slice.call(friends.querySelectorAll('.friend'));
-    function norm(s){ return (s||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,''); }
+  if(search){
+    var hint=document.getElementById('fhint');
+    var hintDefault=hint?hint.textContent:'';
+    var sitems=[].slice.call(document.querySelectorAll('.friend,.testi,.wcase,ul.plain > li,.stackrow'));
+    function snorm(s){ return (s||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,''); }
     search.addEventListener('input',function(){
-      var q=norm(search.value.trim()), shown=0;
-      items.forEach(function(li){
-        var ok=!q || norm(li.textContent).indexOf(q)>=0;
-        li.style.display=ok?'':'none'; if(ok) shown++;
+      var q=snorm(search.value.trim()), shown=0;
+      sitems.forEach(function(el){
+        var ok=!q || snorm(el.textContent).indexOf(q)>=0;
+        el.style.display=ok?'':'none'; if(ok) shown++;
       });
       if(hint) hint.textContent = q
         ? (shown+' resultado'+(shown===1?'':'s')+' para \\u00ab'+search.value.trim()+'\\u00bb.')
-        : 'Herramientas y tecnolog\\u00edas con las que trabaja a diario.';
+        : hintDefault;
     });
   }
 })();
