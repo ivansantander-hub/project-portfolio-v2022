@@ -292,7 +292,7 @@ body.busy,body.busy *{cursor:wait!important}
 .win{width:100%;max-width:920px;border-radius:8px 8px 6px 6px;overflow:hidden;position:relative;
   background:rgba(238,246,255,.97);border:1px solid rgba(255,255,255,.4);
   box-shadow:0 0 0 1px rgba(20,50,90,.6),0 22px 60px rgba(0,8,20,.7);transition:max-width .2s}
-.win.max{max-width:1260px}
+.win.max{position:fixed;inset:6px 6px 46px;width:auto;max-width:none;margin:0;border-radius:0;z-index:55}
 /* barra de título de vidrio oscuro (Aero Vista) */
 .titlebar{height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 2px 0 10px;cursor:default;user-select:none;
   background:linear-gradient(180deg,rgba(60,90,125,.72),rgba(20,45,78,.6));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
@@ -486,7 +486,7 @@ const SCRIPT = `<script>
   function minimize(){ win.style.display = (win.style.display==='none') ? '' : 'none'; }
   if(mi) mi.addEventListener('click', minimize);
   if(tw) tw.addEventListener('click', minimize);
-  if(mx) mx.addEventListener('click', function(){ win.classList.toggle('max'); });
+  if(mx) mx.addEventListener('click', function(){ var mxd=win.classList.toggle('max'); if(mxd){win.style.left='';win.style.top='';win.style.width='';win.style.position='';win.style.margin='';} });
 
   var tb=document.getElementById('titlebar');
   if(tb && win){

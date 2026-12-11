@@ -269,7 +269,7 @@ body{font-family:var(--sans);font-size:12px;color:#000;min-height:100vh;position
   border:2px solid;border-color:var(--hl) var(--dk) var(--dk) var(--hl);
   box-shadow:inset 1px 1px 0 var(--lit),inset -1px -1px 0 var(--sh),2px 2px 0 rgba(0,0,0,.35);
   display:flex;flex-direction:column;position:relative;z-index:2}
-.win.max{max-width:1200px}
+.win.max{position:fixed;inset:6px 6px 36px;width:auto;max-width:none;margin:0;border-radius:0;z-index:50}
 .titlebar{height:22px;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:2px 2px 2px 3px;margin:2px;
   background:linear-gradient(90deg,var(--navy1),var(--navy2));cursor:default;user-select:none}
 .wtitle{color:#fff;font-weight:700;font-size:12px;display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -459,7 +459,7 @@ const SCRIPT = `<script>
   function minimize(){ win.style.display = (win.style.display==='none') ? '' : 'none'; }
   if(mi) mi.addEventListener('click', minimize);
   if(tw) tw.addEventListener('click', minimize);
-  if(mx) mx.addEventListener('click', function(){ win.classList.toggle('max'); });
+  if(mx) mx.addEventListener('click', function(){ var mxd=win.classList.toggle('max'); if(mxd){win.style.left='';win.style.top='';win.style.width='';win.style.position='';win.style.margin='';} });
 
   // Ventana ARRASTRABLE por la barra de título.
   var tb=document.getElementById('titlebar');
