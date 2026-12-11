@@ -1,0 +1,322 @@
+---
+layout: Blank
+title: Versions
+---
+
+<style>
+  /* ── /versions/ — un videojuego de verdad ─────────────────────────────────
+     Plataformas pixel: recorres una línea del tiempo (1991→2023) caminando y
+     saltando; cada versión es una PUERTA en el nivel. Te acercas y pulsas ↑
+     para entrar. Render a un buffer pixel + escalado, CRT encima. */
+  :root{--pix:"Press Start 2P",monospace;--crt:"VT323",monospace}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#05060a;overflow:hidden;height:100%}
+  .stage{position:fixed;inset:0;background:#05060a;overflow:hidden}
+  #game{position:absolute;inset:0;width:100%;height:100%;display:block;image-rendering:pixelated}
+
+  /* overlays CRT */
+  .scan{position:fixed;inset:0;z-index:30;pointer-events:none;
+    background:repeating-linear-gradient(0deg,rgba(0,0,0,0) 0 2px,rgba(0,0,0,.22) 3px,rgba(0,0,0,0) 4px);mix-blend-mode:multiply}
+  .vign{position:fixed;inset:0;z-index:31;pointer-events:none;box-shadow:inset 0 0 180px 50px rgba(0,0,0,.7)}
+  .glitch{position:fixed;inset:0;z-index:40;pointer-events:none;opacity:0;background:#000}
+  .glitch.go{opacity:1;animation:gl .5s steps(8) forwards}
+  .glitch.go::before{content:"";position:absolute;inset:0;mix-blend-mode:screen;
+    background:repeating-linear-gradient(0deg,#ff46e3 0 3px,transparent 3px 9px);animation:gs .5s steps(10) forwards}
+  .glitch.go::after{content:"";position:absolute;inset:0;mix-blend-mode:screen;
+    background:repeating-linear-gradient(0deg,#4de8ff 0 2px,transparent 2px 7px);animation:gs2 .5s steps(12) forwards}
+  @keyframes gl{0%{opacity:0}12%{opacity:1}100%{opacity:1}}
+  @keyframes gs{from{transform:translateX(-14px)}to{transform:translateX(12px)}}
+  @keyframes gs2{from{transform:translateX(16px)}to{transform:translateX(-10px)}}
+
+  /* HUD */
+  .hud{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
+    padding:16px 20px;pointer-events:none;font-family:var(--pix)}
+  .hud .logo{font-size:.9rem;color:#4de8ff;text-shadow:2px 2px 0 #ff46e3}
+  .hud .salir{font-size:.56rem;color:#8b93c7;text-decoration:none;pointer-events:auto}
+  .hud .salir:hover{color:#fff}
+  .help{position:fixed;left:0;right:0;bottom:14px;z-index:20;text-align:center;font-family:var(--crt);
+    font-size:1.2rem;color:#aab3d6;letter-spacing:.06em;pointer-events:none;text-shadow:0 1px 3px #000}
+  .help b{color:#ffe14d}
+
+  /* boot */
+  .boot{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;background:#05060a;transition:opacity .35s}
+  .boot.done{opacity:0;pointer-events:none}
+  .boot .logo{font-family:var(--pix);font-size:clamp(1.5rem,7vw,3.2rem);color:#4de8ff;text-shadow:4px 4px 0 #ff46e3,0 0 24px rgba(77,232,255,.6);text-align:center}
+  .boot .bar{width:min(360px,72vw);height:16px;border:3px solid #eaf2ff;padding:3px}
+  .boot .fill{height:100%;width:0;background:#49ff9e;box-shadow:0 0 12px #49ff9e;animation:load 1.4s steps(22) forwards}
+  @keyframes load{to{width:100%}}
+  .boot .press{font-family:var(--pix);font-size:.6rem;color:#ffe14d;animation:bl 1s steps(2) infinite}
+  @keyframes bl{50%{opacity:0}}
+
+  /* botones táctiles */
+  .pad{position:fixed;z-index:25;bottom:26px;display:none;gap:14px}
+  .pad.left{left:22px}.pad.right{right:22px}
+  .pad button{width:66px;height:66px;border-radius:50%;border:3px solid rgba(255,255,255,.5);
+    background:rgba(20,22,40,.6);color:#fff;font-family:var(--pix);font-size:1rem;backdrop-filter:blur(6px);
+    -webkit-backdrop-filter:blur(6px);touch-action:none;user-select:none}
+  .pad button:active{background:rgba(77,232,255,.3)}
+  @media (hover:none) and (pointer:coarse){.pad{display:flex}.help{bottom:110px}}
+
+  /* lista accesible / fallback */
+  .idx{position:fixed;z-index:20;right:16px;bottom:48px;font-family:var(--crt);font-size:1.05rem;color:#8b93c7;pointer-events:auto}
+  .idx summary{cursor:pointer;color:#4de8ff;font-family:var(--pix);font-size:.52rem;list-style:none}
+  .idx[open]{background:rgba(8,10,22,.94);border:2px solid #22224a;padding:14px 16px;max-height:70vh;overflow:auto;border-radius:6px}
+  .idx ul{list-style:none;margin-top:10px;columns:2;column-gap:24px}
+  .idx a{color:#cbd4ea;text-decoration:none;display:block;padding:2px 0}
+  .idx a:hover{color:#fff}
+  @media (max-width:560px){.idx ul{columns:1}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+
+<div class="stage">
+  <canvas id="game"></canvas>
+</div>
+
+<div class="hud">
+  <span class="logo">VERSIONS</span>
+  <a class="salir" href="/">← SALIR</a>
+</div>
+<p class="help" id="help">← → moverte · <b>↑</b> saltar / entrar en una puerta</p>
+
+<div class="pad left"><button id="bL" aria-label="Izquierda">◄</button><button id="bR" aria-label="Derecha">►</button></div>
+<div class="pad right"><button id="bU" aria-label="Saltar / Entrar">▲</button></div>
+
+<details class="idx">
+  <summary>MENÚ</summary>
+  <ul id="idxlist"></ul>
+</details>
+
+<div class="boot" id="boot">
+  <div class="logo">VERSIONS</div>
+  <div class="bar"><div class="fill"></div></div>
+  <div class="press">PRESS ►</div>
+</div>
+
+<div class="scan"></div><div class="vign"></div><div class="glitch" id="glitch"></div>
+
+<script>
+(function(){
+  var reduce=matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+  // ── Datos: cada versión es una puerta, en orden cronológico ──
+  var V=[
+    {s:'web-1991',y:1991,n:'Web temprana',c:'#9aa0a6'},
+    {s:'geocities',y:1994,n:'Web amateur',c:'#ff00ff'},
+    {s:'aqua',y:2000,n:'Aqua',c:'#2f6fd0'},
+    {s:'windows-xp',y:2001,n:'Windows XP',c:'#5aa12b'},
+    {s:'web-2-0',y:2004,n:'Web 2.0 Gloss',c:'#79b32a'},
+    {s:'frutiger-aero',y:2006,n:'Frutiger Aero',c:'#38b6ff'},
+    {s:'skeuomorphism',y:2007,n:'Esqueumorfismo',c:'#b08d57'},
+    {s:'metro',y:2012,n:'Metro · Win 8',c:'#00a4ef'},
+    {s:'flat',y:2013,n:'Flat Design',c:'#1abc9c'},
+    {s:'material',y:2014,n:'Material',c:'#3f51b5'},
+    {s:'brutalism',y:2014,n:'Brutalismo',c:'#dddddd'},
+    {s:'minimalism',y:2015,n:'Minimalismo',c:'#cfcfcf'},
+    {s:'neumorphism',y:2019,n:'Neumorfismo',c:'#c3cad6'},
+    {s:'glassmorphism',y:2020,n:'Glassmorphism',c:'#b06cff'},
+    {s:'neubrutalism',y:2021,n:'Neubrutalismo',c:'#ffe14d'},
+    {s:'aurora',y:2021,n:'Aurora / Mesh',c:'#8b6cff'},
+    {s:'claymorphism',y:2022,n:'Claymorphism',c:'#a99bff'},
+    {s:'bento',y:2022,n:'Bento Grid',c:'#9aa0b2'},
+    {s:'y2k',y:2022,n:'Revival Y2K',c:'#b79cff'},
+    {s:'ai-spatial',y:2023,n:'visionOS',c:'#55e6ff'}
+  ];
+  // menú accesible
+  var il=document.getElementById('idxlist');
+  V.forEach(function(v){var li=document.createElement('li');li.innerHTML='<a href="/versions/'+v.s+'/">'+v.y+' · '+v.n+'</a>';il.appendChild(li);});
+
+  // precarga de pantallazos (el "interior" de cada puerta)
+  var imgs={};
+  V.forEach(function(v){var im=new Image();im.src='/img/versions/'+v.s+'.jpg';imgs[v.s]=im;});
+
+  // ── Mundo (unidades de buffer pixel) ──
+  var BW=480,BH=270;                 // resolución lógica
+  var GY=212;                        // altura del suelo (top)
+  var X0=150, GAP=300;               // primera puerta y separación
+  V.forEach(function(v,i){v.x=X0+i*GAP;});
+  var WORLD=X0+V.length*GAP+180;
+  var DOORW=46,DOORH=70;
+
+  // plataformas flotantes (para que haya que saltar)
+  var PF=[];
+  for(var i=0;i<V.length-1;i++){ if(i%2===0){ PF.push({x:V[i].x+GAP*0.5-26,y:GY-58,w:52,h:10}); } }
+
+  var cv=document.getElementById('game'), ctx=cv.getContext('2d');
+  var buf=document.createElement('canvas'); buf.width=BW; buf.height=BH;
+  var b=buf.getContext('2d'); b.imageSmoothingEnabled=false;
+  var SCALE=1,OFFX=0,OFFY=0;
+  function resize(){
+    var dpr=Math.min(window.devicePixelRatio||1,2);
+    cv.width=Math.floor(window.innerWidth*dpr); cv.height=Math.floor(window.innerHeight*dpr);
+    ctx.imageSmoothingEnabled=false;
+    // cover
+    SCALE=Math.max(cv.width/BW,cv.height/BH);
+    OFFX=(cv.width-BW*SCALE)/2; OFFY=(cv.height-BH*SCALE)/2;
+  }
+  window.addEventListener('resize',resize); resize();
+
+  // ── Jugador ──
+  var p={x:60,y:GY-26,w:14,h:24,vx:0,vy:0,grounded:false,face:1,step:0,walk:0};
+  var cam=0, started=false;
+  var key={left:false,right:false,up:false};
+  var canEnter=null, enterCd=0;
+
+  function bind(el,prop){ if(!el)return;
+    var on=function(e){e.preventDefault();key[prop]=true;}, off=function(e){e.preventDefault();key[prop]=false;};
+    el.addEventListener('touchstart',on,{passive:false}); el.addEventListener('touchend',off,{passive:false});
+    el.addEventListener('mousedown',on); el.addEventListener('mouseup',off); el.addEventListener('mouseleave',off);
+  }
+  bind(document.getElementById('bL'),'left'); bind(document.getElementById('bR'),'right'); bind(document.getElementById('bU'),'up');
+
+  window.addEventListener('keydown',function(e){
+    if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' '].indexOf(e.key)>=0)e.preventDefault();
+    if(!started){start();}
+    if(e.key==='ArrowLeft')key.left=true;
+    else if(e.key==='ArrowRight')key.right=true;
+    else if(e.key==='ArrowUp'||e.key===' '){key.up=true; tryEnter();}
+    else if(e.key==='Enter'){tryEnter();}
+    else if(e.key==='Escape')location.href='/';
+  });
+  window.addEventListener('keyup',function(e){
+    if(e.key==='ArrowLeft')key.left=false; else if(e.key==='ArrowRight')key.right=false; else if(e.key==='ArrowUp'||e.key===' ')key.up=false;
+  });
+
+  function tryEnter(){ if(canEnter&&enterCd<=0){ enter(canEnter); } }
+  function enter(v){
+    if(reduce){ location.href='/versions/'+v.s+'/'; return; }
+    var g=document.getElementById('glitch'); g.classList.add('go');
+    setTimeout(function(){ location.href='/versions/'+v.s+'/'; },440);
+  }
+
+  var boot=document.getElementById('boot');
+  function start(){ if(started)return; started=true; boot.classList.add('done'); }
+  document.getElementById('boot').addEventListener('click',start);
+  // botón ► del pad también arranca
+  var bU=document.getElementById('bU'); if(bU)bU.addEventListener('touchstart',function(){start();},{passive:true});
+
+  // ── Física y lógica ──
+  function physics(dt){
+    var ACC=0.55, MAX=2.3, FRI=0.80, GRAV=0.42, JUMP=7.4;
+    if(key.left){p.vx-=ACC;p.face=-1;} if(key.right){p.vx+=ACC;p.face=1;}
+    if(!key.left&&!key.right)p.vx*=FRI;
+    p.vx=Math.max(-MAX,Math.min(MAX,p.vx));
+    if(key.up&&p.grounded){p.vy=-JUMP;p.grounded=false;}
+    p.vy+=GRAV; if(p.vy>9)p.vy=9;
+    p.x+=p.vx; p.y+=p.vy;
+    if(p.x<8)p.x=8; if(p.x>WORLD-p.w-8)p.x=WORLD-p.w-8;
+    // suelo
+    p.grounded=false;
+    if(p.y+p.h>=GY){p.y=GY-p.h;p.vy=0;p.grounded=true;}
+    // plataformas (aterrizar encima)
+    for(var i=0;i<PF.length;i++){var f=PF[i];
+      if(p.vy>=0 && p.x+p.w>f.x && p.x<f.x+f.w && (p.y+p.h)>=f.y && (p.y+p.h)<=f.y+f.h+6){
+        p.y=f.y-p.h;p.vy=0;p.grounded=true;}
+    }
+    // animación de caminar
+    if(Math.abs(p.vx)>0.3&&p.grounded){p.walk+=Math.abs(p.vx)*0.08; p.step=Math.floor(p.walk)%2;} else p.step=0;
+    // cámara
+    var target=p.x-BW/2+p.w/2; cam+=(target-cam)*0.12; cam=Math.max(0,Math.min(WORLD-BW,cam));
+    // ¿cerca de una puerta?
+    canEnter=null; var best=1e9;
+    for(var j=0;j<V.length;j++){var v=V[j],cx=v.x+DOORW/2,d=Math.abs((p.x+p.w/2)-cx);
+      if(d<30&&p.grounded&&d<best){best=d;canEnter=v;}}
+    if(enterCd>0)enterCd-=dt;
+  }
+
+  // ── Dibujo ──
+  function lerpCol(a,bb,t){ // hex lerp
+    function h(x){return[parseInt(x.substr(1,2),16),parseInt(x.substr(3,2),16),parseInt(x.substr(5,2),16)];}
+    var A=h(a),B=h(bb);return 'rgb('+Math.round(A[0]+(B[0]-A[0])*t)+','+Math.round(A[1]+(B[1]-A[1])*t)+','+Math.round(A[2]+(B[2]-A[2])*t)+')';
+  }
+  var stars=[];for(var i=0;i<70;i++)stars.push({x:Math.random()*WORLD,y:Math.random()*150,s:Math.random()<.5?1:2});
+
+  function draw(){
+    // cielo (gradiente que avanza con el tiempo)
+    var t=cam/(WORLD-BW||1);
+    var top=lerpCol('#0a1430','#201040',t), bot=lerpCol('#141a3a','#0a0a1e',t);
+    var g=b.createLinearGradient(0,0,0,BH); g.addColorStop(0,top); g.addColorStop(1,bot);
+    b.fillStyle=g; b.fillRect(0,0,BW,BH);
+    // estrellas (parallax)
+    b.fillStyle='#ffffff';
+    for(var i=0;i<stars.length;i++){var st=stars[i];var sx=st.x-cam*0.4;sx=((sx%WORLD)+WORLD)%WORLD; if(sx<BW)b.fillRect(sx|0,st.y|0,st.s,st.s);}
+    // montañas lejanas (parallax)
+    b.fillStyle='rgba(60,70,120,.35)';
+    for(var m=0;m<14;m++){var mx=m*120-(cam*0.55)%120;b.beginPath();b.moveTo(mx,GY);b.lineTo(mx+60,GY-70);b.lineTo(mx+120,GY);b.closePath();b.fill();}
+
+    var ox=-cam;
+    // suelo
+    b.fillStyle='#161a2e'; b.fillRect(0,GY,BW,BH-GY);
+    b.fillStyle='#232a4a'; b.fillRect(0,GY,BW,4);
+    // textura de suelo
+    b.fillStyle='rgba(255,255,255,.04)';
+    for(var gx=Math.floor(cam/16)*16;gx<cam+BW;gx+=16){b.fillRect(gx+ox,GY+8,8,2);}
+    // plataformas
+    for(var i=0;i<PF.length;i++){var f=PF[i];var fx=f.x+ox; if(fx>BW||fx+f.w<0)continue;
+      b.fillStyle='#2a315a';b.fillRect(fx,f.y,f.w,f.h);b.fillStyle='#49507e';b.fillRect(fx,f.y,f.w,2);}
+    // puertas
+    for(var j=0;j<V.length;j++){var v=V[j];var dx=v.x+ox;var dy=GY-DOORH; if(dx>BW+40||dx+DOORW<-40)continue;
+      // marco
+      b.fillStyle='#0a0c18';b.fillRect(dx-3,dy-3,DOORW+6,DOORH+6);
+      b.fillStyle=v.c;b.fillRect(dx-3,dy-3,DOORW+6,3); // dintel de color
+      // interior = pantallazo
+      var im=imgs[v.s];
+      if(im&&im.complete&&im.naturalWidth){
+        // cover dentro de la puerta
+        var iw=im.naturalWidth,ih=im.naturalHeight,ir=iw/ih,dr=DOORW/DOORH,sw,sh,sxp,syp;
+        if(ir>dr){sh=ih;sw=ih*dr;sxp=(iw-sw)/2;syp=0;} else {sw=iw;sh=iw/dr;sxp=0;syp=0;}
+        b.drawImage(im,sxp,syp,sw,sh,dx,dy,DOORW,DOORH);
+      } else { b.fillStyle=v.c;b.fillRect(dx,dy,DOORW,DOORH); }
+      // velo oscuro + año
+      b.fillStyle='rgba(0,0,0,.35)';b.fillRect(dx,dy,DOORW,DOORH);
+      b.fillStyle='#ffffff';b.font='7px "Press Start 2P",monospace';b.textAlign='center';
+      b.fillText(''+v.y,dx+DOORW/2,dy+DOORH-6);
+      // resalte + prompt si es la puerta activa
+      if(canEnter===v){
+        b.strokeStyle='#4de8ff';b.lineWidth=2;b.strokeRect(dx-3,dy-3,DOORW+6,DOORH+6);
+        b.fillStyle='#ffe14d';b.font='7px "Press Start 2P",monospace';
+        b.fillText('↑ ENTRAR',dx+DOORW/2,dy-12);
+        b.fillStyle='#eaf2ff';b.font='6px "Press Start 2P",monospace';
+        b.fillText(v.n.toUpperCase(),dx+DOORW/2,dy-24);
+      }
+      b.textAlign='left';
+    }
+    // jugador (sprite por código)
+    drawPlayer(p.x+ox,p.y);
+    // volcar buffer escalado
+    ctx.fillStyle='#05060a';ctx.fillRect(0,0,cv.width,cv.height);
+    ctx.drawImage(buf,0,0,BW,BH,OFFX,OFFY,BW*SCALE,BH*SCALE);
+  }
+
+  function drawPlayer(x,y){
+    x=Math.round(x);y=Math.round(y);
+    var f=p.face;
+    // sombra
+    b.fillStyle='rgba(0,0,0,.3)';b.fillRect(x,GY-2,p.w,3);
+    // piernas (animadas)
+    b.fillStyle='#2b2f45';
+    if(p.step===0){b.fillRect(x+2,y+17,4,7);b.fillRect(x+8,y+17,4,7);}
+    else{b.fillRect(x+1,y+17,4,7);b.fillRect(x+9,y+17,4,7);}
+    // cuerpo (hoodie)
+    b.fillStyle='#4de8ff';b.fillRect(x+1,y+9,12,9);
+    b.fillStyle='#39c7e0';b.fillRect(x+1,y+9,12,2);
+    // cabeza
+    b.fillStyle='#f2c6a0';b.fillRect(x+3,y,8,8);
+    // pelo
+    b.fillStyle='#2a2320';b.fillRect(x+3,y,8,3);b.fillRect(f>0?x+3:x+9,y,2,5);
+    // ojo (según dirección)
+    b.fillStyle='#10131c';b.fillRect(f>0?x+8:x+4,y+4,2,2);
+  }
+
+  var last=0;
+  function loop(ts){
+    var dt=Math.min(2,(ts-last)/16.67||1); last=ts;
+    if(started)physics(dt);
+    draw();
+    requestAnimationFrame(loop);
+  }
+  if(reduce){ // sin animar la física igual deja jugar con teclado
+    start();
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
