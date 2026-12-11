@@ -66,10 +66,10 @@ title: Versions
     <p class="prompt">visitante@ivansantander:<b>~/versions</b>$ ls -la</p>
 
     <h1 class="title">VERSIONS</h1>
-    <p class="sub">El mismo portafolio, 20 estilos a través de la historia de la interfaz.</p>
+    <p class="sub">El mismo portafolio, <span data-total>20</span> estilos a través de la historia de la interfaz.</p>
     <p class="sub">Escribe una línea para abrir esa versión.</p>
 
-    <div class="grp">~/diseño-web <span class="c">── 16 estilos · 1991–2022</span></div>
+    <div class="grp">~/diseño-web <span class="c">── <span data-count data-noun="estilo">16 estilos · 1991–2022</span></span></div>
     <nav aria-label="Versiones de diseño web">
       <a class="row" href="/versions/web-1991/"><span class="yr">1991</span><span class="nm">Web temprana</span><span class="ar">→</span></a>
       <a class="row" href="/versions/geocities/"><span class="yr">1994</span><span class="nm">Web amateur</span><span class="ar">→</span></a>
@@ -89,7 +89,7 @@ title: Versions
       <a class="row" href="/versions/y2k/"><span class="yr">2022</span><span class="nm">Revival Y2K</span><span class="ar">→</span></a>
     </nav>
 
-    <div class="grp">~/sistemas-operativos <span class="c">── 4 interfaces · 2000–2023</span></div>
+    <div class="grp">~/sistemas-operativos <span class="c">── <span data-count data-noun="interfaz" data-noun-plural="interfaces">4 interfaces · 2000–2023</span></span></div>
     <nav aria-label="Versiones inspiradas en sistemas operativos">
       <a class="row" href="/versions/aqua/"><span class="yr">2000</span><span class="nm">Aqua</span><span class="ar">→</span></a>
       <a class="row" href="/versions/windows-xp/"><span class="yr">2001</span><span class="nm">Windows XP</span><span class="ar">→</span></a>
@@ -103,3 +103,27 @@ title: Versions
 </div>
 
 <div class="scan"></div><div class="vign"></div><div class="flick"></div>
+
+<script>
+  /* Conteos y rangos de años derivados de la lista: nunca se desajustan al
+     añadir o quitar versiones. El HTML lleva los valores actuales como fallback
+     sin JS. */
+  (function(){
+    var navs=document.querySelectorAll('nav');
+    var total=0;
+    navs.forEach(function(nav){
+      var rows=nav.querySelectorAll('.row');
+      var n=rows.length; total+=n;
+      var years=[];
+      rows.forEach(function(r){var y=parseInt((r.querySelector('.yr')||{}).textContent,10);if(!isNaN(y))years.push(y);});
+      var grp=nav.previousElementSibling; if(!grp)return;
+      var tag=grp.querySelector('[data-count]'); if(!tag)return;
+      var noun=tag.getAttribute('data-noun')||'estilo';
+      var plural=tag.getAttribute('data-noun-plural')||(noun+'s');
+      var label=n===1?noun:plural;
+      var range=years.length?(Math.min.apply(null,years)+(Math.max.apply(null,years)!==Math.min.apply(null,years)?'–'+Math.max.apply(null,years):'')):'';
+      tag.textContent=n+' '+label+(range?' · '+range:'');
+    });
+    var t=document.querySelector('[data-total]'); if(t)t.textContent=total;
+  })();
+</script>
