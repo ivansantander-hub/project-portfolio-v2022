@@ -17,6 +17,10 @@ import windows95 from './windows-95.mjs';
 import nextstep from './nextstep.mjs';
 import amigaWorkbench from './amiga-workbench.mjs';
 import system7 from './system-7.mjs';
+import windows31 from './windows-3-1.mjs';
+import magicCap from './magic-cap.mjs';
+import microsoftBob from './microsoft-bob.mjs';
+import windows98 from './windows-98.mjs';
 import iphoneOs from './iphone-os.mjs';
 import windows7 from './windows-7.mjs';
 import windowsVista from './windows-vista.mjs';
@@ -38,4 +42,4 @@ import y2k from './y2k.mjs';
 import aiSpatial from './ai-spatial.mjs';
 
 /** @type {import('../portfolio.types.d.ts').VersionRenderer[]} */
-export const versionRenderers = [web1991, geocities, aqua, amigaWorkbench, nextstep, system7, windows95, windowsXp, windowsVista, iphoneOs, windows7, web20, frutigerAero, skeuomorphism, metro, flat, material, brutalism, minimalism, neumorphism, glassmorphism, neubrutalism, aurora, claymorphism, bento, y2k, aiSpatial];
+export const versionRenderers = [web1991, geocities, aqua, amigaWorkbench, nextstep, system7, windows31, magicCap, windows95, microsoftBob, windows98, windowsXp, windowsVista, iphoneOs, windows7, web20, frutigerAero, skeuomorphism, metro, flat, material, brutalism, minimalism, neumorphism, glassmorphism, neubrutalism, aurora, claymorphism, bento, y2k, aiSpatial];

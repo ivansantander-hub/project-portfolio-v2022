@@ -268,7 +268,7 @@ body{font-family:var(--sans);font-size:13px;color:#102030;min-height:100vh;posit
 .win{width:100%;max-width:920px;border-radius:8px 8px 6px 6px;overflow:hidden;position:relative;
   background:rgba(244,249,255,.96);border:1px solid rgba(255,255,255,.6);
   box-shadow:0 0 0 1px rgba(40,90,150,.5),0 22px 60px rgba(0,10,30,.55);transition:max-width .2s}
-.win.max{max-width:1260px}
+.win.max{position:fixed;inset:6px 6px 46px;width:auto;max-width:none;margin:0;border-radius:0;z-index:55}
 /* barra de título de vidrio */
 .titlebar{height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 2px 0 10px;cursor:default;user-select:none;
   background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(205,230,252,.55));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
@@ -437,7 +437,7 @@ const SCRIPT = `<script>
   function minimize(){ win.style.display = (win.style.display==='none') ? '' : 'none'; }
   if(mi) mi.addEventListener('click', minimize);
   if(tw) tw.addEventListener('click', minimize);
-  if(mx) mx.addEventListener('click', function(){ win.classList.toggle('max'); });
+  if(mx) mx.addEventListener('click', function(){ var mxd=win.classList.toggle('max'); if(mxd){win.style.left='';win.style.top='';win.style.width='';win.style.position='';win.style.margin='';} });
 
   var tb=document.getElementById('titlebar');
   if(tb && win){
