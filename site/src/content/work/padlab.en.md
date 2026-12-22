@@ -4,8 +4,8 @@ lang: en
 order: 4.6
 title: A lab for the game controller, from diagnostics to driving the Mac
 project: PadLab
-headline: "A native Rust app that measures what a web tester cannot —raw stick values, drift, resolution and the real input rate— and turns the controller into keyboard and mouse to drive Claude Code and Orca without touching the keyboard."
-domain: "Own project · Cross-platform native app"
+headline: "A native Mac app in Rust that measures what a web tester cannot —raw stick values, drift, resolution and the real input rate— and turns the controller into a remote for the Mac: keys and mouse for Claude Code and Orca, a switcher to change, open and close apps, and Claude's voice on one button."
+domain: "Own project · Native macOS app · open source"
 cardLine: "Gamepad diagnostics · Rust · egui · pad mode"
 role: "Sole author · engineering, app and icon design"
 period: "December 2026 – present"
@@ -22,8 +22,8 @@ metrics:
     label: "rate the pad declares over USB, read with libusb"
   - value: "8 bits"
     label: "measured resolution of the clone's sticks (256 steps)"
-  - value: "3"
-    label: "platforms in CI: macOS, Windows and Linux"
+  - value: "2"
+    label: "interface languages, Spanish and English, kept in sync by tests"
 media:
   image: /img/casos/padlab/home.webp
   alt: "PadLab live view: a vector controller with tested buttons in green, the 17-button checklist, the triggers and the event stream"
@@ -31,6 +31,8 @@ points:
   - "**Waking a silent clone:** Apple's driver recognises the pad but never sends the init request Linux does; PadLab sends it on every plug-in, through a login service."
   - "**Precision from raw data:** no deadzone and no jitter filter, so drift cannot hide; the rim is measured over 72 sectors and a square output is reported as a shape, not a failure."
   - "**Pad mode:** buttons become keys for Claude Code (Enter, Esc, voice, modes), the stick moves the mouse, LT opens a second layer and the pad rumbles to confirm."
+  - "**LB switcher:** switch between apps, windows, browser tabs and Orca terminals; open closed apps by jumping to a letter and close what you don't need with a double X."
+  - "**Claude lets you know:** the pad rumbles when Claude Code finishes or needs you, and the switcher marks the exact terminal waiting for you."
 gallery:
   - src: /img/casos/padlab/precision.webp
     alt: "Precision tab: the rim reached by each stick, drift, suggested deadzone, resolution and input rate"
@@ -41,6 +43,12 @@ gallery:
   - src: /img/casos/padlab/mando.webp
     alt: "Pad mode tab: the Claude Code + Orca profile with its two-layer button map"
     caption: Pad mode · the controller as keyboard and mouse
+  - src: /img/casos/padlab/switcher.webp
+    alt: "PadLab switcher: the letter grid to jump to an app that is not open"
+    caption: Switcher · open any app by jumping to a letter
+links:
+  - label: "Code on GitHub"
+    href: https://github.com/ivansantander-hub/padlab
 moreLabel: "See the detail: from a silent pad to pad mode"
 stack:
   - Rust
@@ -67,3 +75,11 @@ A six-step walkthrough —buttons, triggers, sticks, rest, rumble and result— 
 ## The controller as a keyboard
 
 Pad mode runs on its own thread, so it works with another app in front. The Claude Code and Orca profile sends Enter, Esc, arrows, Shift+Tab and Claude's voice input: Y simulates holding Space with key repeat, which is how Claude detects a held key, and the pad rumbles once to start and twice to stop. A signature with a fixed requirement lets the macOS Accessibility grant survive every reinstall.
+
+## Switching apps without letting go of the pad
+
+Holding LB brings up a switcher with the open apps ranked by use (the previous one selected, like ⌘Tab), and inside each its windows, browser tabs or Orca terminals. Below come the apps that are not open: the ones you use first, then all of them A to Z, with a letter grid to jump. A double X closes an app, a window or a tab, and jump mode (R3) hops the cursor from one button to the next with the d-pad.
+
+## How much you use each thing
+
+The Usage tab measures, with counts and seconds only, how much of the day goes through the keyboard, trackpad, mouse, pad and voice, how often your hand moves between keyboard and pointer, and how much time the pad saves according to the Keystroke-Level Model. The interface is in Spanish and English and the code is open source.
