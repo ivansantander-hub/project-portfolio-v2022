@@ -201,3 +201,32 @@ test('pantalla completa en un escritorio conserva las ventanas abiertas', async 
   await expect.poll(() => page.evaluate(() => !!document.fullscreenElement)).toBe(false);
   await expect(page.locator('#w-minas')).toBeVisible();
 });
+
+test('Vista falla en escalera y siempre se recupera', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'el rastro se deja arrastrando');
+  const errors = watch(page);
+  await page.goto('/versions/windows-vista/');
+  const open = id => page.evaluate(i => window['OS'].open(i), id);
+  await open('proyectos');
+  const w = page.locator('#w-proyectos');
+  await expect(w.locator('h2').first()).toContainText('(No responde)');
+  const b = await w.boundingBox();
+  await page.mouse.move(b.x + 200, b.y + 14);
+  await page.mouse.down();
+  await page.mouse.move(b.x + 320, b.y + 110, { steps: 8 });
+  expect(await page.locator('.trail').count()).toBeGreaterThan(3);
+  await page.mouse.up();
+  await expect(page.locator('#w-wer')).toBeVisible({ timeout: 8000 });
+  await expect(page.locator('.trail')).toHaveCount(0);
+  await expect(w.locator('h2').first()).toHaveText('Proyectos');
+  await expect(page.locator('[data-wt]')).toContainText('no encontró', { timeout: 6000 });
+  for (const id of ['trabajo', 'sobre', 'visor']) await open(id);
+  await expect(page.locator('body')).toHaveClass(/noaero/, { timeout: 6000 });
+  await page.locator('#aero button').click();
+  await expect(page.locator('body')).not.toHaveClass(/noaero/);
+  for (const id of ['trabajo', 'sobre', 'pc', 'visor']) await open(id);
+  await page.locator('#bsod').click({ timeout: 6000 });
+  await expect(page.locator('#w-pc')).toBeVisible({ timeout: 5000 });
+  await expect(page.locator('#bsod')).toBeHidden();
+  expect(errors).toEqual([]);
+});

@@ -119,7 +119,7 @@ export const versions = [
   entry(windowsXp, 2001, 'os', 'Windows XP', 'Escríbeme por Messenger y manda un zumbido.'),
   entry(kdeClasico, 2002, 'os', 'KDE clásico', 'Los consejos de Kandalf, el mago.'),
   entry(gnome2, 2004, 'os', 'GNOME 2', 'Cada carpeta abre su ventana. Cuatro escritorios virtuales.'),
-  entry(windowsVista, 2007, 'os', 'Windows Vista · se buguea', 'Flip 3D, gadgets y un permiso para todo.'),
+  entry(windowsVista, 2007, 'os', 'Windows Vista · se buguea', 'Abre varias ventanas y mira cómo se va cayendo. Arrastra la que se cuelgue.'),
   entry(iphoneOs, 2007, 'os', 'iPhone OS 1'),
   entry(windows7, 2009, 'os', 'Windows 7 · Aero', 'Arrastra una ventana a un borde y pasa el cursor por la barra.'),
   entry(ubuntuUnity, 2012, 'os', 'Ubuntu · Unity', 'Pulsa Alt y escribe una orden.'),
