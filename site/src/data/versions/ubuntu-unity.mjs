@@ -13,6 +13,7 @@ export default makeDesktop({
   slug: 'ubuntu-unity', name: 'Ubuntu Unity', title: 'Ubuntu con Unity (2012) — Iván Santander', palette: 'gloss',
   about: `<p>Unity fue el escritorio de Ubuntu desde 2011 hasta 2017. Ubuntu 12.04 LTS (26 de abril de 2012) estrenó el HUD: pulsabas Alt y escribías la orden en vez de buscarla en los menús. Los menús vivían en la barra superior, el lanzador a la izquierda, y en la versión 12.10 el Dash empezó a mostrar sugerencias de Amazon.</p>`,
   css: `
+body{--fsb:14px}@media (max-width:720px){body{--fsb:70px}}
 body{--top:24px;--left:64px;background:radial-gradient(90% 80% at 72% 25%,#d9572b,transparent 60%),radial-gradient(90% 90% at 20% 85%,#5e2750,transparent 65%),linear-gradient(120deg,#77216f,#a03a4a 55%,#dd4814);font:13px/1.45 Ubuntu,"Ubuntu Sans","Noto Sans",sans-serif;color:#333}
 .w{background:#f2f1f0;border-radius:7px 7px 0 0;box-shadow:0 0 0 1px #0007,0 8px 26px #0008}
 .tb{height:27px;padding:0 9px;gap:8px;border-radius:6px 6px 0 0;background:linear-gradient(#5a5850,#3c3b37);color:#9b978c;font-weight:700}.act>.tb{color:#dfdbd2}.tb>.i{display:none}

@@ -268,4 +268,5 @@ a{color:var(--primary)}
 .mfoot{padding:24px 18px 40px;color:var(--mut);font-size:12px;line-height:1.7;text-align:center}
 .mfoot a{color:var(--primary)}
 @media (max-width:640px){.nums{grid-template-columns:repeat(2,1fr)}.twocards{grid-template-columns:1fr}.tab{font-size:12px;padding:14px 4px}}
+body{--fsb:92px}
 </style>`;

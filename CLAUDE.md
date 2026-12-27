@@ -134,6 +134,9 @@ Pages are `noindex`; `audit-semantics.mjs` skips the SEO-only checks for them bu
 - `_icons.mjs`: one SVG icon set, several period palettes (no emoji: they didn't exist). `_walls.mjs`: wallpapers.
 - `_win9x.mjs`, `_aero.mjs`, `_fluent.mjs`: what each Windows generation shares.
 
+- `_fullscreen.mjs`: the full-screen button the build appends to the landing, every version and the game. Move it per
+  version with `--fsr` / `--fsb` on `body`.
+
 After changing how a version looks: `pnpm build && pnpm --filter portfolio-site run thumbs -- <slug>` and commit the
 `.jpg` (Railway has no browser). `tests/versions.spec.js` covers every catalog entry on desktop and mobile automatically.
 If Playwright's browser isn't installed, set `CHROMIUM_PATH` to an existing Chromium for both.

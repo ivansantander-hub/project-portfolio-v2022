@@ -178,3 +178,26 @@ test('la portada lista todo, filtra, cambia de vista y tiene miniaturas', async 
   await v.click();
   expect(await v.getAttribute('aria-pressed')).not.toBe(was);
 });
+
+test('pantalla completa: aguanta el cambio de página y al salir deja la última', async ({ page }) => {
+  await page.goto('/versions/google-1998/');
+  await page.locator('#fs').click();
+  const f = page.frameLocator('#fsm iframe');
+  await f.locator('a[href="/versions/google-1998/trabajo/"]').first().click();
+  await expect(f.locator('h2.sec')).toHaveText('Trabajo en empresa');
+  expect(await page.evaluate(() => !!document.fullscreenElement)).toBe(true);
+  await f.locator('#fs').click();
+  await expect(page).toHaveURL(/google-1998\/trabajo\/$/);
+  await expect(page.locator('#fsm')).toHaveCount(0);
+});
+
+test('pantalla completa en un escritorio conserva las ventanas abiertas', async ({ page }) => {
+  await page.goto('/versions/windows-xp/');
+  await page.evaluate(() => window['OS'].open('minas'));
+  await page.locator('#fs').click();
+  await expect.poll(() => page.evaluate(() => !!document.fullscreenElement)).toBe(true);
+  await expect(page.locator('#w-minas')).toBeVisible();
+  await page.locator('#fs').click();
+  await expect.poll(() => page.evaluate(() => !!document.fullscreenElement)).toBe(false);
+  await expect(page.locator('#w-minas')).toBeVisible();
+});

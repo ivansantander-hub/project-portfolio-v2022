@@ -283,6 +283,7 @@ a{color:#9a3b1e}
   .rover{right:10px;bottom:10px}.dog{width:54px;height:54px;font-size:36px}.bubble{font-size:13px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+body{--fsb:150px}
 </style>
 
 `;

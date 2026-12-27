@@ -363,6 +363,7 @@ ul.list li::before{content:"";position:absolute;left:3px;top:10px;width:7px;heig
   .menubar{gap:0;font-size:12px}.mtitle{padding:3px 6px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none !important}}
+@media (max-width:720px){body{--fsb:112px}}
 </style>
 
 `;
