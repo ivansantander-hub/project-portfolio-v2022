@@ -170,14 +170,14 @@ test('la dirección vieja de AltaVista redirige', async ({ request }) => {
 
 test('la portada lista todo, filtra, cambia de vista y tiene miniaturas', async ({ page }) => {
   await page.goto('/versions/');
-  await expect(page.locator('.row')).toHaveCount(slugs.length + 1);
+  await expect(page.locator('.row')).toHaveCount(slugs.length + 2);
   for (const s of slugs) expect(served(`/img/versions/${s}.jpg`), `falta la miniatura de ${s}`).toBe(true);
   await page.locator('#grep').fill('windows');
   const n = await page.locator('.row:visible').count();
   expect(n).toBeGreaterThan(8);
   expect(n).toBeLessThan(slugs.length);
   await page.locator('#grep').fill('');
-  await expect(page.locator('.row:visible')).toHaveCount(slugs.length + 1);
+  await expect(page.locator('.row:visible')).toHaveCount(slugs.length + 2);
   const v = page.locator('#vista'), was = await v.getAttribute('aria-pressed');
   await v.click();
   expect(await v.getAttribute('aria-pressed')).not.toBe(was);

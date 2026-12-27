@@ -487,4 +487,4 @@ vida los muestra como "Intereses" y sigue cabiendo en una página.
 - `/taller/` es el primer cuarto de un juego de acertijos. **Cambiar de técnica cambia las reglas:** en Píxel desaparece la
   profundidad, en el Plano existe lo que falta por construir y el cartón se atraviesa. Se puede cambiar en pleno salto.
 - El dibujo viene de `sketch-arcade`; las reglas (`cuarto.js`) no usan gráficos y se prueban en Node.
-- No está enlazado. Sigue solo si a Iván le dan ganas de otro cuarto.
+- Sale en la lista de `/versions/`, marcado como prototipo. Sigue solo si a Iván le dan ganas de otro cuarto.

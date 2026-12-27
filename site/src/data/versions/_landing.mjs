@@ -64,9 +64,10 @@ export const renderFilters = () => `<div class="jump" role="group" aria-label="S
  */
 export function renderCatalog(versions) {
   const blocks = CATEGORIES.map(cat => group(cat, versions.filter(v => v.category === cat.id)));
-  const games = `    <div class="grp">~/juego <span class="c">\u2500\u2500 <span data-count data-noun="juego">1 juego</span></span></div>
+  const games = `    <div class="grp">~/juego <span class="c">\u2500\u2500 <span data-count data-noun="juego">2 juegos</span></span></div>
     <nav aria-label="Juegos" data-no-total>
       <a class="row" href="/juego/" data-shot="/img/versions/juego.jpg" data-hint="25 carros, 25 pistas, nitro, jefes y una historia. Todo dibujado con c\u00f3digo."><img class="th" src="/img/versions/juego.jpg" alt="" width="640" height="400" loading="lazy"><span class="yr">\u25b6</span><span class="nm">Carritos \u2014 una carrera dibujada a l\u00e1piz</span><span class="ar">\u2192</span></a>
+      <a class="row" href="/taller/" data-shot="/img/versions/taller.jpg" data-hint="Acertijos en 3D: cada forma de dibujar el mundo cambia sus reglas. Prototipo de un cuarto."><img class="th" src="/img/versions/taller.jpg" alt="" width="640" height="400" loading="lazy"><span class="yr">\u25b6</span><span class="nm">El taller \u2014 acertijos en l\u00e1piz, p\u00edxel y plano (prototipo)</span><span class="ar">\u2192</span></a>
     </nav>`;
   return blocks.concat(games).join('\n\n');
 }
