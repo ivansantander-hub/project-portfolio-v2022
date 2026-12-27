@@ -36,7 +36,7 @@ for (const s of slugs) {
   for (const p of m.pages ? m.pages(route(portfolio)) : [{ path: '', title: m.title, body: m.render(route(portfolio)) }]) {
     const url = `/versions/${s}/${p.path ? p.path + '/' : ''}`;
     byslug[s].push(url);
-    pages.set(url, `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>${p.title}</title></head><body>${seal(s, p.body)}</body></html>`);
+    pages.set(url, `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>${p.title}</title></head><body>${seal(s, p.body, m.lector)}</body></html>`);
   }
 }
 /* Rutas del sitio que existen fuera de las versiones revisadas. */

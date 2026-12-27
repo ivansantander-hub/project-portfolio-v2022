@@ -165,6 +165,8 @@ export interface VersionPage {
  * Se da una de las dos.
  */
 export interface VersionRenderer {
+  /** Dónde se abre un caso en esta versión, si no está en `VIEWS` (ver `_lector.mjs`). */
+  lector?: { m: "in" | "over"; s: string[]; b?: string; keep?: string; css?: string };
   slug: string;
   /** Título por defecto para el `<title>` (lo usa la forma `render`). */
   title: string;
@@ -180,7 +182,7 @@ export interface VersionRenderer {
  *  - `app`:  un programa que marcó época (Winamp, Encarta…).
  *  - `device`: un aparato o terminal (Nokia 3310, Wii, Minitel…).
  */
-export type VersionCategory = "web" | "os" | "site" | "app" | "device";
+export type VersionCategory = "web" | "os" | "site" | "app" | "device" | "game";
 
 /**
  * Una entrada del catálogo de `/versions/` (ver `versions/index.mjs`): enlaza un

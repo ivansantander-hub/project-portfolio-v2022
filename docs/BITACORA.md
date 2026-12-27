@@ -487,4 +487,11 @@ vida los muestra como "Intereses" y sigue cabiendo en una página.
 - `/taller/` es el primer cuarto de un juego de acertijos. **Cambiar de técnica cambia las reglas:** en Píxel desaparece la
   profundidad, en el Plano existe lo que falta por construir y el cartón se atraviesa. Se puede cambiar en pleno salto.
 - El dibujo viene de `sketch-arcade`; las reglas (`cuarto.js`) no usan gráficos y se prueban en Node.
-- No está enlazado. Sigue solo si a Iván le dan ganas de otro cuarto.
+- Sale en la lista de `/versions/`, marcado como prototipo. Sigue solo si a Iván le dan ganas de otro cuarto.
+
+## 2026-12-27 — El taller: cinco cuartos
+
+- A Iván le dieron ganas de otro cuarto, así que el juego sigue. Cada cuarto agrega UNA regla que sale de su proyecto:
+  Super 8, el tiempo solo corre en Cine; Talonaria, las puertas abren si la balanza cuadra; Modo 7, guardas, cargas y un eco repite
+  lo que hiciste; Avatar Studio, se corta y se pega un pedazo del mundo.
+- Los cinco se terminan con un piloto automático a 60 y 120 pasos por segundo. Falta que una persona juegue del 2 al 5.
