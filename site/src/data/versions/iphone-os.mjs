@@ -157,7 +157,7 @@ ${statusbar()}
       <main class="appbody" id="content">
 ${content}
         <p class="foot">Versi&oacute;n &laquo;iPhone OS 1&raquo; (2007). El iPhone original: &laquo;slide to unlock&raquo;, springboard de
-        iconos lustrosos, barras de navegaci&oacute;n azules y listas agrupadas. Presentado el 9 de enero de 2007. Tipograf&iacute;a Helvetica.</p>
+        iconos lustrosos, barras de navegaci&oacute;n azules y listas agrupadas. Presentado el 9 de enero de 2007. Tipograf&iacute;a Helvetica. <a href="/versions/">Todas las versiones</a></p>
       </main>
     </div>`;
 }

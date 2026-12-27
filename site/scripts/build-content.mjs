@@ -32,7 +32,7 @@ import { marked } from 'marked';
 import { PALETTE, PALETTE_PICKER, PALETTES, LINK_V1 } from '../site.config.mjs';
 import { portfolio } from '../src/data/portfolio.mjs';
 import { versionRenderers, versions } from '../src/data/versions/index.mjs';
-import { renderCatalog } from '../src/data/versions/_landing.mjs';
+import { renderCatalog, renderFilters } from '../src/data/versions/_landing.mjs';
 import { FULLSCREEN } from '../src/data/versions/_fullscreen.mjs';
 
 if (!PALETTES.includes(PALETTE)) {
@@ -839,7 +839,8 @@ for (const r of versionRenderers) {
     );
   }
   landing = landing
-    .replace('<!--VERSIONS_CATALOG-->', renderCatalog(versions))
+    .replace('<!--VERSIONS_CATALOG-->', () => renderCatalog(versions))
+    .replace('<!--VERSIONS_FILTERS-->', renderFilters)
     .replace(/<!--VERSIONS_TOTAL-->/g, String(versions.length));
   writeFileSync(landingPath, landing + FULLSCREEN, 'utf8');
   const gamePath = join(buildPagesDir, 'videogames.html');

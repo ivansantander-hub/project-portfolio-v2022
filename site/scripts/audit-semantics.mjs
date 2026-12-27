@@ -43,8 +43,11 @@ for (const file of paginas(dist).sort()) {
      necesitan canonical, hreflang, descripción ni JSON-LD. La semántica sí se les exige. */
   const indexable = !/<meta name="robots" content="[^"]*noindex/.test(s);
 
+  // Lo que un <script> guarda como texto no es HTML de la página.
+  const dom = s.replace(/<script\b[\s\S]*?<\/script>/g, '');
+
   // ── Encabezados ──────────────────────────────────────────────────────────
-  const hs = [...s.matchAll(/<h([1-6])[^>]*>([\s\S]*?)<\/h\1>/g)]
+  const hs = [...dom.matchAll(/<h([1-6])[^>]*>([\s\S]*?)<\/h\1>/g)]
     .map(m => ({ n: +m[1], t: sinTags(m[2]).slice(0, 46) }));
 
   const h1s = hs.filter(h => h.n === 1);
@@ -85,7 +88,7 @@ for (const file of paginas(dist).sort()) {
   }
 
   // ── Imágenes ─────────────────────────────────────────────────────────────
-  for (const m of s.matchAll(/<img\b[^>]*>/g)) {
+  for (const m of dom.matchAll(/<img\b[^>]*>/g)) {
     if (!/\balt=/.test(m[0])) en(`<img> sin alt: ${m[0].slice(0, 60)}`);
   }
 }

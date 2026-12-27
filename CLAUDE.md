@@ -127,12 +127,19 @@ Pages are `noindex`; `audit-semantics.mjs` skips the SEO-only checks for them bu
 (`build-content.mjs` adds them, visually hidden, when a period layout has none).
 
 - `_shared.mjs`: `esc`, `shotImg`, `projectUrl`. Import them, don't redefine them.
-- `_desktop.mjs`: window manager + shared apps (folders, viewer, terminal, Minesweeper, chat) for the 14
+- `_desktop.mjs`: window manager + shared apps (folders, viewer, terminal, Minesweeper, chat) for the
   desktop OSes. A renderer calls `makeDesktop({...})` with its own CSS, title bar, shell and signature
   features. The build fails if a `data-open` points to a window that doesn't exist. The attribute vocabulary is
   documented at the top of the file. Every desktop needs windows `visor` and `contacto`.
 - `_icons.mjs`: one SVG icon set, several period palettes (no emoji: they didn't exist). `_walls.mjs`: wallpapers.
 - `_win9x.mjs`, `_aero.mjs`, `_fluent.mjs`: what each Windows generation shares.
+
+- Categories: `web | os | site | app | device`. Use the brand's real name and look, redrawn in CSS/SVG (no copied assets),
+  with a "sin relación con la marca" note, and never a password field.
+- `_kit.mjs`: client helpers (`K`) and the sandboxed profile HTML editor (MySpace, Hi5). Never add `allow-scripts` or
+  `allow-forms` to its iframe. `_songs.mjs`: MySpace playlist (YouTube IDs, embedded, never downloaded).
+- Every visible control must do something: `cd site && npm run check:version -- <slug>` (`--all`, `--shots=<dir>`) presses
+  each one without a build. It only sees what is on screen at load.
 
 - `_fullscreen.mjs`: the full-screen button the build appends to the landing, every version and the game. Move it per
   version with `--fsr` / `--fsb` on `body`.

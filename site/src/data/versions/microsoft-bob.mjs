@@ -121,8 +121,8 @@ function room(/** @type {import('../portfolio.types.d.ts').Portfolio} */ p) {
           <span class="art">&#9742;&#65039;</span><span class="tag">Contacto</span></a>
         <a class="spot spot-door" href="/versions/" data-rover="Esa puerta lleva a las dem&aacute;s versiones del portafolio.">
           <span class="art">&#128682;</span><span class="tag">Salir</span></a>
-        <div class="spot spot-clock" id="bobclock" title="Reloj"><span class="art">&#128368;</span><span class="tag" id="bobtime">12:00</span></div>
-        <div class="spot spot-window" title="Ventana"><span class="art">&#127748;</span></div>
+        <button type="button" class="spot spot-clock" id="bobclock" aria-label="Reloj: preguntar la hora"><span class="art">&#128368;</span><span class="tag" id="bobtime">12:00</span></button>
+        <button type="button" class="spot spot-window" id="bobwin" aria-label="Ventana: cambiar entre día y noche"><span class="art">&#127748;</span></button>
       </div>
     </div>
     <div class="welcome-card">
@@ -284,6 +284,7 @@ a{color:#9a3b1e}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 body{--fsb:150px}
+button.spot{background:none;border:0;font:inherit;padding:0}button.spot:hover .art{transform:scale(1.12)}.noche .hotspots{background:rgba(10,16,60,.5)}
 </style>
 
 `;
@@ -311,6 +312,9 @@ const SCRIPT = `<script>
   if(dog) dog.addEventListener('click',function(){ i=(i+1)%tips.length; say(tips[i]); if(!reduce){dog.animate([{transform:'translateY(0)'},{transform:'translateY(-8px)'},{transform:'translateY(0)'}],{duration:300});} });
 
   // hover en los objetos → Rover comenta
+  /* El reloj da la hora por boca de Rover; la ventana cambia el día por la noche. */
+  document.getElementById('bobclock')&&document.getElementById('bobclock').addEventListener('click',function(){var d=new Date(),h=d.getHours();say('Son las '+((h+11)%12+1)+' y '+d.getMinutes()+' con '+d.getSeconds()+' segundos. '+(h<6?'Vete a dormir.':h<12?'Buen momento para un tinto.':h<19?'Todavía alcanzas a escribirle a Iván.':'¡Guau! Qué tarde.'));});
+  var bw=document.getElementById('bobwin');if(bw)bw.addEventListener('click',function(){var n=document.body.classList.toggle('noche');bw.querySelector('.art').textContent=n?'\uD83C\uDF03':'\uD83C\uDF04';say(n?'Se hizo de noche. Yo duermo en la alfombra.':'¡Amaneció!');});
   document.querySelectorAll('.spot[data-rover]').forEach(function(s){
     s.addEventListener('mouseenter',function(){ say(s.getAttribute('data-rover')); });
     s.addEventListener('focus',function(){ say(s.getAttribute('data-rover')); });

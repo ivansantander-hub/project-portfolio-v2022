@@ -292,7 +292,7 @@ function open(i,doc){
   if(C.guard&&C.guard(i,doc))return;
   if(w.hidden){w._ws=ws;if(small.matches&&!w.classList.contains('fix'))w.classList.add('max')}
   if((w._ws||1)!==ws)go(w._ws||1);
-  w.hidden=false;w.classList.remove('minz','shade');
+  w.hidden=false;w.style.visibility='';w.classList.remove('minz','shade');
   if(doc)load(w,doc);focus(w);run(hooks.open,w);return w;
 }
 function close(w){w.hidden=true;w.classList.remove('max','minz');top()}
