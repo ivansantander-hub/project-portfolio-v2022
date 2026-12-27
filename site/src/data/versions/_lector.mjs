@@ -289,7 +289,7 @@ var first=key(location.hash);if(first)W.addEventListener('load',function(){setTi
 /** Deja el HTML de una versión sin salidas y con el lector puesto. */
 export function seal(/** @type {string} */ slug, /** @type {string} */ body, /** @type {{m:'in'|'over', s:string[], b?:string, keep?:string, css?:string}|undefined} */ vista = VIEWS[slug]) {
   const os = /window\.OS=/.test(body);
-  if (!os && !vista) throw new Error(`Falta "${slug}" en VIEWS (src/data/versions/_lector.mjs) o `lector` en su renderizador: ¿dónde se abre un caso?`);
+  if (!os && !vista) throw new Error(`Falta "${slug}" en VIEWS (src/data/versions/_lector.mjs) o "lector" en su renderizador: ¿dónde se abre un caso?`);
   const html = body
     .replace(/(<a\b[^>]*?\bhref=")(https?:\/\/[^"]+)"/gi, (_, a, u) => `${a}${siteUrl(u.replace(/&amp;/g, '&'))}"`)
     .replace(/(\bhref=\\?["'])\/(\\?["'])/gi, '$1#todo$2')
