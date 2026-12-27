@@ -43,7 +43,7 @@ for (const s of slugs) {
 const work = new Set(readdirSync(join(root, 'src/content/work')).map(f => f.replace(/\.(es|en)\.md$/, '')));
 const known = u => {
   const x = u.split(/[?#]/)[0];
-  if (pages.has(x) || ['/', '/en/', '/trabajo/', '/sobre-mi/', '/en/work/', '/en/about/', '/versions/', '/videogames/', '/v1/'].includes(x)) return true;
+  if (pages.has(x) || ['/', '/en/', '/trabajo/', '/sobre-mi/', '/en/work/', '/en/about/', '/versions/', '/juego/', '/v1/'].includes(x)) return true;
   const w = x.match(/^\/(?:trabajo|en\/work)\/([\w-]+)\/$/);
   if (w) return work.has(w[1]);
   const v = x.match(/^\/versions\/([\w-]+)\/(?:[\w-]+\/)?$/);

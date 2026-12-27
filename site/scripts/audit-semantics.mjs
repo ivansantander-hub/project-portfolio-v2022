@@ -39,7 +39,7 @@ for (const file of paginas(dist).sort()) {
   const en = m => fallos.push(`${ruta}  ${m}`);
   const av = m => avisos.push(`${ruta}  ${m}`);
 
-  /* Las páginas `noindex` (/versions/, /videogames/) no salen en buscadores: no
+  /* Las páginas `noindex` (/versions/, /juego/) no salen en buscadores: no
      necesitan canonical, hreflang, descripción ni JSON-LD. La semántica sí se les exige. */
   const indexable = !/<meta name="robots" content="[^"]*noindex/.test(s);
 

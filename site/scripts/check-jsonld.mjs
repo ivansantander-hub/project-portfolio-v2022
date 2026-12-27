@@ -29,7 +29,7 @@ for (const f of paginas(dist).sort()) {
   const html = readFileSync(f, 'utf8');
   const m = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
 
-  // Las páginas `noindex` (/versions/, /videogames/) no necesitan datos estructurados.
+  // Las páginas `noindex` (/versions/, /juego/) no necesitan datos estructurados.
   if (!m && /<meta name="robots" content="[^"]*noindex/.test(html)) continue;
   if (!m) { console.log(`  ${ruta.padEnd(44)}SIN JSON-LD`); sin++; continue; }
 

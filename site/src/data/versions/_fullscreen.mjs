@@ -6,7 +6,7 @@
  * El navegador sale de pantalla completa al cambiar de documento. Para que dure
  * mientras se navega, la página se abre dentro de un marco a pantalla completa y
  * al salir (botón o Esc) la pestaña queda en la última página visitada. Los
- * escritorios de `_desktop.mjs` son un solo documento: se amplían sin marco, para
+ * escritorios de `_desktop.mjs` y el juego son un solo documento: se amplían sin marco, para
  * no perder las ventanas abiertas.
  *
  * En iPhone no existe la API para páginas: ahí el botón no aparece. Cada versión

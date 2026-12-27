@@ -58,15 +58,15 @@ export const renderFilters = () => `<div class="jump" role="group" aria-label="S
 
 /**
  * El bloque completo del catálogo (los grupos de versiones + el grupo externo
- * `~/videogames`, que no es un renderizador y por eso va aparte y sin contar en
+ * `~/juego`, que no es un renderizador y por eso va aparte y sin contar en
  * el total, con `data-no-total`).
  * @param {import('../portfolio.types.d.ts').VersionCatalogEntry[]} versions
  */
 export function renderCatalog(versions) {
   const blocks = CATEGORIES.map(cat => group(cat, versions.filter(v => v.category === cat.id)));
-  const games = `    <div class="grp">~/videogames <span class="c">\u2500\u2500 <span data-count data-noun="juego">1 juego</span></span></div>
+  const games = `    <div class="grp">~/juego <span class="c">\u2500\u2500 <span data-count data-noun="juego">1 juego</span></span></div>
     <nav aria-label="Juegos" data-no-total>
-      <a class="row" href="/videogames/"><span class="yr">\u25b6</span><span class="nm">L\u00ednea del tiempo \u2014 el portafolio jugable</span><span class="ar">\u2192</span></a>
+      <a class="row" href="/juego/" data-shot="/img/versions/juego.jpg" data-hint="Una carrera en 3D: recoge los proyectos y g\u00e1nale al Bug."><img class="th" src="/img/versions/juego.jpg" alt="" width="640" height="400" loading="lazy"><span class="yr">\u25b6</span><span class="nm">Rodillos \u2014 de Santa Elena al r\u00edo en carrito de rodillos</span><span class="ar">\u2192</span></a>
     </nav>`;
   return blocks.concat(games).join('\n\n');
 }
