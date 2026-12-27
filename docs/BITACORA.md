@@ -411,3 +411,25 @@ Sección corta con los intereses de Iván: creación digital y 3D (enlaza a Supe
 diseño mecánico con Inventor y FreeCAD (enlaza a Mark 1), y Raspberry Pi y
 electrónica. Datos en `hobbies` del frontmatter de about.{es,en}.md; la hoja de
 vida los muestra como "Intereses" y sigue cabiendo en una página.
+
+---
+
+## 2026-12-26 — /versions/ a otro nivel
+
+- **Diagnóstico:** 13 de los 23 sistemas operativos eran la misma página con otro
+  marco. El código no lo delataba; abrirlos uno al lado del otro, sí.
+- **Catálogo:** `versions/index.mjs` es la fuente única de las páginas y de la portada.
+- **Escritorios de verdad (14):** motor común `_desktop.mjs` (ventanas, carpetas,
+  visor, terminal) y cada sistema con lo suyo: Buscaminas y Paint en 95, canales y
+  desfragmentador en 98, Messenger con zumbido en XP, Flip 3D y permisos en Vista,
+  Snap y vistas previas en 7, mosaicos en 10, diseños de acople en 11, Nautilus
+  espacial en GNOME 2, Actividades en GNOME, Kandalf en KDE, Dash y HUD en Unity,
+  HyperCard en System 7, la pelota y la voz en Amiga, columnas en NeXTSTEP.
+- **Fidelidad:** Yahoo! 1994 rehecho desde el HTML original que conserva kottke.org
+  (antes tenía logotipo, buscador y columnas, que llegaron después). AltaVista pasa de
+  1995 a 1999, que es el portal que recrea; la dirección vieja redirige.
+- **Enlaces:** fuera los que no hacían nada (Google, Yahoo!, AltaVista, Taringa!).
+- **Portada:** vista previa en un monitor, galería con miniaturas y filtro `grep`.
+- **Pruebas:** `tests/versions.spec.js` recorre todo el catálogo en escritorio y móvil;
+  `e2e.spec.js` se puso al día y lee los casos del contenido. `audit:seo` pasa: las
+  páginas `noindex` ya no se miden con reglas de SEO.

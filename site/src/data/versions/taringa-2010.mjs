@@ -32,8 +32,7 @@
  * y los puntos diarios decidían qué subía a la portada). GENERADA desde portfolio.mjs.
  */
 
-const esc = (/** @type {string} */ s) =>
-  String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+import { esc, shotImg } from './_shared.mjs';
 
 const BASE = '/versions/taringa-2010/';
 const url = (/** @type {string} */ path) => (path ? BASE + path + '/' : BASE);
@@ -57,15 +56,6 @@ const POST_COMMUNITY = {
   '': 'Info', trabajo: 'Programación', sobre: 'Vida cotidiana',
   proyectos: 'Hazlo tú mismo', contacto: 'Off-topic',
 };
-
-function shotImg(/** @type {import('../portfolio.types.d.ts').CaseMedia} */ m) {
-  if (m.kind === 'phones') {
-    return `<span class="phones">` + m.images.map(im =>
-      `<img class="shot phone" src="${esc(im.src)}" alt="${esc(im.alt)}" width="${im.w}" height="${im.h}" loading="lazy">`).join('') + `</span>`;
-  }
-  const im = m.images[0];
-  return `<img class="shot" src="${esc(im.src)}" alt="${esc(im.alt)}" width="${im.w}" height="${im.h}" loading="lazy">`;
-}
 
 /** Iniciales (1-2 letras) de un nombre, para el avatar cuadrado. */
 function initials(/** @type {string} */ name) {
@@ -120,7 +110,7 @@ function postTools(/** @type {string} */ path) {
 function tagsRow(/** @type {string[]} */ tags) {
   return `      <div class="tags">
         <span class="tagslabel">Etiquetas:</span>
-${tags.map(t => `        <a href="#" class="tag">${esc(t)}</a>`).join('\n')}
+${tags.map(t => `        <a href="#" class="tag" data-tag>${esc(t)}</a>`).join('\n')}
       </div>`;
 }
 
@@ -233,7 +223,7 @@ function trabajoBody(/** @type {import('../portfolio.types.d.ts').Portfolio} */ 
             <p class="cname">${esc(c.name)}</p>
             <p class="cmeta">${esc(c.meta)}</p>
             <p>${esc(c.description)}</p>
-            <p class="tags inline">${c.stack.map(s => `<a href="#" class="tag">${esc(s)}</a>`).join(' ')}</p>${c.link ? `
+            <p class="tags inline">${c.stack.map(s => `<a href="#" class="tag" data-tag>${esc(s)}</a>`).join(' ')}</p>${c.link ? `
             <p><a href="${esc(c.link.href)}" target="_blank" rel="noopener noreferrer">Visitar ${esc(c.link.label)} &raquo;</a></p>` : ''}
           </div>
         </div>`).join('\n');
@@ -252,7 +242,7 @@ function sobreBody(/** @type {import('../portfolio.types.d.ts').Portfolio} */ p)
   const ways = p.waysOfWorking.map(w => `          <li><b>${esc(w.title)}</b> ${esc(w.desc)}</li>`).join('\n');
   const lead = p.leadership.map(w => `          <li><b>${esc(w.title)}</b> ${esc(w.desc)}</li>`).join('\n');
   const stack = p.stackGroups.map(g =>
-    `        <p class="stackrow"><b>${esc(g.label)}:</b> ${g.items.map(x => `<a href="#" class="tag">${esc(x)}</a>`).join(' ')}</p>`).join('\n');
+    `        <p class="stackrow"><b>${esc(g.label)}:</b> ${g.items.map(x => `<a href="#" class="tag" data-tag>${esc(x)}</a>`).join(' ')}</p>`).join('\n');
   const hobbies = p.hobbies.map(h => `          <li><b>${esc(h.title)}:</b> ${esc(h.desc)}</li>`).join('\n');
 
   return `      <div class="postbody">
@@ -299,7 +289,7 @@ function contactoBody(/** @type {import('../portfolio.types.d.ts').Portfolio} */
         </div>
         <p class="loc">${esc(p.profile.location)}</p>
       </div>
-${tagsRow(['contacto', 'arquitectura', 'liderazgo-técnico'])}`;
+${tagsRow(['contacto', 'arquitectura', 'liderazgo-técnico']).replace(/href="#" class="tag" data-tag/g, `href="${url('sobre')}" class="tag"`)}`;
 }
 
 /* ── Chrome (cabecera + navegación + post + sidebar + pie) ─────────────────────── */
@@ -591,6 +581,7 @@ ul.plain .t{color:var(--tg-muted)}
   .newpost{margin-left:auto}
   .navextra{margin-left:0;width:100%}
 }
+.tag.on{font-weight:700;text-decoration:underline}
 </style>
 
 `;
@@ -652,6 +643,15 @@ const SCRIPT = `<script>
   document.querySelectorAll('[data-reply]').forEach(function(a){
     a.addEventListener('click',function(ev){ ev.preventDefault();
       if(a.dataset.done) return; a.dataset.done='1'; a.textContent='Respondido \\u2714'; });
+  });
+
+  // Etiquetas: buscan esa palabra en la página, como en el sitio original.
+  document.querySelectorAll('[data-tag]').forEach(function(a){
+    a.addEventListener('click',function(ev){ ev.preventDefault();
+      var s=document.querySelector('.search input'); if(!s) return;
+      document.querySelectorAll('[data-tag]').forEach(function(x){ x.classList.toggle('on',x===a); });
+      s.value=a.textContent.trim(); s.dispatchEvent(new Event('input',{bubbles:true}));
+      s.scrollIntoView({block:'center'}); s.focus({preventScroll:true}); });
   });
 
   // Buscador de la cabecera: filtra EN VIVO el contenido del post en todas las

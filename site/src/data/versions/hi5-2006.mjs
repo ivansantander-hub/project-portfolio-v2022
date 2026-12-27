@@ -33,8 +33,7 @@
  * página cargara rápido).
  */
 
-const esc = (/** @type {string} */ s) =>
-  String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+import { esc, shotImg } from './_shared.mjs';
 
 const BASE = '/versions/hi5-2006/';
 const url = (/** @type {string} */ path) => (path ? BASE + path + '/' : BASE);
@@ -49,15 +48,6 @@ const NAV = [
 
 /** Paleta fija (azules de marca + amarillos/naranjas hi5) para miniaturas y firmas. */
 const AV_COLORS = ['#2e5aa8', '#f6b42b', '#2f93d6', '#f7941e', '#4a79c7', '#6ab04c', '#2e5aa8', '#f0a500'];
-
-function shotImg(/** @type {import('../portfolio.types.d.ts').CaseMedia} */ m) {
-  if (m.kind === 'phones') {
-    return `<span class="phones">` + m.images.map(im =>
-      `<img class="shot phone" src="${esc(im.src)}" alt="${esc(im.alt)}" width="${im.w}" height="${im.h}" loading="lazy">`).join('') + `</span>`;
-  }
-  const im = m.images[0];
-  return `<img class="shot" src="${esc(im.src)}" alt="${esc(im.alt)}" width="${im.w}" height="${im.h}" loading="lazy">`;
-}
 
 /** Iniciales (1-2 letras) a partir de un nombre, para las miniaturas. */
 function initials(/** @type {string} */ name) {

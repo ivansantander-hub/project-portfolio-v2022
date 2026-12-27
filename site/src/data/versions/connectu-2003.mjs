@@ -42,8 +42,7 @@
  * «Cameron Winklevoss» y «Facebook» (Wikipedia).
  */
 
-const esc = (/** @type {string} */ s) =>
-  String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+import { esc, shotImg } from './_shared.mjs';
 
 const BASE = '/versions/connectu-2003/';
 const url = (/** @type {string} */ path) => (path ? BASE + path + '/' : BASE);
@@ -58,15 +57,6 @@ const NAV = [
 
 /** Paleta de azules eléctricos para las miniaturas de contactos (sobre negro). */
 const AV_COLORS = ['#2b6bff', '#1a4fff', '#4f86ff', '#2457d6', '#6ea8ff', '#1536a8', '#3f74ff', '#0f2f87'];
-
-function shotImg(/** @type {import('../portfolio.types.d.ts').CaseMedia} */ m) {
-  if (m.kind === 'phones') {
-    return `<span class="phones">` + m.images.map(im =>
-      `<img class="shot phone" src="${esc(im.src)}" alt="${esc(im.alt)}" width="${im.w}" height="${im.h}" loading="lazy">`).join('') + `</span>`;
-  }
-  const im = m.images[0];
-  return `<img class="shot" src="${esc(im.src)}" alt="${esc(im.alt)}" width="${im.w}" height="${im.h}" loading="lazy">`;
-}
 
 /** Iniciales (1-2 letras) a partir de un nombre, para las miniaturas. */
 function initials(/** @type {string} */ name) {

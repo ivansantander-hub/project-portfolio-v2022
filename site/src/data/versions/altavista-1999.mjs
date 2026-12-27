@@ -1,6 +1,6 @@
 // @ts-check
 /**
- * Renderizador de la versión «AltaVista 1995» — MULTIPÁGINA.
+ * Renderizador de la versión «AltaVista 1999» — MULTIPÁGINA.
  *
  * Familia «sitios icónicos»: el portafolio de Iván montado DENTRO del diseño
  * original de un sitio histórico. Aquí, AltaVista tal como se veía como portal
@@ -23,10 +23,9 @@
  * unos 16 millones de documentos. Su traductor Babel Fish se lanzó en 1997.
  */
 
-const esc = (/** @type {string} */ s) =>
-  String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+import { esc, shotImg, projectUrl } from './_shared.mjs';
 
-const BASE = '/versions/altavista-1995/';
+const BASE = '/versions/altavista-1999/';
 const url = (/** @type {string} */ path) => (path ? BASE + path + '/' : BASE);
 
 const NAV = [
@@ -72,8 +71,8 @@ const RESULT_URL = {
 /** Detalles «de la época» (tamaño, fecha, idioma) deterministas por índice. */
 function meta(/** @type {number} */ i) {
   const sizes = ['2K', '3K', '4K', '5K', '7K', '9K', '11K', '14K', '6K', '8K'];
-  const days = ['3 ene 96', '15 dic 95', '22 feb 96', '8 mar 96', '19 nov 95',
-    '2 abr 96', '27 may 96', '11 jun 96', '30 jul 96', '14 oct 95'];
+  const days = ['3 ene 99', '15 dic 99', '22 feb 99', '8 mar 99', '19 nov 99',
+    '2 abr 99', '27 may 99', '11 jun 99', '30 jul 99', '14 oct 99'];
   return { size: sizes[i % sizes.length], date: days[i % days.length] };
 }
 
@@ -82,15 +81,6 @@ function logo(/** @type {string} */ cls) {
   return `<span class="avlogo ${cls}" role="img" aria-label="AltaVista">` +
     `<span class="avmark" aria-hidden="true"></span>` +
     `<span class="avword"><span class="alta">Alta</span><span class="vista">Vista</span></span></span>`;
-}
-
-function shotImg(/** @type {import('../portfolio.types.d.ts').CaseMedia} */ m) {
-  if (m.kind === 'phones') {
-    return `<span class="phones">` + m.images.map(im =>
-      `<img class="shot phone" src="${esc(im.src)}" alt="${esc(im.alt)}" width="${im.w}" height="${im.h}" loading="lazy">`).join('') + `</span>`;
-  }
-  const im = m.images[0];
-  return `<img class="shot" src="${esc(im.src)}" alt="${esc(im.alt)}" width="${im.w}" height="${im.h}" loading="lazy">`;
 }
 
 /* ── El formulario de búsqueda (desplegable + caja ancha + botón) ─────────────── */
@@ -164,7 +154,7 @@ function homeMain(/** @type {import('../portfolio.types.d.ts').Portfolio} */ p) 
         <span class="rnum">${i + 1}.</span>
         <a class="rtitle" href="${r.href}">${esc(r.title)}</a>
         <div class="rsnippet">${esc(r.snippet)}</div>
-        <div class="rmeta"><a class="rurl" href="${r.href}">${esc(r.rurl)}</a> - size ${m.size} - ${m.date} - ${r.lang} - <a class="xlate" href="#">[Traducir]</a></div>
+        <div class="rmeta"><a class="rurl" href="${r.href}">${esc(r.rurl)}</a> - size ${m.size} - ${m.date} - ${r.lang} - <a class="xlate" href="${/sobre/.test(r.href) ? '/en/about/' : /contacto/.test(r.href) ? '/en/' : '/en/work/'}" hreflang="en">[Traducir]</a></div>
       </li>`;
   }).join('\n');
 
@@ -173,7 +163,7 @@ function homeMain(/** @type {import('../portfolio.types.d.ts').Portfolio} */ p) 
 ${items}
     </ol>
     <p class="noresult" id="noresult" hidden>No se encontraron documentos que coincidan con la b&uacute;squeda.</p>
-    <p class="pager">Resultados: <b>[1]</b> <a href="#">2</a> <a href="#">3</a> <a href="#">4</a> &middot; <a href="#">[Siguiente &raquo;]</a></p>`;
+    <p class="pager">Resultados: <b>[1]</b> <a href="${url('trabajo')}">2</a> <a href="${url('proyectos')}">3</a> <a href="${url('sobre')}">4</a> &middot; <a href="${url('trabajo')}">[Siguiente &raquo;]</a></p>`;
 }
 
 /* ── Contenido de las secciones (páginas de resultado/contenido) ──────────────── */
@@ -185,10 +175,10 @@ function trabajoMain(/** @type {import('../portfolio.types.d.ts').Portfolio} */ 
           <td class="thumb">${shotImg(c.media)}</td>
           <td class="rbody">
             <span class="rnum">${i + 1}.</span>
-            <a class="rtitle" ${c.link ? `href="${esc(c.link.href)}" target="_blank" rel="noopener noreferrer"` : 'href="#"'}>${esc(c.name)} &mdash; ${esc(c.meta)}</a>
+            ${c.link ? `<a class="rtitle" href="${esc(c.link.href)}" target="_blank" rel="noopener noreferrer">` : '<b class="rtitle" style="color:inherit;text-decoration:none">'}${esc(c.name)} &mdash; ${esc(c.meta)}${c.link ? '</a>' : '</b>'}
             <div class="rsnippet">${esc(c.description)}</div>
             <div class="rstack"><b>Hecho con:</b> ${esc(c.stack.join(', '))}</div>
-            <div class="rmeta"><span class="rurl">${c.link ? esc(c.link.href.replace(/^https?:\/\//, '').replace(/\/$/, '')) : 'www.ivansantander.com/trabajo/' + esc(c.slug)}</span> - size ${m.size} - ${m.date} - Spanish - <a class="xlate" href="#">[Traducir]</a></div>
+            <div class="rmeta"><span class="rurl">${c.link ? esc(c.link.href.replace(/^https?:\/\//, '').replace(/\/$/, '')) : 'www.ivansantander.com/trabajo/' + esc(c.slug)}</span> - size ${m.size} - ${m.date} - Spanish - <a class="xlate" href="/en/work/" hreflang="en">[Traducir]</a></div>
           </td>
         </tr>`;
   }).join('\n');
@@ -239,7 +229,7 @@ function proyectosMain(/** @type {import('../portfolio.types.d.ts').Portfolio} *
   return `    <h2 class="sec">${esc(p.copy.projectsTitle)} &mdash; ${esc(p.copy.projectsHeading)}</h2>
     <p class="lead">${esc(p.copy.projectsIntro)}</p>
     <ul class="plain">
-${p.projects.map(pr => `      <li><a class="rtitle" href="#">${esc(pr.title)}</a><br><span class="rsnippet">${esc(pr.note)}</span></li>`).join('\n')}
+${p.projects.map(pr => `      <li><a class="rtitle" href="${projectUrl(pr)}">${esc(pr.title)}</a><br><span class="rsnippet">${esc(pr.note)}</span></li>`).join('\n')}
     </ul>`;
 }
 
@@ -333,16 +323,16 @@ ${SCRIPT}`;
 
 /** @type {import('../portfolio.types.d.ts').VersionRenderer} */
 export default {
-  slug: 'altavista-1995',
-  title: 'AltaVista 1995 — Iván Santander',
+  slug: 'altavista-1999',
+  title: 'AltaVista 1999 — Iván Santander',
   pages(p) {
     const name = esc(p.profile.name);
     return [
-      { path: '', title: `${name} — AltaVista 1995`, body: chrome(p, '', homeMain(p)) },
-      { path: 'trabajo', title: `Trabajo — ${name} (AltaVista 1995)`, body: chrome(p, 'trabajo', trabajoMain(p)) },
-      { path: 'sobre', title: `Sobre mí — ${name} (AltaVista 1995)`, body: chrome(p, 'sobre', sobreMain(p)) },
-      { path: 'proyectos', title: `Proyectos — ${name} (AltaVista 1995)`, body: chrome(p, 'proyectos', proyectosMain(p)) },
-      { path: 'contacto', title: `Contacto — ${name} (AltaVista 1995)`, body: chrome(p, 'contacto', contactoMain(p)) },
+      { path: '', title: `${name} — AltaVista 1999`, body: chrome(p, '', homeMain(p)) },
+      { path: 'trabajo', title: `Trabajo — ${name} (AltaVista 1999)`, body: chrome(p, 'trabajo', trabajoMain(p)) },
+      { path: 'sobre', title: `Sobre mí — ${name} (AltaVista 1999)`, body: chrome(p, 'sobre', sobreMain(p)) },
+      { path: 'proyectos', title: `Proyectos — ${name} (AltaVista 1999)`, body: chrome(p, 'proyectos', proyectosMain(p)) },
+      { path: 'contacto', title: `Contacto — ${name} (AltaVista 1999)`, body: chrome(p, 'contacto', contactoMain(p)) },
     ];
   },
 };
@@ -352,17 +342,17 @@ export default {
 const FOOTER = `  <div class="foot">
     <p class="footnav"><a href="${BASE}">Inicio</a> &middot; <a href="/versions/">Todas las versiones</a> &middot; <a href="/">ivansantander.com</a>
     &middot; Advanced Search &middot; Help &middot; Add a Page &middot; Babel Fish</p>
-    <p class="note"><b>Versi&oacute;n &laquo;AltaVista 1995&raquo;.</b> El portafolio montado dentro del dise&ntilde;o del primer gran
+    <p class="note"><b>Versi&oacute;n &laquo;AltaVista 1999&raquo;.</b> El portafolio montado dentro del dise&ntilde;o del primer gran
     buscador. AltaVista abri&oacute; al p&uacute;blico el 15 de diciembre de 1995 como escaparate tecnol&oacute;gico de Digital
     Equipment Corporation (DEC), sobre sistemas DEC Alpha 8400 TurboLaser y con un &iacute;ndice inicial de unos 16 millones de
     documentos; su traductor Babel Fish lleg&oacute; en 1997. A diferencia del Google de 1998, era un <b>portal denso</b>:
     categor&iacute;as, columna lateral, caja ancha con desplegable y resultados con URL en verde, tama&ntilde;o, fecha e idioma.
     Fuente: Wikipedia, &laquo;AltaVista&raquo;.</p>
-    <p class="copy">&copy;1995-1996 &mdash; recreaci&oacute;n. Contenido: ${esc('Iván Santander')}.</p>
+    <p class="copy">&copy;1999 &mdash; recreaci&oacute;n. Contenido: ${esc('Iván Santander')}.</p>
   </div>`;
 
 const STYLE = `<style>
-/* ── /versions/altavista-1995/ — el portafolio como AltaVista (1995-1997) ──────
+/* ── /versions/altavista-1999/ — el portafolio como AltaVista Connections (1998-1999) ──────
    GENERADA desde src/data/portfolio.mjs — no editar a mano. */
 :root{
   --navy:#002d6b; --navy2:#0a4aa0; --blue:#0000cc; --vlink:#551a8b;

@@ -14,8 +14,7 @@
  * Web 2.0 de Ben Hunt (2006) y análisis de la época.
  */
 
-const esc = (/** @type {string} */ s) =>
-  String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+import { esc, shotImg } from './_shared.mjs';
 
 const BASE = '/versions/web-2-0/';
 const url = (/** @type {string} */ path) => (path ? BASE + path + '/' : BASE);
@@ -40,15 +39,6 @@ function starburst(cx, cy, spikes, outer, inner) {
 }
 
 const BETA = `<svg class="beta" viewBox="0 0 100 100" aria-hidden="true"><polygon points="${starburst(50, 50, 16, 49, 38)}" fill="#ff5a3c" stroke="#fff" stroke-width="3"/><text x="50" y="58" text-anchor="middle" fill="#fff" font-size="26" font-weight="800" font-family="Nunito,Arial,sans-serif">beta</text></svg>`;
-
-function shotImg(/** @type {import('../portfolio.types.d.ts').CaseMedia} */ m) {
-  if (m.kind === 'phones') {
-    return `<span class="phones">` + m.images.map(im =>
-      `<img class="shot phone" src="${esc(im.src)}" alt="${esc(im.alt)}" width="${im.w}" height="${im.h}" loading="lazy">`).join('') + `</span>`;
-  }
-  const im = m.images[0];
-  return `<img class="shot" src="${esc(im.src)}" alt="${esc(im.alt)}" width="${im.w}" height="${im.h}" loading="lazy">`;
-}
 
 const TAG_SIZES = ['t1', 't2', 't3', 't4', 't2', 't3', 't1', 't4', 't2'];
 

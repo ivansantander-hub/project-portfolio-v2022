@@ -33,8 +33,7 @@
  * demográficos, descripción personal, fotos, lista de amigos y testimonios).
  */
 
-const esc = (/** @type {string} */ s) =>
-  String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+import { esc, shotImg } from './_shared.mjs';
 
 const BASE = '/versions/friendster-2003/';
 const url = (/** @type {string} */ path) => (path ? BASE + path + '/' : BASE);
@@ -49,15 +48,6 @@ const NAV = [
 
 /** Paleta fija de celestes/azules Friendster para las miniaturas de amigos. */
 const AV_COLORS = ['#6699cc', '#5a8fc0', '#4e79b0', '#79a7d6', '#4f86b8', '#3f6ea8', '#6f9fd0', '#8bb4de'];
-
-function shotImg(/** @type {import('../portfolio.types.d.ts').CaseMedia} */ m) {
-  if (m.kind === 'phones') {
-    return `<span class="phones">` + m.images.map(im =>
-      `<img class="shot phone" src="${esc(im.src)}" alt="${esc(im.alt)}" width="${im.w}" height="${im.h}" loading="lazy">`).join('') + `</span>`;
-  }
-  const im = m.images[0];
-  return `<img class="shot" src="${esc(im.src)}" alt="${esc(im.alt)}" width="${im.w}" height="${im.h}" loading="lazy">`;
-}
 
 /** Iniciales (1-2 letras) a partir de un nombre, para las miniaturas. */
 function initials(/** @type {string} */ name) {

@@ -67,6 +67,10 @@ export interface StackGroup {
 }
 
 export interface Project {
+  /** Caso en el sitio principal: `/trabajo/<slug>/`. */
+  slug: string;
+  /** Nombre corto, para iconos de archivo y pestañas. */
+  short: string;
   title: string;
   note: string;
 }
@@ -173,4 +177,6 @@ export interface VersionCatalogEntry {
   category: VersionCategory;
   /** Nombre visible en la portada; puede llevar un guiño tras un «·». */
   name: string;
+  /** Qué vale la pena probar ahí dentro; puede ir vacío. */
+  hint: string;
 }

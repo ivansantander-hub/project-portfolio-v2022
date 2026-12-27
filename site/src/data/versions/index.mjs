@@ -58,7 +58,7 @@ import y2k from './y2k.mjs';
 import aiSpatial from './ai-spatial.mjs';
 import cern1991 from './cern-1991.mjs';
 import yahoo1994 from './yahoo-1994.mjs';
-import altavista1995 from './altavista-1995.mjs';
+import altavista1999 from './altavista-1999.mjs';
 import google1998 from './google-1998.mjs';
 import friendster2003 from './friendster-2003.mjs';
 import connectu2003 from './connectu-2003.mjs';
@@ -74,9 +74,10 @@ import taringa2010 from './taringa-2010.mjs';
  * @param {number} year  Año que marca el ORIGEN del estilo/versión, no su final.
  * @param {import('../portfolio.types.d.ts').VersionCategory} category
  * @param {string} name  Nombre visible en la portada (puede llevar un guiño: «ConnectU · el del pleito»).
+ * @param {string} [hint]  Qué vale la pena probar ahí dentro (sale en la vista previa).
  * @returns {import('../portfolio.types.d.ts').VersionCatalogEntry}
  */
-const entry = (renderer, year, category, name) => ({ renderer, slug: renderer.slug, year, category, name });
+const entry = (renderer, year, category, name, hint = '') => ({ renderer, slug: renderer.slug, year, category, name, hint });
 
 /**
  * El catálogo. El orden del array no afecta a la portada (que agrupa por
@@ -105,40 +106,40 @@ export const versions = [
 
   // ── ~/sistemas-operativos — versiones calcadas de un SO real ──────────────
   entry(windows1, 1985, 'os', 'Windows 1.0'),
-  entry(amigaWorkbench, 1988, 'os', 'Amiga Workbench'),
-  entry(nextstep, 1989, 'os', 'NeXTSTEP'),
-  entry(system7, 1991, 'os', 'Mac System 7'),
+  entry(amigaWorkbench, 1988, 'os', 'Amiga Workbench', 'La pelota que rebota, la voz y la Guru Meditation.'),
+  entry(nextstep, 1989, 'os', 'NeXTSTEP', 'Explorador por columnas, en el sistema donde nació la web.'),
+  entry(system7, 1991, 'os', 'Mac System 7', 'HyperCard, ayuda en globos y vaciar la Papelera.'),
   entry(windows31, 1992, 'os', 'Windows 3.1'),
   entry(magicCap, 1994, 'os', 'Magic Cap · General Magic'),
-  entry(windows95, 1995, 'os', 'Windows 95'),
+  entry(windows95, 1995, 'os', 'Windows 95', 'Abre carpetas, juega Buscaminas, dibuja en Paint y apaga el equipo.'),
   entry(microsoftBob, 1995, 'os', 'Microsoft Bob · la casa'),
   entry(linuxX11, 1996, 'os', 'Linux · X11 clásico'),
-  entry(windows98, 1998, 'os', 'Windows 98'),
+  entry(windows98, 1998, 'os', 'Windows 98', 'La barra de canales, Internet Explorer 4 y el desfragmentador.'),
   entry(aqua, 2000, 'os', 'Aqua'),
-  entry(windowsXp, 2001, 'os', 'Windows XP'),
-  entry(kdeClasico, 2002, 'os', 'KDE clásico'),
-  entry(gnome2, 2004, 'os', 'GNOME 2'),
-  entry(windowsVista, 2007, 'os', 'Windows Vista · se buguea'),
+  entry(windowsXp, 2001, 'os', 'Windows XP', 'Escríbeme por Messenger y manda un zumbido.'),
+  entry(kdeClasico, 2002, 'os', 'KDE clásico', 'Los consejos de Kandalf, el mago.'),
+  entry(gnome2, 2004, 'os', 'GNOME 2', 'Cada carpeta abre su ventana. Cuatro escritorios virtuales.'),
+  entry(windowsVista, 2007, 'os', 'Windows Vista · se buguea', 'Flip 3D, gadgets y un permiso para todo.'),
   entry(iphoneOs, 2007, 'os', 'iPhone OS 1'),
-  entry(windows7, 2009, 'os', 'Windows 7 · Aero'),
-  entry(ubuntuUnity, 2012, 'os', 'Ubuntu · Unity'),
+  entry(windows7, 2009, 'os', 'Windows 7 · Aero', 'Arrastra una ventana a un borde y pasa el cursor por la barra.'),
+  entry(ubuntuUnity, 2012, 'os', 'Ubuntu · Unity', 'Pulsa Alt y escribe una orden.'),
   entry(metro, 2012, 'os', 'Metro · Windows 8'),
-  entry(windows10, 2015, 'os', 'Windows 10'),
-  entry(windows11, 2021, 'os', 'Windows 11'),
-  entry(gnomeModerno, 2021, 'os', 'GNOME moderno'),
+  entry(windows10, 2015, 'os', 'Windows 10', 'Mosaicos vivos y una búsqueda que sí encuentra.'),
+  entry(windows11, 2021, 'os', 'Windows 11', 'Widgets y los diseños al pasar por «maximizar».'),
+  entry(gnomeModerno, 2021, 'os', 'GNOME moderno', 'Escribe para buscar desde Actividades.'),
   entry(aiSpatial, 2023, 'os', 'visionOS'),
 
   // ── ~/sitios-iconicos — el portafolio dentro de una web histórica ─────────
   entry(cern1991, 1991, 'site', 'El primer sitio web · CERN'),
-  entry(yahoo1994, 1994, 'site', 'Yahoo!'),
-  entry(altavista1995, 1995, 'site', 'AltaVista'),
-  entry(google1998, 1998, 'site', 'Google'),
+  entry(yahoo1994, 1994, 'site', 'Yahoo!', 'Reconstruida desde el HTML original.'),
+  entry(google1998, 1998, 'site', 'Google', 'Busca de verdad en el portafolio.'),
+  entry(altavista1999, 1999, 'site', 'AltaVista', 'Filtra por imágenes, video o audio.'),
   entry(friendster2003, 2003, 'site', 'Friendster'),
   entry(connectu2003, 2003, 'site', 'ConnectU · el del pleito'),
   entry(thefacebook2004, 2004, 'site', 'Thefacebook'),
   entry(myspace2005, 2005, 'site', 'MySpace'),
   entry(hi52006, 2006, 'site', 'Hi5'),
-  entry(taringa2010, 2010, 'site', 'Taringa!'),
+  entry(taringa2010, 2010, 'site', 'Taringa!', 'Deja puntos y usa las etiquetas.'),
 ];
 
 /**

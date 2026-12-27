@@ -10,8 +10,7 @@
  * tamaño de ventana, contador de visitas real). GENERADA desde portfolio.mjs.
  */
 
-const esc = (/** @type {string} */ s) =>
-  String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+import { esc } from './_shared.mjs';
 
 /** @type {import('../portfolio.types.d.ts').VersionRenderer} */
 export default {

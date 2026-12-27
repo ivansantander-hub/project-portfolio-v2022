@@ -1,0 +1,180 @@
+// @ts-check
+/**
+ * /versions/: recorre TODAS las versiones del catálogo, en escritorio y en móvil.
+ * La lista sale de `index.mjs`, así que una versión nueva queda cubierta sola.
+ */
+const { test, expect } = require('@playwright/test');
+const { existsSync, readdirSync, statSync, readFileSync } = require('node:fs');
+const { join } = require('node:path');
+
+const ROOT = join(__dirname, '..', 'site');
+const DIST = join(ROOT, 'dist');
+const src = readFileSync(join(ROOT, 'src/data/versions/index.mjs'), 'utf8');
+const files = Object.fromEntries([...src.matchAll(/import (\w+) from '\.\/([\w-]+)\.mjs'/g)].map(m => [m[1], m[2]]));
+const slugs = [...src.matchAll(/^\s*entry\((\w+),/gm)].map(m => files[m[1]]);
+const DESKTOPS = slugs.filter(s => /makeDesktop\(/.test(readFileSync(join(ROOT, `src/data/versions/${s}.mjs`), 'utf8')));
+
+const pagesOf = slug => ['', ...readdirSync(join(DIST, 'versions', slug)).filter(d => statSync(join(DIST, 'versions', slug, d)).isDirectory())]
+  .map(p => `/versions/${slug}/${p ? p + '/' : ''}`);
+const served = path => {
+  const f = join(DIST, path.split(/[?#]/)[0]);
+  return (existsSync(f) && statSync(f).isFile()) || existsSync(join(f, 'index.html'));
+};
+
+test.beforeEach(async ({ page }) => {
+  // Sin red externa: las tipografías remotas no deben decidir si la prueba pasa.
+  await page.route(u => u.hostname !== 'localhost', r => r.abort());
+});
+
+function watch(page) {
+  const errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  page.on('console', m => { if (m.type() === 'error' && !/ERR_FAILED/.test(m.text())) errors.push(m.text()); });
+  page.on('response', r => { if (r.status() >= 400) errors.push(`${r.status()} ${r.url()}`); });
+  return errors;
+}
+
+test('el catálogo no está vacío y no repite versiones', () => {
+  expect(slugs.length).toBeGreaterThan(40);
+  expect(slugs.every(Boolean)).toBe(true);
+  expect(new Set(slugs).size).toBe(slugs.length);
+});
+
+for (const slug of slugs) {
+  test(`${slug}: carga sin errores, enlaza bien y no se desborda`, async ({ page }) => {
+    const errors = watch(page);
+    for (const url of pagesOf(slug)) {
+      await page.goto(url);
+      const info = await page.evaluate(async () => {
+        const wait = ms => new Promise(r => setTimeout(r, ms));
+        const over = document.documentElement.scrollWidth - innerWidth;
+        const links = [...document.querySelectorAll('a[href^="/"]')].map(a => a.getAttribute('href'));
+        const text = document.body.innerText.trim().length;
+        // Un enlace "#" solo vale si al pulsarlo pasa algo.
+        const dead = [];
+        for (const a of document.querySelectorAll('a[href="#"]')) {
+          if (!a.isConnected || !a.getClientRects().length) continue;
+          let n = 0;
+          const before = document.activeElement;
+          const o = new MutationObserver(() => n++);
+          o.observe(document.body, { subtree: true, childList: true, attributes: true, characterData: true });
+          a.click();
+          await wait(25);
+          o.disconnect();
+          if (!n && document.activeElement === before) dead.push(a.textContent.trim());
+        }
+        return { over, links, text, dead };
+      });
+      expect(info.over, `${url} se desborda a lo ancho`).toBeLessThanOrEqual(1);
+      expect(info.text, `${url} está vacía`).toBeGreaterThan(20);
+      expect(info.dead, `${url} tiene enlaces que no hacen nada`).toEqual([]);
+      expect([...new Set(info.links)].filter(l => !served(l)), `${url} tiene enlaces rotos`).toEqual([]);
+    }
+    expect(errors).toEqual([]);
+  });
+}
+
+for (const slug of DESKTOPS) {
+  test(`${slug}: abre todas sus ventanas, enfoca, cierra y actualiza la URL`, async ({ page }) => {
+    const errors = watch(page);
+    await page.goto(`/versions/${slug}/trabajo/`);
+    await expect(page.locator('#w-visor')).toBeVisible();
+    await expect(page.locator('#w-visor')).toContainText('LearUp');
+    const bad = await page.evaluate(() => {
+      const O = window['OS'], out = [];
+      for (const w of O.wins) {
+        const id = w.id.slice(2);
+        O.guard = null;
+        O.open(id);
+        const r = w.getBoundingClientRect();
+        if (r.width < 100 || r.height < 60) out.push(id + ' sin tamaño');
+        if (r.left < -1 || r.right > innerWidth + 1 || r.top < -1 || r.bottom > innerHeight + 1) out.push(id + ' fuera de pantalla');
+        if (O.cur() !== w) out.push(id + ' no toma el foco');
+        const c = w.querySelector('[data-do=close]');
+        if (!c) out.push(id + ' no se puede cerrar'); else { c.click(); if (!w.hidden) out.push(id + ' no cierra'); }
+      }
+      return out;
+    });
+    expect(bad).toEqual([]);
+    await page.evaluate(() => window['OS'].open('visor', 'trayectoria'));
+    await expect(page.locator('#w-visor')).toContainText('CogenTech');
+    expect(errors).toEqual([]);
+  });
+
+  test(`${slug}: las secciones tienen URL propia`, async ({ page }) => {
+    for (const s of ['trabajo', 'sobre', 'proyectos', 'contacto']) {
+      await page.goto(`/versions/${slug}/${s}/`);
+      await expect(page.locator('.w.act')).toBeVisible();
+      await page.waitForTimeout(60);
+      expect(new URL(page.url()).pathname).toBe(`/versions/${slug}/${s}/`);
+    }
+  });
+}
+
+test('un icono se abre con doble clic y la ventana se arrastra', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'en móvil se abre con un toque y las ventanas no flotan');
+  await page.goto('/versions/windows-95/');
+  await page.locator('#desk .dk .fi', { hasText: 'Buscaminas' }).dblclick();
+  const w = page.locator('#w-minas');
+  await expect(w).toBeVisible();
+  const a = await w.boundingBox();
+  await page.mouse.move(a.x + 60, a.y + 12);
+  await page.mouse.down();
+  await page.mouse.move(a.x + 160, a.y + 92, { steps: 5 });
+  await page.mouse.up();
+  const b = await w.boundingBox();
+  expect(Math.round(b.x - a.x)).toBe(100);
+  expect(Math.round(b.y - a.y)).toBe(80);
+});
+
+test('en móvil un icono se abre con un toque', async ({ page, isMobile }) => {
+  test.skip(!isMobile);
+  await page.goto('/versions/windows-xp/');
+  await page.locator('#desk .dk .fi', { hasText: 'Messenger' }).tap();
+  await expect(page.locator('#w-contacto')).toBeVisible();
+});
+
+test('la terminal recorre el portafolio', async ({ page }) => {
+  await page.goto('/versions/windows-95/');
+  await page.evaluate(() => window['OS'].open('dos'));
+  const i = page.locator('#w-dos input');
+  for (const c of ['CD TRABAJO', 'DIR', 'TYPE learup']) { await i.fill(c); await i.press('Enter'); }
+  await expect(page.locator('#w-dos pre')).toContainText('investigación clínica');
+});
+
+test('el buscador de Windows 10 encuentra y abre', async ({ page }) => {
+  await page.goto('/versions/windows-10/');
+  await page.locator('[data-pop=srch]').click();
+  await page.locator('#srch input').fill('blender');
+  await page.locator('#srch [data-results] button').first().click();
+  await expect(page.locator('#w-visor')).toBeVisible();
+});
+
+test('Vista pide permiso antes de abrir Contacto', async ({ page }) => {
+  await page.goto('/versions/windows-vista/');
+  await page.evaluate(() => window['OS'].open('contacto'));
+  await expect(page.locator('#uac')).toBeVisible();
+  await page.getByRole('button', { name: 'Continuar' }).click();
+  await expect(page.locator('#w-contacto')).toBeVisible();
+});
+
+test('la dirección vieja de AltaVista redirige', async ({ request }) => {
+  const r = await request.get('/versions/altavista-1995/trabajo/', { maxRedirects: 0 });
+  expect(r.status()).toBe(301);
+  expect(r.headers().location).toBe('/versions/altavista-1999/trabajo/');
+});
+
+test('la portada lista todo, filtra, cambia de vista y tiene miniaturas', async ({ page }) => {
+  await page.goto('/versions/');
+  await expect(page.locator('.row')).toHaveCount(slugs.length + 1);
+  for (const s of slugs) expect(served(`/img/versions/${s}.jpg`), `falta la miniatura de ${s}`).toBe(true);
+  await page.locator('#grep').fill('windows');
+  const n = await page.locator('.row:visible').count();
+  expect(n).toBeGreaterThan(8);
+  expect(n).toBeLessThan(slugs.length);
+  await page.locator('#grep').fill('');
+  await expect(page.locator('.row:visible')).toHaveCount(slugs.length + 1);
+  const v = page.locator('#vista'), was = await v.getAttribute('aria-pressed');
+  await v.click();
+  expect(await v.getAttribute('aria-pressed')).not.toBe(was);
+});

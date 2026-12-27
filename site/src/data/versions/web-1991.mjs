@@ -8,8 +8,7 @@
  * Mosaic en 1993). GENERADA desde src/data/portfolio.mjs — no editar a mano.
  */
 
-const esc = (/** @type {string} */ s) =>
-  String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+import { esc } from './_shared.mjs';
 const lowerFirst = (/** @type {string} */ s) => (s ? s.charAt(0).toLowerCase() + s.slice(1) : s);
 const noDot = (/** @type {string} */ s) => s.replace(/\.$/, '');
 const handle = (/** @type {string} */ u) => (u.replace(/\/+$/, '').split('/').pop() || u);

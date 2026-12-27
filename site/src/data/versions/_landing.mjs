@@ -9,8 +9,7 @@
  * desajusta del registro: añadir una versión en `index.mjs` la pinta aquí sola.
  */
 
-const esc = (/** @type {string} */ s) =>
-  String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+import { esc } from './_shared.mjs';
 
 /**
  * Metadatos de presentación de cada categoría, en el orden en que se muestran.
@@ -24,9 +23,9 @@ const CATEGORIES = [
   { id: 'site', dir: '~/sitios-iconicos', aria: 'Versiones inspiradas en sitios web icónicos', noun: 'sitio', nounPlural: 'sitios' },
 ];
 
-/** Una fila: año + nombre + flecha, idéntica a las que había escritas a mano. */
+/** Una fila: año + nombre + flecha. La miniatura solo se pide en la vista de galería. */
 function row(/** @type {import('../portfolio.types.d.ts').VersionCatalogEntry} */ v) {
-  return `      <a class="row" href="/versions/${esc(v.slug)}/"><span class="yr">${v.year}</span><span class="nm">${esc(v.name)}</span><span class="ar">→</span></a>`;
+  return `      <a class="row" href="/versions/${esc(v.slug)}/" data-shot="/img/versions/${esc(v.slug)}.jpg" data-hint="${esc(v.hint)}"><img class="th" src="/img/versions/${esc(v.slug)}.jpg" alt="" width="640" height="400" loading="lazy"><span class="yr">${v.year}</span><span class="nm">${esc(v.name)}</span><span class="ar">→</span></a>`;
 }
 
 /** El rango de años «1991–2022» (o solo «1991» si todas son del mismo año). */

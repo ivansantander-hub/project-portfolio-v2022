@@ -26,9 +26,11 @@ let total = 0, malos = 0, sin = 0;
 
 for (const f of paginas(dist).sort()) {
   const ruta = '/' + relative(dist, f).replace(/\\/g, '/').replace(/index\.html$/, '');
-  const m = readFileSync(f, 'utf8')
-    .match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  const html = readFileSync(f, 'utf8');
+  const m = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
 
+  // Las páginas `noindex` (/versions/, /videogames/) no necesitan datos estructurados.
+  if (!m && /<meta name="robots" content="[^"]*noindex/.test(html)) continue;
   if (!m) { console.log(`  ${ruta.padEnd(44)}SIN JSON-LD`); sin++; continue; }
 
   total++;
