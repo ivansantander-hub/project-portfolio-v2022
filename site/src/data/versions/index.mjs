@@ -136,6 +136,13 @@ import itunes2003 from './itunes-2003.mjs';
 import ares2004 from './ares-2004.mjs';
 import googleEarth2005 from './google-earth-2005.mjs';
 import skype2005 from './skype-2005.mjs';
+import pong1972 from './pong-1972.mjs';
+import spaceInvaders1978 from './space-invaders-1978.mjs';
+import asteroids1979 from './asteroids-1979.mjs';
+import pacMan1980 from './pac-man-1980.mjs';
+import tetris1984 from './tetris-1984.mjs';
+import mario1985 from './mario-1985.mjs';
+import zelda1986 from './zelda-1986.mjs';
 
 /**
  * Crea una entrada de catálogo. `slug` se toma del renderizador para que nunca
@@ -285,6 +292,13 @@ export const versions = [
   entry(blackberry2006, 2006, 'device', 'BlackBerry', 'Rueda la bolita, manda un PING y apaga la luz roja.'),
   entry(wii2006, 2006, 'device', 'Wii', 'Tumba los bolos, arma un Mii y mete un disco en la ranura.'),
   entry(android2008, 2008, 'device', 'Android 1.0 · HTC Dream', 'Instala un proyecto, saca el teclado y escribe reboot.'),
+  entry(pong1972, 1972, 'game', 'Pong', 'Un peloteo que es una conversación: la respuesta viene escrita detrás de la pelota.'),
+  entry(spaceInvaders1978, 1978, 'game', 'Space Invaders', 'Los invasores son palabras de folleto. Bórralas sin tumbar lo que sí es cierto.'),
+  entry(asteroids1979, 1979, 'game', 'Asteroids', 'Parte los monolitos: sus piezas no se pierden, se conectan en un diagrama.'),
+  entry(pacMan1980, 1980, 'game', 'Pac-Man', 'Cada cuadra del laberinto es un caso, y se enciende si le das la vuelta completa.'),
+  entry(tetris1984, 1984, 'game', 'Tetris', 'En el terminal verde donde nació. Cada etapa es un sistema viejo por simplificar.'),
+  entry(mario1985, 1985, 'game', 'Super Mario Bros.', 'Cinco mundos, cinco trabajos: en cada uno el juego cambia según lo que se hacía allí.'),
+  entry(zelda1986, 1986, 'game', 'The Legend of Zelda', 'Las cuevas son casos, los calabozos son trabajos y al fondo espera un monolito.'),
 
 ];
 

@@ -141,7 +141,9 @@ Pages are `noindex`; `audit-semantics.mjs` skips the SEO-only checks for them bu
 - `_icons.mjs`: one SVG icon set, several period palettes (no emoji: they didn't exist). `_walls.mjs`: wallpapers.
 - `_win9x.mjs`, `_aero.mjs`, `_fluent.mjs`: what each Windows generation shares.
 
-- Categories: `web | os | site | app | device`. Use the brand's real name and look, redrawn in CSS/SVG (no copied assets),
+- Categories: `web | os | site | app | device | game`. In `game` the mechanic must tell the portfolio, and characters, levels and tunes are our own
+  (only the genre and the mood of the original). A renderer can bring its own `lector` instead of an entry in `VIEWS`. `window.JUEGO` is for tests.
+  Use the brand's real name and look, redrawn in CSS/SVG (no copied assets),
   with a "sin relación con la marca" note, and never a password field.
 - `_kit.mjs`: client helpers (`K`) and the sandboxed profile HTML editor (MySpace, Hi5). Never add `allow-scripts` or
   `allow-forms` to its iframe. `_songs.mjs`: MySpace playlist (YouTube IDs, embedded, never downloaded).
