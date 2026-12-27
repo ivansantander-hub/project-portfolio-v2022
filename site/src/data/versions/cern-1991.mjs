@@ -24,7 +24,7 @@
  * los enlaces subrayados en un documento serif sobre fondo blanco.
  */
 
-import { esc } from './_shared.mjs';
+import { esc, projectUrl } from './_shared.mjs';
 
 const BASE = '/versions/cern-1991/';
 const url = (/** @type {string} */ path) => (path ? BASE + path + '/' : BASE);
@@ -117,7 +117,7 @@ ${casos}
   <hr>
 
   <p><a href="/versions/">Todas las versiones</a> de este portafolio &middot;
-  <a href="/">ivansantander.com</a>, el sitio actual.</p>`;
+  <a href="/">ivansantander.com</a>, el todo el portafolio.</p>`;
 }
 
 function trabajoMain(/** @type {import('../portfolio.types.d.ts').Portfolio} */ p) {
@@ -193,7 +193,7 @@ ${hobbies}
 }
 
 function proyectosMain(/** @type {import('../portfolio.types.d.ts').Portfolio} */ p) {
-  const items = p.projects.map(pr => `    <li><b>${esc(pr.title)}</b> &mdash; ${esc(pr.note)}.</li>`).join('\n');
+  const items = p.projects.map(pr => `    <li><b><a href="${projectUrl(pr)}">${esc(pr.title)}</a></b> &mdash; ${esc(pr.note)}.</li>`).join('\n');
   return `  <h1>${esc(p.copy.projectsTitle)} &mdash; ${esc(p.copy.projectsHeading)}</h1>
   <p>${esc(p.copy.projectsIntro)}</p>
 

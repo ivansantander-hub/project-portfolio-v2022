@@ -19,7 +19,7 @@
  *   data-ws="n"         escritorio virtual n
  */
 
-import { esc, shotImg, projectUrl } from './_shared.mjs';
+import { esc, shotImg } from './_shared.mjs';
 import { icon, sprite } from './_icons.mjs';
 
 export { esc, icon };
@@ -77,7 +77,7 @@ export function docs(/** @type {Portfolio} */ p, /** @type {string} */ about = '
   }
   for (const pr of p.projects) {
     add('proyectos', 'proy-' + pr.slug, pr.short, pr.title, pr.note, 'doc',
-      `<p class="meta">${esc(pr.note)}</p><p><a href="${projectUrl(pr)}">Leer el caso completo de ${esc(pr.short)}</a></p>`);
+      `<p class="meta">${esc(pr.note)}</p><p><b>${esc(pr.headline)}</b></p>`);
   }
   add('sobre', 'leeme', 'Léeme', p.profile.name, 'Presentación', 'note',
     `<p class="meta">${esc(p.profile.roleFull)}</p><p>${esc(p.profile.lead)}</p><ul>${p.facts.map(f => `<li><b>${esc(f.k)}:</b> ${esc(f.v)}</li>`).join('')}</ul>`);
@@ -105,7 +105,7 @@ export function file(/** @type {{open:string,doc?:string,label:string,icon:strin
   return `<a class="fi" href="${esc(f.href || '#w-' + f.open)}" data-open="${esc(f.open)}"${f.doc ? ` data-doc="${esc(f.doc)}"` : ''} data-info="${esc(f.info || '')}">${icon(f.icon)}<span>${esc(f.label)}</span></a>`;
 }
 
-/** Un enlace real con aspecto de icono (LinkedIn, el sitio actual…). */
+/** Un enlace real con aspecto de icono (LinkedIn, el todo el portafolio…). */
 export const linkIcon = (/** @type {string} */ href, /** @type {string} */ label, /** @type {string} */ ic) =>
   `<a class="fi" href="${esc(href)}"${/^http/.test(href) ? ' target="_blank" rel="noopener noreferrer"' : ''} data-info="Enlace">${icon(ic)}<span>${esc(label)}</span></a>`;
 
@@ -120,7 +120,7 @@ export function menu(/** @type {string} */ label, /** @type {([string,string]|'-
 }
 
 /** Los menús estándar de una ventana. */
-export const stdMenu = (help = 'Ayuda') => `<div class="mb">${menu('Archivo', [['Todas las versiones', 'href="/versions/"'], ['Sitio actual', 'href="/"'], '-', ['Cerrar', 'data-do="close"']])}${menu('Edición', [['Seleccionar todo', 'data-do="selall"'], ['Copiar dirección', 'data-do="copy"']])}${menu('Ver', [['Trabajo', 'data-open="trabajo"'], ['Sobre mí', 'data-open="sobre"'], ['Proyectos', 'data-open="proyectos"'], ['Contacto', 'data-open="contacto"']])}${menu(help, [['Acerca de esta versión', 'data-open="visor" data-doc="version"']])}</div>`;
+export const stdMenu = (help = 'Ayuda') => `<div class="mb">${menu('Archivo', [['Todas las versiones', 'href="/versions/"'], ['Todo el portafolio', 'href="/"'], '-', ['Cerrar', 'data-do="close"']])}${menu('Edición', [['Seleccionar todo', 'data-do="selall"'], ['Copiar dirección', 'data-do="copy"']])}${menu('Ver', [['Trabajo', 'data-open="trabajo"'], ['Sobre mí', 'data-open="sobre"'], ['Proyectos', 'data-open="proyectos"'], ['Contacto', 'data-open="contacto"']])}${menu(help, [['Acerca de esta versión', 'data-open="visor" data-doc="version"']])}</div>`;
 
 export const ctl = (/** @type {string} */ a, /** @type {string} */ label, inner = '') =>
   `<button type="button" class="c-${a}" data-do="${a}" aria-label="${label}">${inner}</button>`;
@@ -231,6 +231,7 @@ button{cursor:inherit}
 .vw h3{font-size:1.45em;line-height:1.2;margin-bottom:.35em}.vw h4{margin:1em 0 .25em}.vw h4 small{font-weight:400;opacity:.75}
 .vw p,.vw ul{margin-bottom:.75em;max-width:68ch}.vw ul{padding-left:1.3em}.vw li{margin-bottom:.35em}.vw .meta{opacity:.75}
 .shot{max-width:100%;height:auto;max-height:240px;width:auto}.phones{display:flex;gap:8px}.phones .shot{width:auto;max-width:31%}
+.vw img,.vw video{max-width:100%;height:auto}.vw .cz-i{max-width:760px}.vw .cz-u{font-weight:700;overflow-wrap:anywhere}
 .tm{height:100%;overflow:auto;padding:8px;font-size:13px;line-height:1.35}
 .tm pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}.tm label{display:flex}.tm .ps{white-space:pre}
 .tm input{flex:1;min-width:0;background:none;border:0;outline:0;color:inherit}
@@ -295,8 +296,8 @@ function open(i,doc){
   w.hidden=false;w.style.visibility='';w.classList.remove('minz','shade');
   if(doc)load(w,doc);focus(w);run(hooks.open,w);return w;
 }
-function close(w){w.hidden=true;w.classList.remove('max','minz');top()}
-function min(w){w.classList.add('minz');top()}
+function close(w){if(!w)return;w.hidden=true;w.classList.remove('max','minz');top()}
+function min(w){if(!w)return;w.classList.add('minz');top()}
 function go(n){ws=n;$$('[data-ws]').forEach(function(b){b.classList.toggle('on',+b.dataset.ws===n)});wins.forEach(function(w){w.style.visibility=(w._ws||1)===n?'':'hidden'});top()}
 C.open=open;C.close=close;C.go=go;C.load=load;C.focus=focus;C.vis=vis;C.wins=wins;C.small=small;
 C.cur=function(){return cur};
@@ -384,6 +385,22 @@ D.addEventListener('input',function(e){
   if(!f.length&&e.target.value.trim())r.textContent='Sin resultados';
 });
 D.addEventListener('submit',function(e){var s=$('[data-search]',e.target);if(s){e.preventDefault();var f=$('[data-results] button',e.target.closest('.pop')||e.target.closest('.w'));if(f)f.click()}});
+
+/* Casos completos: llegan una vez (ver _lector.mjs) y reemplazan el resumen de cada proyecto. */
+function norm(t){return t.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'')}
+function down(h){return h.replace(/<(\\/?)h([2-5])/g,function(_,c,n){return '<'+c+'h'+(+n+1)})}
+window.LECTOR.load().then(function(j){
+  $$('template[id^="d-proy-"]').forEach(function(t){var i=t.id.slice(2),c=j.casos[i.slice(5)];if(!c)return;t.innerHTML=down(c.h);
+    all.forEach(function(x){if(x.id===i)x.x=norm(t.dataset.name+' '+t.content.textContent)});
+    wins.forEach(function(w){if(w._doc===i&&$('[data-view]',w))load(w,i,1)})})},function(){});
+C.lector=function(k,d){
+  var s=k.replace(/^caso-/,''),i=D.getElementById('d-proy-'+s)?'proy-'+s:D.getElementById('d-'+k)?k:'enlace';
+  if(i==='enlace'){var t=$('#d-enlace');if(!t){t=D.createElement('template');t.id='d-enlace';t.dataset.dir='';t.dataset.icon='web';t.dataset.info='';D.body.appendChild(t)}
+    t.dataset.name=t.dataset.title=d.t;t.innerHTML=down(d.h)}
+  menus();pops();
+  var b=wins.filter(function(w){return $('[data-view]',w)&&$('[data-addr]',w)})[0];
+  if(C.nav)C.nav(i);else if(b)open(id(b),i);else if(cur&&!cur.hidden&&$('[data-view]',cur)){load(cur,i);focus(cur)}else open(C.app||'visor',i)};
+D.addEventListener('click',function(e){var b=e.target.closest('[data-copia]');if(!b)return;var u=b.dataset.copia;if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){toast('Dirección copiada')},function(){toast(u)});else toast(u)});
 
 /* Terminal: el portafolio como sistema de archivos. */
 $$('[data-term]').forEach(function(T){

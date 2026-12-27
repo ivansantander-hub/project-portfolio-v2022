@@ -14,7 +14,7 @@
  * Web 2.0 de Ben Hunt (2006) y análisis de la época.
  */
 
-import { esc, shotImg } from './_shared.mjs';
+import { esc, shotImg, projectUrl } from './_shared.mjs';
 
 const BASE = '/versions/web-2-0/';
 const url = (/** @type {string} */ path) => (path ? BASE + path + '/' : BASE);
@@ -117,7 +117,7 @@ function proyectosMain(/** @type {import('../portfolio.types.d.ts').Portfolio} *
       <p class="sub">${esc(p.copy.projectsIntro)}</p>
       <div class="searchbox"><input type="search" id="filter" placeholder="Filtra mis proyectos&hellip;" autocomplete="off"></div>
       <ul class="plist" id="plist">
-${p.projects.map(pr => `        <li class="pitem"><b>${esc(pr.title)}</b> <span class="t">&mdash; ${esc(pr.note)}</span></li>`).join('\n')}
+${p.projects.map(pr => `        <li class="pitem"><b><a href="${projectUrl(pr)}">${esc(pr.title)}</a></b> <span class="t">&mdash; ${esc(pr.note)}</span></li>`).join('\n')}
       </ul>
       <p class="noresult" id="noresult" hidden>No hay proyectos que coincidan.</p>`;
 }

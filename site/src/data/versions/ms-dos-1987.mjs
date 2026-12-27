@@ -129,7 +129,7 @@ function copy(o,to){var n=JSON.parse(JSON.stringify(o));n.u=1;n.d=today();to.k=t
 function rm(p,x){var o=kids(p);o.k=o.k.filter(function(y){return y!==x})}
 var F={
 1:function(){help()},
-2:function(){dlg('User menu','',[['L  Escribir por LinkedIn',LK.linkedin],['G  Ver el GitHub',LK.github],['S  ivansantander.com','/'],['V  Todas las versiones','/versions/'],['J  Jugar LADRILLO',function(){game()},1],['A  ¿Hay disco en A:?',adrive,1]])},
+2:function(){dlg('User menu','',[['L  Escribir por LinkedIn',LK.linkedin],['G  Ver el GitHub',LK.github],['S  ivansantander.com','#todo'],['V  Todas las versiones','/versions/'],['J  Jugar LADRILLO',function(){game()},1],['A  ¿Hay disco en A:?',adrive,1]])},
 3:function(){view(cur())},4:function(){edit(cur())},
 5:function(){var x=sel(),to=kids(P[1-act].p);if(!x.length)return msg('Copy','Elige un archivo primero.',1);if(str(P[0].p)===str(P[1].p))return msg('Copy','No se puede copiar un archivo sobre sí mismo.',1);dlg('Copy','<p>Copiar '+(x.length>1?x.length+' archivos':'«'+esc(x[0].n)+'»')+' a\n'+esc(str(P[1-act].p))+'</p>',[['[ Copy ]',function(){x.forEach(function(o){copy(o,to)});P[act].tag={};save();draw()}],['[ Cancel ]',function(){}]])},
 6:function(){var x=sel()[0];if(!x)return msg('Rename','Elige un archivo primero.',1);ask('Rename','Nuevo nombre (8.3) para «'+x.n+'»:',x.n,function(v){var n=good(v);if(!n)return msg('Rename','Ocho letras, un punto y tres más. Así era la vida.',1);if(n!==x.n&&kids(P[act].p).k.some(function(y){return y.n===n}))return msg('Rename','Ya existe '+n+'.',1);x.n=n;x.u=1;save();draw()})},
@@ -227,7 +227,7 @@ publicó en 1986. Los textos, el juego y las órdenes son de esta versión;
 los tamaños de archivo son de mentira. Recreación sin relación con
 Microsoft, Norton ni sus marcas.
 
-${lk('/versions/', 'Todas las versiones')}     ${lk('/', 'ivansantander.com')}`;
+${lk('/versions/', 'Todas las versiones')}     ${lk('#todo', 'ivansantander.com')}`;
 
 /** @type {import('../portfolio.types.d.ts').VersionRenderer} */
 export default {

@@ -61,7 +61,7 @@ export default {
       inicio: [[['IVÁN', 'yo']], [['SANTANDER', 'yo']], [['TRABAJO', '@trabajo'], ['CAMINO', '@camino']], [['PROYECTOS', '@proyectos']], [['MÉTODO', '@metodo'], ['STACK', '@stack']], [['HABLEMOS', 'hola'], ['¿QUÉ ES?', 'nota']]],
       trabajo: [...p.cases.map((c, i) => [[up(c.name), `c${i}`]]), [back]],
       camino: [...p.experience.map((j, i) => [[up(j.org), `j${i}`]]), [back]],
-      proyectos: [...[[0], [1, 2], [3, 4], [5, 6], [7, 8], [9, 10], [11, 12]].map(r => r.map(i => [up(p.projects[i].short), `p${i}`])), [back]],
+      proyectos: [...p.projects.reduce((/** @type {string[][][]} */ r, x, i) => { const c = [up(x.short), `p${i}`]; if (i % 2 && r[r.length - 1].length < 2) r[r.length - 1].push(c); else r.push([c]); return r; }, []), [back]],
       metodo: [[0, 1], [2, 3], [4, 5], [6, 7]].map(r => r.map(i => [['INVENTARIO', 'OPCIONES', 'POR PARTES', 'POR ESCRITO', 'OPERACIÓN', 'COMPROMISOS', 'DE A POCO', 'EN PERSONA'][i], `w${i}`])).concat([[back]]),
       stack: [...p.stackGroups.map((g, i) => [[up(g.label), `s${i}`]]), [['BLENDER', 'h0'], ['PIEZAS', 'h1'], ['PLACAS', 'h2']], [back]],
     };

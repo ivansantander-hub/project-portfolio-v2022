@@ -19,7 +19,7 @@
  * de 2023; interfaz de ventanas de vidrio en un entorno 3D, control por mirada y pinza,
  * «ornaments» para barras de herramientas, tipografía San Francisco. */
 
-import { esc } from './_shared.mjs';
+import { esc, projectUrl } from './_shared.mjs';
 
 function shots(/** @type {import('../portfolio.types.d.ts').CaseMedia} */ m) {
   if (m.kind === 'phones') {
@@ -246,7 +246,7 @@ ${sobrePanels}
       <div class="win-glass"><div class="win-content">
         <h2 class="win-title">Proyectos propios</h2>
         <p class="big-lead">${esc(p.copy.projectsIntro)}</p>
-        <ul class="plist">${p.projects.map(pr => `<li><b>${esc(pr.title)}</b> <span class="t">&mdash; ${esc(pr.note)}</span></li>`).join('')}</ul>
+        <ul class="plist">${p.projects.map(pr => `<li><b><a href="${projectUrl(pr)}">${esc(pr.title)}</a></b> <span class="t">&mdash; ${esc(pr.note)}</span></li>`).join('')}</ul>
       </div></div>
       <div class="win-bar"><button class="win-close gaze" title="Cerrar">&#10005;</button><div class="grabber"></div></div>
     </div>

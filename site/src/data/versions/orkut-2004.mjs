@@ -116,7 +116,7 @@ const comus = (/** @type {Portfolio} */ p) => [
   ['Le hablo bonito al servidor', '«Tú puedes, mi rey, uno más». Y arranca.', p.copy.stackTitle, p.stackGroups.map(g => `<p><b>${esc(g.label)}:</b> ${esc(g.items.join(', '))}</p>`).join('')],
   ['Me mudé de empresa y olvidé una taza', 'Todas las oficinas tienen una taza mía. Devuélvanlas.', p.copy.experienceTitle, p.experience.map(j => `<p><b>${esc(j.org)}</b> (${esc(j.period)})<br>${j.roles.map(r => `${esc(r.title)} ${esc(r.desc)}`).join('<br>')}</p>`).join('')],
   ['Leo los logs por gusto', 'Hay quien lee novelas.', p.copy.leadershipTitle, p.leadership.map(w => `<p><b>${esc(w.title)}</b> ${esc(w.desc)}</p>`).join('')],
-  ['Tengo 13 proyectos y un solo domingo', 'Cada lunes juro que no empiezo otro.', p.copy.projectsTitle, `<p>${esc(p.copy.projectsIntro)}</p>` + p.projects.map(x => `<p><a href="${projectUrl(x)}">${esc(x.short)}</a>: ${esc(x.title)}. <span class="mt">${esc(x.note)}</span></p>`).join('')],
+  [`Tengo ${p.projects.length} proyectos y un solo domingo`, 'Cada lunes juro que no empiezo otro.', p.copy.projectsTitle, `<p>${esc(p.copy.projectsIntro)}</p>` + p.projects.map(x => `<p><a href="${projectUrl(x)}">${esc(x.short)}</a>: ${esc(x.title)}. <span class="mt">${esc(x.note)}</span></p>`).join('')],
   ['Mi Raspberry Pi tiene más vida social que yo', 'Ella sí contesta los pings.', p.copy.hobbiesTitle, p.hobbies.map(w => `<p><b>${esc(w.title)}</b> ${esc(w.desc)}</p>`).join('')],
 ].map(([n, d, t, h], i) => ({ n: n.replace('13', String(p.projects.length)), d, t, h, i }));
 

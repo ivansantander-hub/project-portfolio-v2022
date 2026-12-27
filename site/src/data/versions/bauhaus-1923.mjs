@@ -85,7 +85,8 @@ export default {
       bar: [`<h3>${esc(p.profile.name)}</h3><p>${esc(p.profile.lead)}</p><p>${esc(p.profile.location)}</p>`, `<h3>${esc(p.copy.numbersTitle)}</h3><dl>${p.numbers.map(n => `<dt>${esc(n.value)}</dt><dd>${esc(n.label)}</dd>`).join('')}</dl>`, `<h3>${esc(p.copy.contactHeading)}</h3><p>${esc(p.copy.contactBody)}</p><p>${ext(p.links.linkedin, 'LinkedIn')}</p><p>${ext(p.links.github, 'GitHub')}</p>`],
     };
     /* Dónde está impreso cada proyecto: módulo de escritorio y de móvil. */
-    const at = [[0, .5, 0, .5], [3.5, .5, 3.5, .5], [6, 1, 3, 1.5], [2, 1.5, 0, 1.5], [4.5, 1.5, 1.5, 2.5], [0, 2.5, 4, 2.5], [2, 2.5, 0, 3.5], [5.5, 2.5, 3, 3.5], [.5, 3.5, 1, 4.5], [3, 3.5, 3.5, 4.5], [5.5, 3.5, 0, 5.5], [1.5, 4.5, 3, 5.5], [4.5, 4.5, 1, 6.5]];
+    const rows = Math.ceil(p.projects.length / 3), rowsM = Math.ceil(p.projects.length / 2);
+    const at = p.projects.map((_, i) => { const r = Math.floor(i / 3), m = Math.floor(i / 2); return [(i % 3) * 2.6 + r % 2 * .4, .3 + r * 5 / rows, (i % 2) * 2.9 + m % 2 * .2, .2 + m * 7.1 / rowsM].map(n => +n.toFixed(2)); });
     return `${STYLE}
 <div id="low" class="low">
 <div class="all">

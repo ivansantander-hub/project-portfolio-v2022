@@ -145,7 +145,7 @@ ${fp('mail', 'Correo', 'data-open="contacto"', 'Correo', si('contacto', '', 'mai
 ${fp('print', 'Impresora', 'data-open="impr"', '', '', 'o')}
 ${fp('style', 'Gestor de estilos', 'data-open="estilo"')}
 ${fp('apps', 'Aplicaciones', 'data-do="apps"', 'Proyectos recientes', p.projects.slice(0, 6).map(x => si('visor', 'proy-' + x.slug, 'doc', x.short)).join(''), 'o')}
-${fp('help', 'Ayuda', 'data-open="ayuda"', 'Ayuda', si('ayuda', 'version', 'help', 'Sobre CDE') + si('ayuda', 'como-trabajo', 'note', 'Cómo trabajo') + sa('/versions/', 'net', 'Otras versiones') + sa('/', 'web', 'Sitio actual'))}
+${fp('help', 'Ayuda', 'data-open="ayuda"', 'Ayuda', si('ayuda', 'version', 'help', 'Sobre CDE') + si('ayuda', 'como-trabajo', 'note', 'Cómo trabajo') + sa('/versions/', 'net', 'Otras versiones') + sa('/', 'web', 'Todo el portafolio'))}
 ${fp('trash', 'Papelera', 'data-open="papel" data-trash')}
 </nav>
 <div class="ov" id="lock" hidden><div class="mt"><b>Pantalla bloqueada</b><p>El usuario ivan dejó esta estación. La clave ya está puesta: así se hacía, con un papelito pegado al monitor.</p><p><input value="••••••••" readonly aria-label="Clave ya escrita"></p><button type="button" class="btn" data-do="lock">Desbloquear</button></div></div>

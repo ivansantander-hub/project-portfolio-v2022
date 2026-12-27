@@ -13,7 +13,7 @@
  * Cameron's World.
  */
 
-import { esc } from './_shared.mjs';
+import { esc, projectUrl } from './_shared.mjs';
 
 const spaced = (/** @type {string} */ s) => s.toUpperCase().split('').join(' ');
 
@@ -131,7 +131,7 @@ function proyectosMain(/** @type {import('../portfolio.types.d.ts').Portfolio} *
   <p>${esc(p.copy.projectsIntro)}</p>
   <div class="box">
     <ul class="gc">
-${p.projects.map(pr => `      <li>${esc(pr.title)} <span style="color:#9fe3ff">&mdash; ${esc(pr.note)}</span></li>`).join('\n')}
+${p.projects.map(pr => `      <li><a href="${projectUrl(pr)}">${esc(pr.title)}</a> <span style="color:#9fe3ff">&mdash; ${esc(pr.note)}</span></li>`).join('\n')}
     </ul>
   </div>`;
 }
@@ -214,7 +214,7 @@ ${content}
     &laquo;brillante, personal, lenta y en construcci&oacute;n&raquo; que Olia Lialina llam&oacute;
     <i>web vernacular</i>, hoy preservada por Lialina y Dragan Espenschied. Un sitio de la &eacute;poca
     era de varias p&aacute;ginas, enlazadas por su barra de botones &mdash; como esta.</p>
-    <p>Todas las versiones: <a href="/versions/">/versions/</a> &middot; Sitio actual:
+    <p>Todas las versiones: <a href="/versions/">/versions/</a> &middot; Todo el portafolio:
     <a href="/">ivansantander.com</a></p>
   </div>
 

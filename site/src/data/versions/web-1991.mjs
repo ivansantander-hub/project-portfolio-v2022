@@ -8,7 +8,7 @@
  * Mosaic en 1993). GENERADA desde src/data/portfolio.mjs — no editar a mano.
  */
 
-import { esc } from './_shared.mjs';
+import { esc, plainUrl, projectUrl } from './_shared.mjs';
 const lowerFirst = (/** @type {string} */ s) => (s ? s.charAt(0).toLowerCase() + s.slice(1) : s);
 const noDot = (/** @type {string} */ s) => s.replace(/\.$/, '');
 const handle = (/** @type {string} */ u) => (u.replace(/\/+$/, '').split('/').pop() || u);
@@ -40,7 +40,7 @@ function navBlock(/** @type {string} */ active, /** @type {number} */ start) {
 ${lines}
     </ul>
     <p class="dim">Todas las versiones: <a href="/versions/" data-ref="${vRef}">/versions/</a><span class="ref"> [${vRef}]</span>
-    &nbsp;·&nbsp; Sitio actual: <a href="/" data-ref="${sRef}">ivansantander.com</a><span class="ref"> [${sRef}]</span></p>`;
+    &nbsp;·&nbsp; Todo el portafolio: <a href="/" data-ref="${sRef}">ivansantander.com</a><span class="ref"> [${sRef}]</span></p>`;
   return { html, count: r - start };
 }
 
@@ -66,7 +66,7 @@ ${liRef(4, p.copy.contactTitle, url('contacto'))}
 
     <span class="rule">=====================================================</span>
     <p class="dim">Todas las versiones: <a href="/versions/" data-ref="5">/versions/</a><span class="ref"> [5]</span>
-    &nbsp;·&nbsp; Sitio actual: <a href="/" data-ref="6">ivansantander.com</a><span class="ref"> [6]</span></p>`;
+    &nbsp;·&nbsp; Todo el portafolio: <a href="/" data-ref="6">ivansantander.com</a><span class="ref"> [6]</span></p>`;
   return { inner, total: 6 };
 }
 
@@ -84,7 +84,7 @@ function trabajoDoc(/** @type {import('../portfolio.types.d.ts').Portfolio} */ p
   const nav = navBlock('trabajo', ref + 1);
   const inner = `    <p class="title">${esc(p.copy.casesTitle).toUpperCase()}</p>
     <span class="rule">=====================================================</span>
-    <p class="dim">Pantallas reales en el sitio actual; aquí, la web de 1991 no
+    <p class="dim">Pantallas reales en el todo el portafolio; aquí, la web de 1991 no
     mostraba imágenes. Cada caso, con su enlace cuando lo hay.</p>
 
 ${blocks}
@@ -139,12 +139,12 @@ ${nav.html}`;
 }
 
 function proyectosDoc(/** @type {import('../portfolio.types.d.ts').Portfolio} */ p) {
-  const nav = navBlock('proyectos', 1);
+  const nav = navBlock('proyectos', p.projects.length + 1);
   const inner = `    <p class="title">${esc(p.copy.projectsTitle).toUpperCase()}</p>
     <span class="rule">=====================================================</span>
     <p class="dim">${esc(p.copy.projectsIntro)}</p>
     <ul>
-${p.projects.map(pr => `      <li>${esc(pr.title)} <span class="dim">— ${esc(pr.note)}</span></li>`).join('\n')}
+${p.projects.map((pr, i) => `      <li><a href="${projectUrl(pr)}" data-ref="${i + 1}">${esc(pr.title)}</a><span class="ref"> [${i + 1}]</span> <span class="dim">— ${esc(pr.note)}</span></li>`).join('\n')}
     </ul>
 
 ${nav.html}`;
@@ -157,8 +157,8 @@ function contactoDoc(/** @type {import('../portfolio.types.d.ts').Portfolio} */ 
     <span class="rule">=====================================================</span>
     <p>${esc(p.copy.contactBody)}</p>
     <ul>
-${liRef(1, 'LinkedIn — ' + handle(p.links.linkedin), p.links.linkedin, true)}
-${liRef(2, 'GitHub — ' + handle(p.links.github), p.links.github, true)}
+${liRef(1, 'LinkedIn — ' + handle(plainUrl(p.links.linkedin)), p.links.linkedin, true)}
+${liRef(2, 'GitHub — ' + handle(plainUrl(p.links.github)), p.links.github, true)}
     </ul>
     <p class="dim">${esc(p.profile.location)}</p>
 
@@ -204,7 +204,7 @@ ${inner}
       <dt>Back, b</dt><dd>volver al documento anterior</dd>
       <dt>List, l</dt><dd>lista numerada de los enlaces</dd>
       <dt>Help, h</dt><dd>esta ayuda</dd>
-      <dt>Quit, q</dt><dd>salir (volver al sitio actual)</dd>
+      <dt>Quit, q</dt><dd>salir (volver al todo el portafolio)</dd>
     </dl>
     <p class="x">Reporta errores a www-bug@info.cern.ch · &lt;RETURN&gt; o Esc para cerrar.</p>
   </div>
@@ -307,7 +307,7 @@ const SCRIPT = `<script>
   document.querySelectorAll('[data-ref]').forEach(function(a){
     var n=a.getAttribute('data-ref'); if(refs[n]) return;
     var href=a.getAttribute('href');
-    refs[n]={href:href,external:/^https?:/.test(href),anchor:href.charAt(0)==='#',label:a.textContent.trim()};
+    refs[n]={href:href,external:/^(https?:|#(caso-|todo|sitio=))/.test(href),anchor:/^#(?!caso-|todo|sitio=)/.test(href),label:a.textContent.trim()};
   });
   var echo=document.getElementById('echo'), help=document.getElementById('help'), list=document.getElementById('list'), buf='';
   function render(){ echo.textContent=buf; }
@@ -319,7 +319,7 @@ const SCRIPT = `<script>
     var r=refs[n];
     var cn=document.createElement('span'); cn.className='n'; cn.textContent='['+n+']';
     var cd=document.createElement('span'); cd.textContent=r.label+'  ';
-    var dest=document.createElement('span'); dest.className='d'; dest.textContent=r.anchor?'— en este documento':'— '+r.href;
+    var dest=document.createElement('span'); dest.className='d'; dest.textContent=r.anchor?'— en este documento':'— '+window.LECTOR.pretty(r.href);
     cd.appendChild(dest); rl.appendChild(cn); rl.appendChild(cd);
   });
   function follow(n){
@@ -342,7 +342,7 @@ const SCRIPT = `<script>
     switch(name){
       case 'help': help.classList.add('on'); break;
       case 'list': list.classList.add('on'); break;
-      case 'quit': window.location.href='/'; break;
+      case 'quit': window.location.href='/versions/'; break;
       case 'back': if(history.length>1) history.back(); break;
       case 'up': screen(-1); break;
       case 'down': screen(1); break;

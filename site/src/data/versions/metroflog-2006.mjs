@@ -13,7 +13,6 @@ import { esc, shotImg, projectUrl } from './_shared.mjs';
 const BASE = '/versions/metroflog-2006/';
 const J = (/** @type {unknown} */ x) => JSON.stringify(x).replace(/</g, '\\u003c');
 const u = (/** @type {string} */ s) => (s ? `${BASE}${s}/` : BASE);
-const PIC = /** @type {Record<string,string>} */ ({ 'avatar-studio': 'chernobil.webp', kinora: 'medios.webp', 'mini-astro': 'terminal.webp', 'super-8': 'domino.webp', 'mark-1': 'caja-3d.webp', 'modo-7': 'home.webp', megabyte: 'identidad.webp', sgc: 'mesas.webp', english: 'ejercicio.webp', 'eco-loop': 'portada.webp', 'scrum-poker': 'resultado.webp', 'blog-26': 'articulo.webp', plataforma: 'esquema.svg' });
 
 /** Plantillas: fondo, texto, caja, título, enlace, patrón, letra, brillo y melodía. */
 const TPL = {
@@ -77,7 +76,7 @@ const NOTE = ['posando como si no supiera que había cámara.', 'subida desde el
 const FAN = [['~*_LuNiTa_*~', 'ola k lindo flogg!! pasa x el miio y me firmas', 4], ['xX_Robotina_Xx', 'primera firma oficial. guarden este momento.', 0], ['EL_PRIMO_DE_TODOS', 'mi primo si es famoso jaja saludos desde la tienda', 1], ['~ViRuS.eXe~', 'yo no hice nada. ya venía así.', 2], ['sin_saldo_07', 'te respondo cuando recargue', 3], ['doña_glitter', 'le falta brillo mijo, póngale más brillo', 4], ['chico_cibercafe', 'el de la cabina 3 lleva media hora viendo esta foto. soy yo', 1], ['~NuBe_TrIsTe~', 'nadie me entiende, solo este flog', 3]];
 
 const home = (/** @type {Portfolio} */ p) => {
-  const P = p.projects.map((x, i) => ({ id: x.slug, t: x.short, x: `${x.title}.`, n: x.note, img: `/img/casos/${x.slug}/${PIC[x.slug]}`, l: projectUrl(x), c: NOTE[i % NOTE.length] }));
+  const P = p.projects.map((x, i) => ({ id: x.slug, t: x.short, x: `${x.title}.`, n: x.note, img: x.images[1 % x.images.length].src, l: projectUrl(x), c: NOTE[i % NOTE.length] }));
   return shell(p, '', `<div class="g"><section aria-label="Datos"><div class="bo"><h3>m&aacute;s fotos</h3><div class="in th" id="th">${P.map((x, i) => `<button type="button" data-i="${i}"><img src="${esc(x.img)}" alt="" loading="lazy">${esc(x.t)}</button>`).join('')}</div></div></section>
 <section aria-label="Foto"><div class="bo ph"><div class="in"><img class="big" id="im" src="${esc(P[0].img)}" alt=""><h2 id="ti">${esc(P[0].t)}</h2><p id="tx"></p><p><i id="cx"></i></p><p><a id="lk" href="${P[0].l}">Ver el proyecto completo</a></p><b>&iquest;Cu&aacute;nto le das a esta foto?</b><div class="vt" id="vt">${Array.from({ length: 10 }, (_, i) => `<button type="button" aria-label="Votar ${i + 1}">${i + 1}</button>`).join('')}</div><div id="vm" role="status"></div></div></div>
 <div class="bo"><h3>firmas (<span id="fn">0</span>)</h3><div class="in"><form id="ff"><label>Tu nick <input type="text" id="n1" maxlength="40" value="visitante"></label><button type="button" class="b" id="n2">hacerlo ~*bOnItO*~</button><label style="display:block;margin-top:7px">Tu firma <textarea id="n3" rows="3" maxlength="300"></textarea></label><fieldset class="fs" aria-label="Carita">${FACES.map((f, i) => `<label><input type="radio" name="fc" value="${i}"${i ? '' : ' checked'} aria-label="carita ${f[0]}">${face(i)}</label>`).join('')}</fieldset><button class="b">FIRMAR</button> <span id="fs2" role="status"></span></form><div id="fl"></div></div></div></section>

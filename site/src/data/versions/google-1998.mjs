@@ -135,7 +135,7 @@ function trabajoMain(/** @type {import('../portfolio.types.d.ts').Portfolio} */ 
         <td class="thumb">${shotImg(c.media)}</td>
         <td class="rbody">
           ${c.link ? `<a class="rtitle" href="${esc(c.link.href)}" target="_blank" rel="noopener noreferrer">` : '<b class="rtitle" style="color:inherit;text-decoration:none">'}${esc(c.name)} &mdash; ${esc(c.meta)}${c.link ? '</a>' : '</b>'}
-          <div class="rurl">${c.link ? esc(c.link.href.replace(/^https?:\/\//, '').replace(/\/$/, '')) : 'www.ivansantander.com/trabajo/' + esc(c.slug)}</div>
+          <div class="rurl">${c.link ? esc(c.link.label.replace(/^https?:\/\//, '').replace(/\/$/, '')) : 'www.ivansantander.com/trabajo/' + esc(c.slug)}</div>
           <div class="rsnippet">${esc(c.description)}</div>
           <div class="rstack"><b>Hecho con:</b> ${esc(c.stack.join(', '))}</div>
         </td>

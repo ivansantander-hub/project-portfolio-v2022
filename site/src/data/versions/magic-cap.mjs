@@ -18,7 +18,7 @@
  * dedicada a General Magic.
  */
 
-import { esc, shotImg } from './_shared.mjs';
+import { esc, shotImg, projectUrl } from './_shared.mjs';
 
 const BASE = '/versions/magic-cap/';
 const url = (/** @type {string} */ path) => (path ? BASE + path + '/' : BASE);
@@ -78,7 +78,7 @@ function proyectosMain(/** @type {import('../portfolio.types.d.ts').Portfolio} *
   return `        <h1>${esc(p.copy.projectsTitle)}</h1>
         <p class="lead">${esc(p.copy.projectsIntro)}</p>
         <ul class="list">
-${p.projects.map(pr => `          <li>${esc(pr.title)} <span class="t">&mdash; ${esc(pr.note)}</span></li>`).join('\n')}
+${p.projects.map(pr => `          <li><a href="${projectUrl(pr)}">${esc(pr.title)}</a> <span class="t">&mdash; ${esc(pr.note)}</span></li>`).join('\n')}
         </ul>`;
 }
 
@@ -135,7 +135,7 @@ ${content}
         <p><b>Versi&oacute;n &laquo;Magic Cap&raquo;</b> (General Magic, 1994) &mdash; el sistema de los primeros comunicadores personales: un escritorio
         dibujado con objetos y una calle de servicios, skeuomorfismo a&ntilde;os antes del iPhone. La primera temporada de &laquo;Expediente Tech&raquo;
         del estudio est&aacute; dedicada a General Magic.</p>
-        <p>Todas las versiones: <a href="/versions/">/versions/</a> &middot; Sitio actual: <a href="/">ivansantander.com</a></p>
+        <p>Todas las versiones: <a href="/versions/">/versions/</a> &middot; Todo el portafolio: <a href="/">ivansantander.com</a></p>
       </div>
     </main>
   </div>`;

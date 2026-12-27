@@ -16,7 +16,7 @@
  * redondeada tipo Comic Sans (que nació precisamente para Bob).
  */
 
-import { esc, shotImg } from './_shared.mjs';
+import { esc, shotImg, projectUrl } from './_shared.mjs';
 
 const BASE = '/versions/microsoft-bob/';
 const url = (/** @type {string} */ path) => (path ? BASE + path + '/' : BASE);
@@ -76,7 +76,7 @@ function proyectosMain(/** @type {import('../portfolio.types.d.ts').Portfolio} *
   return `        <h1>${esc(p.copy.projectsTitle)}</h1>
         <p class="lead">${esc(p.copy.projectsIntro)}</p>
         <ul class="list">
-${p.projects.map(pr => `          <li>${esc(pr.title)} <span class="t">&mdash; ${esc(pr.note)}</span></li>`).join('\n')}
+${p.projects.map(pr => `          <li><a href="${projectUrl(pr)}">${esc(pr.title)}</a> <span class="t">&mdash; ${esc(pr.note)}</span></li>`).join('\n')}
         </ul>`;
 }
 
@@ -146,7 +146,7 @@ ${content}
         <div class="foot">
           <p><b>Versi&oacute;n &laquo;Microsoft Bob&raquo;</b> (1995) &mdash; la interfaz-casa m&aacute;s entra&ntilde;able (y fallida) de Microsoft: en vez de ventanas,
           objetos cotidianos que abr&iacute;an tareas, con asistentes como Rover el perro. La fuente Comic Sans naci&oacute; para Bob.</p>
-          <p>Todas las versiones: <a href="/versions/">/versions/</a> &middot; Sitio actual: <a href="/">ivansantander.com</a></p>
+          <p>Todas las versiones: <a href="/versions/">/versions/</a> &middot; Todo el portafolio: <a href="/">ivansantander.com</a></p>
         </div>
       </main>
     </div>

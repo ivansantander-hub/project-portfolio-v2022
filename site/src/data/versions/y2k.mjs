@@ -6,7 +6,7 @@
  * y una estela de destellos glitter tras el ratón. GENERADA desde
  * src/data/portfolio.mjs. */
 
-import { esc } from './_shared.mjs';
+import { esc, projectUrl } from './_shared.mjs';
 
 function shots(/** @type {import('../portfolio.types.d.ts').CaseMedia} */ m) {
   if (m.kind === 'phones') {
@@ -234,7 +234,7 @@ ${p.leadership.map(w => `        <li><b>${esc(w.title)}</b> ${esc(w.desc)}</li>`
   <section class="block" id="proyectos">
     <h2 class="h">${esc(p.copy.projectsTitle)}</h2>
     <ul class="projs">
-${p.projects.map(pr => `      <li><b>${esc(pr.title)}</b> <span class="t">&mdash; ${esc(pr.note)}</span></li>`).join('\n')}
+${p.projects.map(pr => `      <li><b><a href="${projectUrl(pr)}">${esc(pr.title)}</a></b> <span class="t">&mdash; ${esc(pr.note)}</span></li>`).join('\n')}
     </ul>
     <p class="gk" style="margin-top:18px">${esc(p.copy.hobbiesTitle)}</p>
     <div class="hobbies">
@@ -251,7 +251,7 @@ ${p.hobbies.map(h => `      <div class="hob"><div class="hk">${esc(h.title)}</di
   </section>
 
   <p class="foot">Versión «Revival Y2K» (~2022): el estilo del cambio de milenio que volvió —cromo metálico, texto plateado, superficies holográficas e iridiscentes, azul cíber translúcido y formas burbuja. La tarjeta superior se inclina y tornasola con el cursor, que deja una estela de destellos.<br>
-  Todas las versiones: <a href="/versions/">/versions/</a> &middot; Sitio actual: <a href="/">ivansantander.com</a></p>
+  Todas las versiones: <a href="/versions/">/versions/</a> &middot; Todo el portafolio: <a href="/">ivansantander.com</a></p>
 </div>
 ${SCRIPT}`;
   },

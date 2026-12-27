@@ -10,7 +10,7 @@
  * GENERADA desde src/data/portfolio.mjs.
  */
 
-import { esc } from './_shared.mjs';
+import { esc, projectUrl } from './_shared.mjs';
 
 function shotImg(/** @type {import('../portfolio.types.d.ts').CaseMedia} */ m) {
   if (m.kind === 'phones') {
@@ -48,7 +48,7 @@ export default {
       </div>
       <div class="soft pad"><h3>${esc(p.copy.stackTitle)}</h3><p class="chips">${p.stackGroups.flatMap(g => g.items).map(x => `<span class="chip">${esc(x)}</span>`).join('')}</p></div>
       <div class="soft pad"><h3>${esc(p.copy.hobbiesTitle)}</h3><ul>${p.hobbies.map(h => `<li><b>${esc(h.title)}</b> ${esc(h.desc)}</li>`).join('')}</ul></div>`;
-    const proyectos = `<div class="soft pad"><p class="lead">${esc(p.copy.projectsIntro)}</p><ul class="big">${p.projects.map(pr => `<li><b>${esc(pr.title)}</b> <span class="t">— ${esc(pr.note)}</span></li>`).join('')}</ul></div>`;
+    const proyectos = `<div class="soft pad"><p class="lead">${esc(p.copy.projectsIntro)}</p><ul class="big">${p.projects.map(pr => `<li><b><a href="${projectUrl(pr)}">${esc(pr.title)}</a></b> <span class="t">— ${esc(pr.note)}</span></li>`).join('')}</ul></div>`;
     const contacto = `<div class="soft pad center"><p class="lead">${esc(p.copy.contactBody)}</p>
       <p class="acts"><a class="nbtn" href="${esc(p.links.linkedin)}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       <a class="nbtn" href="${esc(p.links.github)}" target="_blank" rel="noopener noreferrer">GitHub</a></p>
@@ -72,7 +72,7 @@ ${panelsHtml}
     </main>
 
     <footer class="nfoot">Versión «Neumorfismo» / Soft UI (2019): las formas parecen extruidas del mismo fondo, con una sombra clara y otra oscura, bajo contraste y monocromo suave. Término popularizado por Michał Malewicz a finales de 2019.<br>
-    Todas las versiones: <a href="/versions/">/versions/</a> · Sitio actual: <a href="/">ivansantander.com</a></footer>
+    Todas las versiones: <a href="/versions/">/versions/</a> · Todo el portafolio: <a href="/">ivansantander.com</a></footer>
   </div>
 </div>
 

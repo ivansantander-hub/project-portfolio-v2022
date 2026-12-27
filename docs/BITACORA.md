@@ -453,3 +453,15 @@ vida los muestra como "Intereses" y sigue cabiendo en una página.
   relación con la marca». Hotmail no lleva campo de clave y una prueba lo exige en todas.
 - **Sin confirmar:** varias interfaces salen de memoria por falta de capturas (Fotolog, orkut,
   Metroflog, Megaupload, StarMedia, Ares, Nero, Skype). Lo dudoso está anotado en cada archivo o nota.
+
+## 2026-12-27 — Nada saca de una versión
+
+- **Los casos completos se abren dentro de cada versión.** Antes 90 de 119 enviaban a `/trabajo/<slug>/` y otras 26 listaban los
+  proyectos sin poder abrirlos. Ahora `_lector.mjs` muestra el texto entero en la pantalla de cada una, con su letra y sus colores.
+- **Los proyectos salen de `content/work/*.es.md`** (`src/data/work.mjs`). Se borró la lista escrita a mano: tenía 13 de los 20.
+  También se quitaron los mapas de imágenes por slug y las posiciones fijas. Dos textos citaban un proyecto por su posición
+  (la cifra de vistas en el periódico y la trivia del teletexto) y ahora lo buscan por su nombre.
+- **Las direcciones de fuera se muestran y se copian, pero no se abren.** Vale también para LinkedIn y GitHub.
+- Pruebas nuevas: cada versión trae todos los proyectos, abre un caso entero y vuelve; y ningún enlace sale. Un recorrido de clics
+  al azar encontró lo que las pruebas no veían: Twitter y la web de 1991 mostraban `#sitio=…` como texto.
+- Pendiente: elegir la versión de entrada y añadir «siguiente versión».

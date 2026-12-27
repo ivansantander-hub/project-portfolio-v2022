@@ -23,7 +23,7 @@
  * xterm; Helvetica dura para las barras de título Motif (no libre → fallback).
  */
 
-import { esc, shotImg } from './_shared.mjs';
+import { esc, shotImg, projectUrl } from './_shared.mjs';
 
 const BASE = '/versions/linux-x11/';
 const url = (/** @type {string} */ path) => (path ? BASE + path + '/' : BASE);
@@ -132,7 +132,7 @@ function proyectosMain(/** @type {import('../portfolio.types.d.ts').Portfolio} *
   return `        <h1>${esc(p.copy.projectsTitle)}</h1>
         <p class="lead">${esc(p.copy.projectsIntro)}</p>
         <ul class="list">
-${p.projects.map(pr => `          <li>${esc(pr.title)} <span class="t">&mdash; ${esc(pr.note)}</span></li>`).join('\n')}
+${p.projects.map(pr => `          <li><a href="${projectUrl(pr)}">${esc(pr.title)}</a> <span class="t">&mdash; ${esc(pr.note)}</span></li>`).join('\n')}
         </ul>`;
 }
 
@@ -179,7 +179,7 @@ function chrome(
           (<b>Slackware</b> 1993, <b>Debian</b> 1993) con <b>X11</b> y el gestor de ventanas <b>FVWM</b> en modo Motif: root window con
           la trama gris de X, ventanas con marco grueso biselado cuadrado, una <b>xterm</b> de inicio y el <b>root menu</b> que aparece
           al pulsar el escritorio. Arrastra la ventana por su barra de t&iacute;tulo.</p>
-          <p>Todas las versiones: <a href="/versions/">/versions/</a> &middot; Sitio actual: <a href="/">ivansantander.com</a></p>
+          <p>Todas las versiones: <a href="/versions/">/versions/</a> &middot; Todo el portafolio: <a href="/">ivansantander.com</a></p>
         </div>`;
   return STYLE +
 `<div class="root" id="root">

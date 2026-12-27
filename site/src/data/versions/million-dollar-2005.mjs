@@ -28,7 +28,7 @@ function pack(/** @type {Portfolio} */ p) {
   const put = (/** @type {Ad} */ a, x = -1, y = -1) => { for (let n = 0; n < 900; n++) { const X = x >= 0 && !n ? x : Math.floor(R() * (101 - a.w)), Y = x >= 0 && !n ? y : Math.floor(R() * (101 - a.H)); if (!ok(X, Y, a)) continue; for (let j = 0; j < a.H; j++) for (let i = 0; i < a.w; i++) G[(Y + j) * 100 + X + i] = 1; out.push({ ...a, x: X, y: Y }); return; } };
   /** @type {Ad[]} */ const out = [];
   const c = (/** @type {number} */ i) => COL[i % COL.length];
-  put({ t: p.profile.name, d: `${p.profile.lead} ${p.profile.roleFull}. ${p.profile.location}.`, h: '/', w: 30, H: 9, k: 'txt', c: ['#c00', '#ff0'], s: p.profile.nameNoAccent.toUpperCase(), g: 'Quién es' }, 34, 40);
+  put({ t: p.profile.name, d: `${p.profile.lead} ${p.profile.roleFull}. ${p.profile.location}.`, h: '#todo', w: 30, H: 9, k: 'txt', c: ['#c00', '#ff0'], s: p.profile.nameNoAccent.toUpperCase(), g: 'Quién es' }, 34, 40);
   const at = [[4, 5], [70, 6], [6, 66], [66, 46], [36, 62]], phones = (/** @type {any} */ x) => x.media.kind === 'phones';
   p.cases.forEach((x, i) => { const w = phones(x) ? 24 : 21, H = phones(x) ? 17 : 14; put({ t: x.name, d: `${x.meta}. ${x.description} Hecho con ${x.stack.join(', ')}.`, h: x.link ? x.link.href : u('lista') + '#casos', w, H, k: phones(x) ? 'tel' : 'img', img: x.media.images.map(m => m.src).join('|'), s: x.name, c: c(i), g: p.copy.casesTitle }, at[i][0], at[i][1]); });
   p.projects.forEach((x, i) => put({ t: x.short, d: `${x.title}. ${x.note}.`, h: projectUrl(x), w: Math.max(10, Math.min(20, Math.ceil(x.short.length * 1.5) + 2)), H: 4 + i % 3, k: 'txt', c: c(i * 3 + 1), s: x.short.toUpperCase(), g: p.copy.projectsTitle }));

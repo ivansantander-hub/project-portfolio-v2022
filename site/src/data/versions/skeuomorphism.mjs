@@ -9,7 +9,7 @@
  * muestran `case.media`. GENERADA desde src/data/portfolio.mjs — no editar a mano.
  */
 
-import { esc } from './_shared.mjs';
+import { esc, projectUrl } from './_shared.mjs';
 
 const NUM_ES = ['Cero', 'Una', 'Dos', 'Tres', 'Cuatro', 'Cinco', 'Seis', 'Siete', 'Ocho', 'Nueve'];
 const numEs = (/** @type {number} */ n) => NUM_ES[n] ?? String(n);
@@ -140,7 +140,7 @@ function proyectosMain(/** @type {import('../portfolio.types.d.ts').Portfolio} *
       <p>${esc(p.copy.projectsIntro)}</p>
     </div>
     <div class="projects">
-${p.projects.map(pr => `      <div class="tag"><div class="tt">${esc(pr.title)}</div><div class="rr">${esc(pr.note)}</div></div>`).join('\n')}
+${p.projects.map(pr => `      <div class="tag"><div class="tt"><a href="${projectUrl(pr)}">${esc(pr.title)}</a></div><div class="rr">${esc(pr.note)}</div></div>`).join('\n')}
     </div>
   </section>`;
 }
@@ -177,7 +177,7 @@ ${nav}
 ${content}
 
   <footer>
-    Versión esqueumórfica (iOS 6) del portafolio · un sitio multipágina, como en 2007 · <a href="${esc(p.links.versions)}">ver todas las versiones</a> · <a href="${esc(p.links.site)}">sitio actual</a>
+    Versión esqueumórfica (iOS 6) del portafolio · un sitio multipágina, como en 2007 · <a href="${esc(p.links.versions)}">ver todas las versiones</a> · <a href="${esc(p.links.site)}">todo el portafolio</a>
   </footer>
 
 </div>`;

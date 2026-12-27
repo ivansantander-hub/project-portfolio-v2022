@@ -13,7 +13,7 @@
  * (2009); la UI usaba Segoe UI (la Frutiger nunca se usó en una UI mayor).
  */
 
-import { esc, shotImg } from './_shared.mjs';
+import { esc, shotImg, projectUrl } from './_shared.mjs';
 
 const BASE = '/versions/frutiger-aero/';
 const url = (/** @type {string} */ path) => (path ? BASE + path + '/' : BASE);
@@ -99,7 +99,7 @@ ${p.hobbies.map(h => `        <div class="glass card"><b>${esc(h.title)}</b><spa
 function proyectosMain(/** @type {import('../portfolio.types.d.ts').Portfolio} */ p) {
   return `      <div class="glass titlecard"><h1>${esc(p.copy.projectsTitle)}</h1><p class="lead">${esc(p.copy.projectsIntro)}</p></div>
       <div class="glass block"><ul class="plist">
-${p.projects.map(pr => `        <li><b>${esc(pr.title)}</b> <span class="t">&mdash; ${esc(pr.note)}</span></li>`).join('\n')}
+${p.projects.map(pr => `        <li><b><a href="${projectUrl(pr)}">${esc(pr.title)}</a></b> <span class="t">&mdash; ${esc(pr.note)}</span></li>`).join('\n')}
       </ul></div>`;
 }
 
@@ -137,7 +137,7 @@ ${content}
     <p><b>Versi&oacute;n &laquo;Frutiger Aero&raquo;.</b> El look glassy y naturalista de la era de Windows Vista (2006) y 7
     (2009): vidrio translúcido, brillos, cielos azules que bajan a hierba verde, bokeh y colores vibrantes. El nombre une
     la tipograf&iacute;a Frutiger y el lenguaje Windows Aero. Un sitio multip&aacute;gina, como entonces.</p>
-    <p>Todas las versiones: <a href="/versions/">/versions/</a> &middot; Sitio actual: <a href="/">ivansantander.com</a></p>
+    <p>Todas las versiones: <a href="/versions/">/versions/</a> &middot; Todo el portafolio: <a href="/">ivansantander.com</a></p>
   </footer>
 </div>`;
 }

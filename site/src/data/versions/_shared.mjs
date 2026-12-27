@@ -13,5 +13,11 @@ export function shotImg(/** @type {import('../portfolio.types.d.ts').CaseMedia} 
     : img(m.images[0], 'shot');
 }
 
-/** Destino de un caso o proyecto dentro del sitio principal. */
-export const projectUrl = (/** @type {{slug:string}} */ pr) => `/trabajo/${pr.slug}/`;
+/** Un caso, abierto dentro de la propia versión (lo atiende `_lector.mjs`). */
+export const projectUrl = (/** @type {{slug:string}} */ pr) => `#caso-${pr.slug}`;
+
+/** Una dirección de fuera: la versión la muestra y deja copiarla, pero no sale. */
+export const siteUrl = (/** @type {string} */ url) => (url[0] === '#' ? url : `#sitio=${encodeURIComponent(url)}`);
+
+/** La dirección tal cual, para las versiones que la escriben como texto. */
+export const plainUrl = (/** @type {string} */ href) => decodeURIComponent(href.replace('#sitio=', ''));

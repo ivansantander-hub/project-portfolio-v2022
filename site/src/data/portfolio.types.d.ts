@@ -67,13 +67,29 @@ export interface StackGroup {
 }
 
 export interface Project {
-  /** Caso en el sitio principal: `/trabajo/<slug>/`. */
   slug: string;
-  /** Nombre corto, para iconos de archivo y pestañas. */
   short: string;
   title: string;
   note: string;
+  headline: string;
+  domain: string;
+  period: string;
+  order: number;
+  summary: { k: string; v: string }[];
+  metrics: Stat[];
+  points: string[];
+  stack: string[];
+  tags: string[];
+  links: Link[];
+  video: { src: string; poster: string; alt: string } | null;
+  /** La primera es la principal. Todas existen en `public/`. */
+  images: (MediaImage & { caption: string })[];
+  /** Texto completo, en Markdown. */
+  body: string;
 }
+
+/** Un caso de `src/content/work/`. */
+export type Work = Project;
 
 export interface Profile {
   name: string;
