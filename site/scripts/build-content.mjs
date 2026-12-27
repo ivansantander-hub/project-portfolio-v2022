@@ -846,12 +846,6 @@ for (const r of versionRenderers) {
     .replace('<!--VERSIONS_FILTERS-->', renderFilters)
     .replace(/<!--VERSIONS_TOTAL-->/g, String(versions.length));
   writeFileSync(landingPath, landing + FULLSCREEN, 'utf8');
-  /* El juego: sus proyectos salen de la misma fuente que las versiones. */
-  const gamePath = join(buildPagesDir, 'juego.html');
-  const datos = portfolio.projects.map(p => ({ slug: p.slug, short: p.short, title: p.title, img: p.images[0].src }));
-  writeFileSync(gamePath, readFileSync(gamePath, 'utf8')
-    .replace('<!--JUEGO_DATOS-->', () => JSON.stringify(datos).replace(/</g, '\\u003c'))
-    .replace('<!--JUEGO_TOTAL-->', String(datos.length)) + FULLSCREEN, 'utf8');
   console.log(`[versions] portada /versions/ generada desde el catálogo (${versions.length} versiones).`);
 }
 
