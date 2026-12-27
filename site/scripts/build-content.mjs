@@ -846,6 +846,9 @@ for (const r of versionRenderers) {
     .replace('<!--VERSIONS_FILTERS-->', renderFilters)
     .replace(/<!--VERSIONS_TOTAL-->/g, String(versions.length));
   writeFileSync(landingPath, landing + FULLSCREEN, 'utf8');
+  /* Prototipo del juego propio. No está enlazado en ninguna parte. */
+  const tallerPath = join(buildPagesDir, 'taller.html');
+  writeFileSync(tallerPath, readFileSync(tallerPath, 'utf8').replace('<!--TALLER_IMG-->', portfolio.projects.find(p => p.slug === 'mark-1')?.images[0].src || '') + FULLSCREEN, 'utf8');
   console.log(`[versions] portada /versions/ generada desde el catálogo (${versions.length} versiones).`);
 }
 

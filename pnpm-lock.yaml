@@ -36,12 +36,12 @@ importers:
       '@fontsource/be-vietnam-pro':
         specifier: ^5.2.8
         version: 5.2.8
-      '@fontsource/bungee':
-        specifier: ^6.0.1
-        version: 6.0.1
       '@fontsource/instrument-serif':
         specifier: ^5.3.0
         version: 5.3.0
+      '@fontsource/patrick-hand':
+        specifier: ^6.0.1
+        version: 6.0.1
       '@fontsource/vt323':
         specifier: ^5.2.7
         version: 5.2.7
@@ -91,11 +91,11 @@ packages:
   '@fontsource/be-vietnam-pro@5.2.8':
     resolution: {integrity: sha512-lqTtfpkAy0GdFH0fqwR0sW4VP+3CNGaQV6SpW2TSZaNmixZMlou+2dp5ErGidrS1MPiDDPfPbfW2i358PVFLZA==}
 
-  '@fontsource/bungee@6.0.1':
-    resolution: {integrity: sha512-zjZJaYovW8vx+uT7Xh+dJtTh4bpoldOFKQsvsTFJGnY6TWZ5BV9F2U0VHCll1HtoJxtIcExFft/kLFUucKd5uA==}
-
   '@fontsource/instrument-serif@5.3.0':
     resolution: {integrity: sha512-mDiaIg0u67sYV59fie92Wz4sM8UiVlbL7fLxnFPCKkX15DMASEnQTREbaP5S5/3DCcsoAOcQ0sV9E4AeY4QqYQ==}
+
+  '@fontsource/patrick-hand@6.0.1':
+    resolution: {integrity: sha512-fX4Jl/nSFeBYMEGUEw0uHLJVhXHcmM9LQvxda+6fWgYocOfjuoVIgQuHdp0u2ZWwQhB/3wNOiMEcxwZvaSnXoA==}
 
   '@fontsource/vt323@5.2.7':
     resolution: {integrity: sha512-8JTMM23vMhQxin9Cn/ijty8cNwXW4INrln0VAJ2227Rz0CVfkzM3qr3l/CqudZJ6BXCnbCGUTdf2ym3cTNex8A==}
@@ -781,9 +781,9 @@ snapshots:
 
   '@fontsource/be-vietnam-pro@5.2.8': {}
 
-  '@fontsource/bungee@6.0.1': {}
-
   '@fontsource/instrument-serif@5.3.0': {}
+
+  '@fontsource/patrick-hand@6.0.1': {}
 
   '@fontsource/vt323@5.2.7': {}
 
