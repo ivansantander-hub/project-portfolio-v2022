@@ -13,15 +13,18 @@ test('la pista trae todos los proyectos, deja por dónde pasar y se puede termin
   for (const n of [5, proyectos, 40]) {
     const p = P.crearPista(Array(n).fill({}));
     expect(p.cosas.filter(c => c.tipo === 'ficha')).toHaveLength(n);
+    const cerrado = [];
     // En cada punto de la vía queda un hueco de al menos un carrito y medio entre lo que choca.
     for (let s = 60; s < p.meta; s += 2) {
       const A = p.ancho(s) - 0.55, B = p.cosas.filter(c => P.CHOCA.has(c.tipo) && Math.abs(c.s - s) < c.ms + 1);
       let cabe = false;
       for (let x = -A; x <= A && !cabe; x += 0.1) cabe = B.every(c => Math.abs(c.x - x) > c.mx + 0.65);
-      expect(cabe, `sin paso en ${s} m con ${n} proyectos`).toBe(true);
+      if (!cabe) cerrado.push(s);
     }
-    const c = P.crearCarro(); let t = 0;
-    while (c.s < p.meta && t < 400) { P.rueda(c, { timon: P.tope(-c.x * 0.6 + p.curva(c.s) * 40, -1, 1), derrapa: false }, 1 / 60, p); t += 1 / 60; expect(Math.abs(c.x)).toBeLessThan(p.ancho(c.s)); }
+    expect(cerrado, `metros sin paso con ${n} proyectos`).toEqual([]);
+    const c = P.crearCarro(); let t = 0, fuera = 0;
+    while (c.s < p.meta && t < 400) { P.rueda(c, { timon: P.tope(-c.x * 0.6 + p.curva(c.s) * 40, -1, 1), derrapa: false }, 1 / 60, p); t += 1 / 60; if (Math.abs(c.x) >= p.ancho(c.s)) fuera++; }
+    expect(fuera).toBe(0);
     expect(t).toBeLessThan(330);
   }
 });
