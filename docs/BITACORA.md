@@ -474,3 +474,17 @@ vida los muestra como "Intereses" y sigue cabiendo en una página.
 - **Los proyectos son lo que se recoge**, salen de `portfolio.projects` y al final se leen ahí mismo, también sin jugar.
 - Error encontrado al probarlo con pilotos automáticos: el tráfico desordenaba la lista de la vía y desde la mitad no se podía
   recoger ni chocar con nada. Ahora se ordena en cada paso.
+
+## 2026-12-27 — Rodillos sale, entra Carritos
+
+- Iván jugó Rodillos y fue una mala experiencia: era «avanzar y esquivar», los proyectos estaban pegados encima y solo lo habían
+  probado bots. Se borró el código; queda en el historial de git.
+- `/juego/` muestra Carritos, de su repositorio `sketch-arcade`, mientras se decide el juego propio del portafolio.
+- Regla para el siguiente: primero un solo cuarto jugable, y sigue solo si a una persona le dan ganas de más.
+
+## 2026-12-27 — Prototipo: El taller
+
+- `/taller/` es el primer cuarto de un juego de acertijos. **Cambiar de técnica cambia las reglas:** en Píxel desaparece la
+  profundidad, en el Plano existe lo que falta por construir y el cartón se atraviesa. Se puede cambiar en pleno salto.
+- El dibujo viene de `sketch-arcade`; las reglas (`cuarto.js`) no usan gráficos y se prueban en Node.
+- No está enlazado. Sigue solo si a Iván le dan ganas de otro cuarto.
