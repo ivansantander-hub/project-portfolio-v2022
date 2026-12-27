@@ -151,6 +151,11 @@ Pages are `noindex`; `audit-semantics.mjs` skips the SEO-only checks for them bu
 - `_fullscreen.mjs`: the full-screen button the build appends to the landing, every version and the game. Move it per
   version with `--fsr` / `--fsb` on `body`.
 
+- `/juego/` (`src/pages/juego.html` + `public/js/juego/`): "Rodillos", a 3D downhill race that collects the projects. `pista.js` is
+  the rules (track, obstacles, physics; no Three.js, tested in Node), `mundo.js` the scenery, `carros.js` the models, `sonido.js` the
+  synthesised audio, `juego.js` the match. The track length follows `portfolio.projects`. Three.js is vendored and only loaded here.
+  Anything that moves must keep `cosas` sorted by `s`: searches stop by distance. `window.RODILLOS.solo(seconds)` plays without waiting.
+
 After changing how a version looks: `pnpm build && pnpm --filter portfolio-site run thumbs -- <slug>` and commit the
 `.jpg` (Railway has no browser). `tests/versions.spec.js` covers every catalog entry on desktop and mobile automatically.
 If Playwright's browser isn't installed, set `CHROMIUM_PATH` to an existing Chromium for both.

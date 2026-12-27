@@ -310,6 +310,16 @@
       "source": "/versions/connectu-2003/contacto/",
       "destination": "/versions/connectu-2004/contacto/",
       "type": 301
+    },
+    {
+      "source": "/videogames",
+      "destination": "/juego/",
+      "type": 301
+    },
+    {
+      "source": "/videogames/",
+      "destination": "/juego/",
+      "type": 301
     }
   ]
 }

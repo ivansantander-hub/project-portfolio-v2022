@@ -81,6 +81,10 @@ copyFile(
   join(vendor, 'model-viewer.min.js'),
 );
 
+/* Three.js: solo lo carga /juego/. El módulo pide su núcleo por ruta relativa. */
+ensureDir(join(vendor, 'three'));
+for (const f of ['three.module.min.js', 'three.core.min.js']) copyFile(join(nm, 'three', 'build', f), join(vendor, 'three', f));
+
 // ─── @fontsource: woff2 files → dist/fonts/ ──────────────────────────────────
 const fontsOut = join(dist, 'fonts');
 ensureDir(fontsOut);
@@ -94,6 +98,8 @@ for (const w of bvpWeights) {
   const name = `be-vietnam-pro-latin-${w}-normal.woff2`;
   copyFile(join(bvpFiles, name), join(fontsOut, name));
 }
+
+copyFile(join(nm, '@fontsource', 'bungee', 'files', 'bungee-latin-400-normal.woff2'), join(fontsOut, 'bungee-latin-400-normal.woff2'));
 
 /** VT323 – only 400 */
 copyFile(

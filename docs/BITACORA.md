@@ -465,3 +465,12 @@ vida los muestra como "Intereses" y sigue cabiendo en una página.
 - Pruebas nuevas: cada versión trae todos los proyectos, abre un caso entero y vuelve; y ningún enlace sale. Un recorrido de clics
   al azar encontró lo que las pruebas no veían: Twitter y la web de 1991 mostraban `#sitio=…` como texto.
 - Pendiente: elegir la versión de entrada y añadir «siguiente versión».
+
+## 2026-12-27 — Juego nuevo: Rodillos
+
+- **Se eliminó `/videogames/`** (un plataformas para entrar a las versiones). La dirección vieja redirige a `/juego/`.
+- **Rodillos** es una carrera en 3D desde Santa Elena hasta el río en carrito de rodillos, una tradición de Medellín. Cinco rivales
+  (La Reunión, Viernes 5 p. m., El Excel, Don Legado y El Bug), derrape con turbo, rampas, trompos y récord con fantasma.
+- **Los proyectos son lo que se recoge**, salen de `portfolio.projects` y al final se leen ahí mismo, también sin jugar.
+- Error encontrado al probarlo con pilotos automáticos: el tráfico desordenaba la lista de la vía y desde la mitad no se podía
+  recoger ni chocar con nada. Ahora se ordena en cada paso.
