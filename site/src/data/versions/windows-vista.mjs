@@ -2,7 +2,8 @@
 /**
  * «Windows Vista» (30 de enero de 2007). Lo que la gente recuerda: la barra
  * lateral con gadgets, el Centro de bienvenida, Flip 3D, el Control de cuentas
- * que preguntaba por todo… y el «(No responde)».
+ * que preguntaba por todo… y los fallos, en escalera: cada cuelgue trae algo peor
+ * (informe de errores, adiós a Aero, pantallazo azul). Todos breves y con salida.
  */
 import { makeDesktop, esc, icon, files, view, winBar, stdMenu, menu } from './_desktop.mjs';
 import { CSS_AERO, ORB, explorer, go, aeroStart, file, linkIcon } from './_aero.mjs';
@@ -24,6 +25,12 @@ body{--bot:32px;--glass:linear-gradient(#cfe3f3aa,#6f95b4aa 30px,#7ea3c0a0);--tt
 #uac{position:fixed;inset:0;z-index:2500;background:#000b;display:grid;place-items:center;padding:14px}#uac>div{width:min(430px,100%);background:#f4f7fa;border:1px solid #000;box-shadow:0 0 20px #000}#uac h2{font:600 14px "Segoe UI",sans-serif;padding:12px 16px;color:#fff;background:linear-gradient(90deg,#0d5c69,#2f9aa2)}#uac p{padding:12px 16px}#uac nav{display:flex;gap:10px;justify-content:flex-end;padding:12px 16px;border-top:1px solid #d5dde5}#uac button{padding:5px 18px;border:1px solid #707070;border-radius:3px;background:linear-gradient(#f2f2f2,#ddd)}
 .hang>.bd,.hang>.menu,.hang>.nv,.hang>.mb{filter:brightness(1.05) contrast(.7);opacity:.75;cursor:wait}.hang *{cursor:wait}
 .f3d #desk{perspective:1500px;overflow:visible}.f3d .w:not([hidden]){transition:transform .4s;cursor:pointer}.f3d .w *{pointer-events:none}.f3d .bar,.f3d .gd{opacity:.4}
+#desk>.trail{position:absolute;pointer-events:none;overflow:hidden;opacity:1}
+.we{padding:18px 20px;display:grid;gap:12px}.we h3{font:400 17px "Segoe UI",sans-serif;color:#1e3287}.we nav{display:flex;justify-content:flex-end;gap:8px}.we button,#aero button{padding:5px 16px;border:1px solid #707070;border-radius:3px;background:linear-gradient(#f2f2f2,#ddd)}
+.pb{height:16px;border:1px solid #8a8a8a;border-radius:3px;background:#e6e6e6;overflow:hidden}.pb b{display:block;height:100%;width:0;background:linear-gradient(#d3f5cf,#5fd457 45%,#1fb514 50%,#4fd844)}
+#aero{position:fixed;right:14px;bottom:104px;z-index:1100;width:min(310px,90vw);background:#ffffe1;color:#111;border:1px solid #555;border-radius:7px;padding:11px 13px;box-shadow:2px 2px 6px #0007}#aero button{margin-top:9px}
+.noaero .w{background:#d7e4f2!important;backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:6px 6px 0 0;box-shadow:none;border-color:#4c5b6d}.noaero .w.act{background:#b4cde6!important}.noaero .bar,.noaero #start{background:#1f2a33;backdrop-filter:none;-webkit-backdrop-filter:none}
+#bsod,#boot{position:fixed;inset:0;z-index:3500;border:0;width:100%;cursor:none}#bsod:focus{outline:0}#bsod{background:#0000aa;color:#fff;text-align:left;font:700 clamp(12px,1.500vw,17px)/1.45 "Lucida Console","Courier New",monospace;padding:4vh 5vw;overflow:auto;cursor:pointer}#bsod span{display:block;margin-bottom:1.2em;max-width:80ch}#boot{background:#000;display:grid;place-items:center}#boot i{width:180px;height:14px;border:1px solid #777;border-radius:3px;background:linear-gradient(90deg,transparent,#6fd36a,transparent) 0/60px 100% no-repeat;animation:vb 1.1s linear infinite}@keyframes vb{from{background-position:-60px}to{background-position:180px}}
 @media (max-width:720px){.gd{display:none}.ql{display:none}.task{flex:0 1 38px}.task span{display:none}.wc{grid-template-columns:1fr}}
 `,
   bar: w => winBar(w),
@@ -37,24 +44,46 @@ body{--bot:32px;--glass:linear-gradient(#cfe3f3aa,#6f95b4aa 30px,#7ea3c0a0);--tt
       X('proyectos', 'Proyectos', files(d, 'proyectos', 'visor'), `${p.projects.length} elementos`, [150, 50, 740, 500]),
       X('sobre', 'Sobre mí', files(d, 'sobre', 'visor'), '7 elementos', [130, 40, 690, 440]),
       { id: 'visor', title: 'Léeme - Windows Internet Explorer', tp: '{} - Windows Internet Explorer', icon: 'web', doc: 'leeme', menu: `<div class="nv"><button type="button" class="rd" data-do="prev" aria-label="Atrás">&#8592;</button><button type="button" class="rd" data-do="next" aria-label="Adelante">&#8594;</button><div class="bc">${icon('web')}<input readonly data-addr aria-label="Dirección" value="http://www.ivansantander.com/"></div></div>${stdMenu()}`, body: view(d, 'leeme'), status: '<span>Listo</span><span>Internet | Modo protegido: activado</span>', box: [380, 80, 650, 540] },
+      { id: 'wer', title: 'Microsoft Windows', icon: 'info', cls: 'fix', box: [390, 190, 440, 200], body: '<div class="we"><h3 data-wt>Windows está buscando una solución al problema...</h3><div class="pb"><b></b></div><nav><button type="button" data-do="close">Cancelar</button></nav></div>' },
+      { id: 'copia', title: 'Copiando 13 elementos', icon: 'folder', cls: 'fix', box: [360, 170, 460, 240], body: `<div class="we"><h3 data-ct>Calculando tiempo restante...</h3><p>De <b>Portafolio</b> a <b>Memoria USB (E:)</b><br><span data-cf></span></p><div class="pb"><b></b></div><nav><button type="button" data-do="nocopy">Cancelar</button></nav></div>` },
       { id: 'contacto', title: 'Windows Mail', icon: 'mail', path: 'contacto', menu: TOOLS, body: view(d, 'contacto'), box: [260, 90, 540, 360] },
     ];
   },
-  desk: (p) => `<div class="dk">${file({ open: 'pc', label: 'Centro de bienvenida', icon: 'info' })}${file({ open: 'trabajo', label: 'Trabajo', icon: 'folder' })}${file({ open: 'proyectos', label: 'Proyectos', icon: 'folder' })}${file({ open: 'sobre', label: 'Sobre mí', icon: 'folder' })}${file({ open: 'contacto', label: 'Windows Mail', icon: 'mail' })}${linkIcon('/versions/', 'Otras versiones', 'net')}</div>
+  desk: (p) => `<div class="dk">${file({ open: 'pc', label: 'Centro de bienvenida', icon: 'info' })}${file({ open: 'trabajo', label: 'Trabajo', icon: 'folder' })}${file({ open: 'proyectos', label: 'Proyectos', icon: 'folder' })}${file({ open: 'sobre', label: 'Sobre mí', icon: 'folder' })}${file({ open: 'contacto', label: 'Windows Mail', icon: 'mail' })}${file({ open: 'copia', label: 'Copiar a memoria USB', icon: 'floppy' })}${linkIcon('/versions/', 'Otras versiones', 'net')}</div>
 <aside class="gd" aria-label="Windows Sidebar"><svg class="ck" viewBox="0 0 100 100" role="img" aria-label="Reloj"><circle cx="50" cy="50" r="47" fill="#222" stroke="#ddd" stroke-width="3"/><circle cx="50" cy="50" r="41" fill="#f7f7f4"/>${Array.from({ length: 12 }, (_, i) => `<path d="M50 12v${i % 3 ? 4 : 8}" stroke="#333" stroke-width="2" transform="rotate(${i * 30} 50 50)"/>`).join('')}<path data-h d="M50 54V27" stroke="#111" stroke-width="4"/><path data-m d="M50 56V17" stroke="#111" stroke-width="2.500"/><path data-s d="M50 60V15" stroke="#c22" stroke-width="1"/><circle cx="50" cy="50" r="3"/></svg>
 <button type="button" class="sld" data-open="visor" data-doc="caso-${p.cases[0].slug}"><img src="${esc(p.cases[0].media.images[0].src)}" alt=""><span>${esc(p.cases[0].name)}</span></button><div class="nt">${esc(p.numbers[2].value)} ${esc(p.numbers[2].label)}</div></aside>`,
   shell: (p) => aeroStart(p, go('visor', 'web', 'Internet<small>Internet Explorer</small>', 'leeme') + go('contacto', 'mail', 'Correo<small>Windows Mail</small>') + '<hr>' + go('pc', 'info', 'Centro de bienvenida') + go('trabajo', 'folder', 'Trabajo') + go('proyectos', 'folder', 'Proyectos') + go('sobre', 'folder', 'Sobre mí'),
     `<a href="${esc(p.links.linkedin)}" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="${esc(p.links.github)}" target="_blank" rel="noopener noreferrer">GitHub</a><hr><button type="button" data-open="visor" data-doc="version">Ayuda</button><a href="/">Sitio actual</a><a href="/versions/">Apagar</a>`) +
     `<nav class="bar" aria-label="Barra de tareas"><button type="button" class="orb" data-pop="start" aria-label="Iniciar" aria-expanded="false">${ORB}</button><div class="ql"><button type="button" data-do="showdesk" aria-label="Mostrar escritorio">${icon('pc')}</button><button type="button" data-do="flip" aria-label="Cambiar de ventana (Flip 3D)">${icon('cards')}</button><button type="button" data-open="visor" data-doc="leeme" aria-label="Internet Explorer">${icon('web')}</button></div><div data-tasks></div><div class="tray"><span data-clock="h12"></span></div></nav>
 <div id="uac" hidden role="dialog" aria-modal="true" aria-labelledby="uact"><div><h2 id="uact">Windows necesita su permiso para continuar</h2><p>Si inició esta acción, continúe.</p><p><b>${esc(p.copy.contactHeading)}</b><br>${esc(p.profile.name)} · editor verificado</p><nav><button type="button" data-do="uacok">Continuar</button><button type="button" data-do="uacno">Cancelar</button></nav></div></div>
+<div id="aero" role="status" hidden><b>Se cambió la combinación de colores</b><br>Un programa no es compatible con Aero. Windows pasó a la combinación Windows Vista Basic.<br><button type="button" data-do="aero">Recuperar la transparencia</button></div>
+<button type="button" id="bsod" data-do="reboot" hidden><span>Se ha detectado un problema y Windows se ha apagado para evitar daños al equipo.</span><span>DEMASIADAS_VENTANAS_ABIERTAS</span><span>Si es la primera vez que ve esta pantalla, reinicie el equipo. Si ya la había visto, es que le gusta el portafolio: puede escribirme desde Contacto.</span><span>Información técnica:<br>*** STOP: 0x0000C0DE (0x00002019, 0x00000003, 0x002M0000, 0x00000003)</span><span>Volcando la memoria física en el disco: 100<br>Haga clic para reiniciar.</span></button>
+<div id="boot" hidden><i></i></div>
 <script type="application/json" id="sld">${JSON.stringify(p.cases.map(c => [c.slug, c.name, c.media.images[0].src]))}</script>`,
   script: `
 (function(){var C=window.OS,$=C.$,u=$('#uac'),ok=false,S=JSON.parse($('#sld').textContent),i=0,hung=false;
 /* Control de cuentas: Contacto pide permiso, una vez. */
 C.guard=function(id){if(id==='contacto'&&!ok){u.hidden=false;$('button',u).focus();return true}};
 C.on.uacok=function(){ok=true;u.hidden=true;C.open('contacto')};C.on.uacno=function(){u.hidden=true;C.toast('Acción cancelada. Puedes volver a intentarlo.')};
-/* «(No responde)»: la primera carpeta de proyectos se cuelga dos segundos. */
-C.hooks.open.push(function(w){if(w.id!=='w-proyectos'||hung)return;hung=true;var t=$('.tb h2',w),o=t.textContent;w.classList.add('hang');t.textContent=o+' (No responde)';setTimeout(function(){w.classList.remove('hang');t.textContent=o;C.focus(w)},2000)});
+/* Fallos en escalera: la carpeta Proyectos se cuelga la primera vez y, después, una de cada
+   cuatro ventanas. 1.º informe de errores, 2.º se apaga Aero, 3.º pantallazo azul. */
+var B=document.body,desk=$('#desk'),n=0,opens=0,H=null,drag=false,werT,copT,aeT;
+function hang(w,ms){if(H||w.hidden)return;hung=true;H=w;n++;var t=$('.tb h2',w),o=t.textContent;w.classList.add('hang');t.textContent=o+' (No responde)';
+(function end(){setTimeout(function(){if(drag)return end();w.classList.remove('hang');if(/ \\(No responde\\)$/.test(t.textContent))t.textContent=t.textContent.replace(/ \\(No responde\\)$/,'');C.$$('.trail').forEach(function(x){x.remove()});H=null;if(w.hidden){n--;return}after()},ms);ms=600})()}
+function after(){if(n===1)C.open('wer');else if(n===2){B.classList.add('noaero');$('#aero').hidden=false;clearTimeout(aeT);aeT=setTimeout(C.on.aero,14000)}else{$('#bsod').hidden=false;$('#bsod').focus()}}
+C.hooks.open.push(function(w){var id=w.id.slice(2);if(id==='wer'){wer(w);return}if(id==='copia'){copy(w);return}if(id==='contacto')return;opens++;if(id==='proyectos'&&!hung||hung&&opens%4===0)hang(w,2600)});
+/* Arrastrar una ventana colgada deja su rastro. */
+C.drag=function(w){if(w!==H)return;drag=true;var L=C.$$('.trail');if(L.length>45)L[0].remove();var c=w.cloneNode(true);c.removeAttribute('id');C.$$('[id]',c).forEach(function(x){x.removeAttribute('id')});C.$$('[data-view],.gp',c).forEach(function(x){x.textContent=''});c.className='w trail';c.inert=true;c.setAttribute('aria-hidden','true');c.style.zIndex=w.style.zIndex-1;desk.insertBefore(c,w)};
+C.drop=function(){drag=false};
+function wer(w){var t=$('[data-wt]',w),b=$('.pb b',w),k=$('nav button',w),v=0;t.textContent='Windows está buscando una solución al problema...';k.textContent='Cancelar';b.style.width=0;clearInterval(werT);werT=setInterval(function(){v+=4;b.style.width=v+'%';if(v>=100){clearInterval(werT);t.textContent='Windows no encontró ninguna solución.';k.textContent='Era de esperarse'}},110)}
+/* La copia de archivos y sus cálculos. */
+function copy(w){var t=$('[data-ct]',w),f=$('[data-cf]',w),b=$('.pb b',w),k=$('nav button',w),P=C.docs.filter(function(d){return d.d==='proyectos'}),v=0,T=['Calculando tiempo restante...','Quedan 14.283 días y 7 horas','Quedan 3 segundos','Quedan 3 segundos','Quedan 46 minutos','Calculando tiempo restante...','Quedan 2 años','Queda menos de 1 segundo','Queda menos de 1 segundo'];k.textContent='Cancelar';clearInterval(copT);
+function st(){t.textContent=T[Math.min(T.length-1,Math.floor(v/P.length*T.length))];f.textContent=P[Math.min(P.length-1,v)].n;b.style.width=Math.min(99,v/P.length*100)+'%'}st();
+copT=setInterval(function(){v++;if(v>P.length+3){clearInterval(copT);b.style.width='100%';t.textContent='Listo. Al final eran 11 segundos.';f.textContent=P.length+' proyectos copiados';k.textContent='Cerrar'}else st()},650)}
+C.on.nocopy=function(w,b){if(b.textContent==='Cerrar'||b.textContent==='Cancelando...'){C.close(w);return}clearInterval(copT);b.textContent='Cancelando...';$('[data-ct]',w).textContent='Cancelando... quedan 9 minutos';setTimeout(function(){if(b.textContent==='Cancelando...')C.close(w)},2200)};
+C.on.aero=function(){clearTimeout(aeT);B.classList.remove('noaero');$('#aero').hidden=true};
+C.on.reboot=function(){$('#bsod').hidden=true;var o=$('#boot');o.hidden=false;C.on.closeall();C.on.aero();n=0;opens=0;setTimeout(function(){o.hidden=true;C.open('pc');C.toast('Windows se recuperó de un cierre inesperado')},1900)};
+if(!$('#w-proyectos').hidden)setTimeout(function(){hang($('#w-proyectos'),2600)},500);
 /* Flip 3D */
 function flat(){document.body.classList.remove('f3d');C.wins.forEach(function(w){w.style.transform='';w.style.transition=''})}
 C.on.flip=function(){if(document.body.classList.contains('f3d'))return flat();var v=C.wins.filter(C.vis).sort(function(a,b){return b.style.zIndex-a.style.zIndex});if(v.length<2){C.toast('Abre dos o más ventanas para usar Flip 3D');return}document.body.classList.add('f3d');v.forEach(function(w,k){w.style.transform='translate3d('+(120-k*110)+'px,'+(60-k*45)+'px,'+(-k*170)+'px) rotateY(32deg)'})};
