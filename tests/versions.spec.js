@@ -98,8 +98,10 @@ for (const slug of DESKTOPS) {
       return out;
     });
     expect(bad).toEqual([]);
-    await page.evaluate(() => window['OS'].open('visor', 'trayectoria'));
-    await expect(page.locator('#w-visor')).toContainText('CogenTech');
+    // Chrome OS no tiene visor: cada documento es una pestaña del navegador.
+    if (slug === 'chromeos-2011') await page.goto(`/versions/${slug}/sobre/`).then(() => page.locator('.w.act [data-go="ivan/trayectoria"]').first().click());
+    else await page.evaluate(() => window['OS'].open('visor', 'trayectoria'));
+    await expect(page.locator(slug === 'chromeos-2011' ? '.w.act' : '#w-visor')).toContainText('CogenTech');
     expect(errors).toEqual([]);
   });
 
