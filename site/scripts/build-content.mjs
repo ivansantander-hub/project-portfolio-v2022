@@ -33,6 +33,7 @@ import { PALETTE, PALETTE_PICKER, PALETTES, LINK_V1 } from '../site.config.mjs';
 import { portfolio } from '../src/data/portfolio.mjs';
 import { versionRenderers, versions } from '../src/data/versions/index.mjs';
 import { renderCatalog } from '../src/data/versions/_landing.mjs';
+import { FULLSCREEN } from '../src/data/versions/_fullscreen.mjs';
 
 if (!PALETTES.includes(PALETTE)) {
   throw new Error(
@@ -816,7 +817,7 @@ for (const r of versionRenderers) {
     }
     mkdirSync(dirname(outPath), { recursive: true });
     const fm = ['---', 'layout: Blank', `title: ${pg.title}`, '---', ''].join('\n');
-    writeFileSync(outPath, fm + landmarks(pg.body, pg.title), 'utf8');
+    writeFileSync(outPath, fm + landmarks(pg.body, pg.title) + FULLSCREEN, 'utf8');
     versionsWritten.push(rel);
   }
 }
@@ -840,7 +841,9 @@ for (const r of versionRenderers) {
   landing = landing
     .replace('<!--VERSIONS_CATALOG-->', renderCatalog(versions))
     .replace(/<!--VERSIONS_TOTAL-->/g, String(versions.length));
-  writeFileSync(landingPath, landing, 'utf8');
+  writeFileSync(landingPath, landing + FULLSCREEN, 'utf8');
+  const gamePath = join(buildPagesDir, 'videogames.html');
+  if (existsSync(gamePath)) writeFileSync(gamePath, readFileSync(gamePath, 'utf8') + FULLSCREEN, 'utf8');
   console.log(`[versions] portada /versions/ generada desde el catálogo (${versions.length} versiones).`);
 }
 

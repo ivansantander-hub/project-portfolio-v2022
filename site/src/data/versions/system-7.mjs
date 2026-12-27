@@ -12,6 +12,7 @@ export default makeDesktop({
   slug: 'system-7', name: 'Mac System 7', title: 'Mac System 7 (1991) — Iván Santander', palette: 'mono',
   about: `<p>System 7 salió el 13 de mayo de 1991. Trajo la multitarea siempre activa, los alias, la ayuda en globos y las carpetas con vista por lista. HyperCard, de 1987, venía con cada Mac: pilas de tarjetas enlazadas, varios años antes de la web.</p>`,
   css: `
+body{--fsr:116px;--fsb:12px}
 body{--top:21px;background:#b9b9b9 repeating-conic-gradient(#8c8c8c 0 25%,#c9c9c9 0 50%) 0/2px 2px;font:12px/1.4 Geneva,"Helvetica Neue",Verdana,sans-serif;color:#000;cursor:default}
 .w{background:#fff;border:1px solid #000;box-shadow:1px 1px #000}
 .tb,.top,.dr,.btn,.sb b{font-family:Chicago,ChicagoFLF,"Charcoal","Geneva",Verdana,sans-serif;font-weight:700}

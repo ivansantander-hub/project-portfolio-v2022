@@ -430,6 +430,7 @@ a{color:var(--blue)}
   .icoclock{margin-left:0}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+body{--fsr:34px}@media (max-width:720px){body{--fsb:120px}}
 </style>
 
 `;

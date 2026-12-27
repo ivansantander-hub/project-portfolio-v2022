@@ -12,6 +12,7 @@ export default makeDesktop({
   slug: 'nextstep', name: 'NeXTSTEP', title: 'NeXTSTEP (1989) — Iván Santander', palette: 'mono',
   about: `<p>NeXTSTEP 1.0 salió el 18 de septiembre de 1989, de la empresa que Steve Jobs fundó tras irse de Apple. Tenía Dock, menús verticales y un explorador por columnas que hoy sigue en el Finder. En una NeXT del CERN, Tim Berners-Lee escribió el primer navegador y el primer servidor web. En 1997 pasó a Apple y fue la base de Mac OS X.</p>`,
   css: `
+body{--fsr:80px;--fsb:14px}@media (max-width:720px){body{--fsr:12px;--fsb:64px}}
 body{--right:68px;background:#555 radial-gradient(#5e5e5e,#4a4a4a);font:12px/1.4 Helvetica,"Helvetica Neue",Arial,sans-serif;color:#000}
 .w,.mm,.tile,.btn{background:#aaa;border:1px solid #000;box-shadow:inset 1px 1px #fff,inset -1px -1px #555}
 .w{padding:1px}.tb{height:23px;background:#aaa;box-shadow:inset 1px 1px #fff,inset -1px -1px #555;border-bottom:1px solid #000;padding:0 4px}.act>.tb{background:#000;color:#fff;box-shadow:inset 1px 1px #777,inset -1px -1px #333}.tb h2{text-align:center;font-weight:700;font-size:13px}.tb button{width:16px;height:16px;border:1px solid #000;background:#aaa;box-shadow:inset 1px 1px #fff,inset -1px -1px #555;position:relative;padding:0}.c-min::before{content:"";position:absolute;inset:4px;border:1px solid #000;border-top-width:3px}.c-close::before,.c-close::after{content:"";position:absolute;left:2px;top:6px;width:10px;border-top:2px solid #000;transform:rotate(45deg)}.c-close::after{transform:rotate(-45deg)}
