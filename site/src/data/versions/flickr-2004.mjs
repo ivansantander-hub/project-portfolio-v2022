@@ -13,21 +13,16 @@ const BASE = '/versions/flickr-2004/';
 const J = (/** @type {unknown} */ x) => JSON.stringify(x).replace(/</g, '\\u003c');
 const u = (/** @type {string} */ s) => (s ? `${BASE}${s}/` : BASE);
 
-/** Archivo, proporción y etiquetas de cada foto de proyecto. @type {Record<string,[string,number,string[]]>} */
-const PR = {
-  'avatar-studio': ['camara.webp', 0.5625, ['IA', 'video']], kinora: ['editor.webp', 1.718, ['IA', 'video', 'estudio']], 'mini-astro': ['sitio.webp', 1.447, ['sitios estáticos', 'generador']],
-  'super-8': ['la-nube.webp', 1.778, ['3D', 'animación', 'Blender']], 'mark-1': ['ensamble.webp', 1.778, ['3D', 'diseño mecánico', 'planos']], 'modo-7': ['consola.webp', 1.6, ['WebAssembly', 'juegos', 'emuladores']],
-  megabyte: ['sesion.webp', 1.778, ['IA', 'terminal']], sgc: ['tablero.webp', 1.778, ['ERP', 'pymes']], english: ['camino.webp', 1.778, ['inglés', 'app']], 'eco-loop': ['laboratorios.webp', 1.778, ['IA', 'experimento']],
-  'scrum-poker': ['votando.webp', 1.778, ['tiempo real', 'equipo']], 'blog-26': ['historial.webp', 1.778, ['blog', 'versiones']], plataforma: ['esquema.svg', 1.778, ['arquitectura', 'equipo']],
-};
-
 /** Todas las fotos: las de los casos y las de los proyectos, con sus notas de fábrica. */
 const photos = (/** @type {Portfolio} */ p) => [
   ...p.cases.flatMap(c => c.media.images.map((im, i) => ({
     id: c.slug + (i || ''), t: c.media.images.length > 1 ? `${c.name} (${i + 1} de ${c.media.images.length})` : c.name, img: im.src, r: im.w / im.h, alt: im.alt, d: `${c.meta}. ${c.description}`, l: c.link ? [c.link.href, c.link.label] : null, s: c.slug === 'be4care' ? ['trabajo', 'be4care'] : ['trabajo'], g: c.stack,
     n: i ? [[14, 40, 60, 20, ['', im.alt, 'Otra pantalla de la misma app.'][i]]] : [[8, 12, 46, 34, `Hecho con ${c.stack.join(', ')}.`], [54, 58, 38, 28, c.meta]],
   }))),
-  ...p.projects.map(x => ({ id: x.slug, t: x.short, img: `/img/casos/${x.slug}/${PR[x.slug][0]}`, r: PR[x.slug][1], alt: `${x.short}: ${x.title}`, d: `${x.title}. ${x.note}.`, l: [projectUrl(x), 'Leer el caso'], s: ['proyectos', ...(PR[x.slug][2].includes('IA') ? ['ia'] : []), ...(PR[x.slug][2].includes('3D') ? ['3d'] : [])], g: PR[x.slug][2], n: [[20, 20, 44, 32, x.title]] })),
+  ...p.projects.map(x => {
+    const im = x.images[0], has = (/** @type {RegExp} */ r) => r.test([...x.tags, ...x.stack, x.title].join(' '));
+    return { id: x.slug, t: x.short, img: im.src, r: im.w / im.h, alt: im.alt, d: `${x.title}. ${x.note}.`, l: [projectUrl(x), 'Leer el caso'], s: ['proyectos', ...(has(/\bIA\b|OpenAI|Claude|WebGPU/) ? ['ia'] : []), ...(has(/3D|Blender|FreeCAD/) ? ['3d'] : [])], g: x.tags, n: [[20, 20, 44, 32, x.title]] };
+  }),
 ];
 const sets = (/** @type {Portfolio} */ p) => [
   ['trabajo', p.copy.casesTitle, p.copy.casesIntro], ['proyectos', p.copy.projectsTitle, p.copy.projectsIntro], ['3d', p.hobbies[0].title, `${p.hobbies[0].desc} ${p.hobbies[1].desc}`], ['ia', 'Cosas con IA', 'Los proyectos donde una máquina también opina.'], ['be4care', 'BE4CARE, pantalla a pantalla', p.cases[1].description],

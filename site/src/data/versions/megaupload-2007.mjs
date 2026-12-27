@@ -8,7 +8,7 @@
  * captcha). El diseño es de memoria del género: no hay captura de 2007 verificada. El
  * truco de reiniciar el módem para estrenar IP era una costumbre, no una función.
  */
-import { esc, projectUrl } from './_shared.mjs';
+import { esc, plainUrl, projectUrl } from './_shared.mjs';
 
 /** @typedef {import('../portfolio.types.d.ts').Portfolio} Portfolio */
 const BASE = '/versions/megaupload-2007/';
@@ -18,12 +18,12 @@ const u = (/** @type {string} */ s) => (s ? `${BASE}${s}/` : BASE);
 /** Los archivos: nombre, descripción, imagen, página y el texto que se descarga. */
 function files(/** @type {Portfolio} */ p) {
   const tn = (/** @type {any[]} */ l) => l.map(x => `* ${x.title} ${x.desc}`).join('\n'), head = (/** @type {string} */ t) => `+${'-'.repeat(62)}+\n|  ${t.toUpperCase().slice(0, 58).padEnd(60)}|\n+${'-'.repeat(62)}+\n`;
-  const foot = `\n\n--\n${p.profile.name}. ${p.profile.roleFull}.\nLinkedIn: ${p.links.linkedin}\nGitHub:   ${p.links.github}\nSitio:    https://ivansantander.com/\n\nContraseña del archivo: no tiene. Pero en 2007 la habrías buscado media hora.\nSi te sirvió, compártelo. No resubir sin dar las gracias.\n`;
+  const foot = `\n\n--\n${p.profile.name}. ${p.profile.roleFull}.\nLinkedIn: ${plainUrl(p.links.linkedin)}\nGitHub:   ${plainUrl(p.links.github)}\nSitio:    https://ivansantander.com/\n\nContraseña del archivo: no tiene. Pero en 2007 la habrías buscado media hora.\nSi te sirvió, compártelo. No resubir sin dar las gracias.\n`;
   const F = (/** @type {string} */ id, /** @type {string} */ n, /** @type {string} */ t, /** @type {string} */ d, /** @type {string} */ x, img = /** @type {any[]} */ ([]), l = '') => ({ id, n, t, d, img, l, x: head(t) + '\n' + x + foot });
   return [
-    F('cv', 'Ivan_Santander_COMPLETO_[1_link].txt', p.profile.name, p.profile.lead, [p.profile.lead, `${p.profile.location}`, p.facts.map(f => `${f.k}: ${f.v}`).join('\n'), p.numbers.map(n => `${n.value} ${n.label}`).join('\n'), `== ${p.copy.experienceTitle} ==`, p.experience.map(j => `${j.org} (${j.period})\n${j.roles.map(r => `  - ${r.title} ${r.desc}`).join('\n')}`).join('\n\n')].join('\n\n'), [], '/'),
+    F('cv', 'Ivan_Santander_COMPLETO_[1_link].txt', p.profile.name, p.profile.lead, [p.profile.lead, `${p.profile.location}`, p.facts.map(f => `${f.k}: ${f.v}`).join('\n'), p.numbers.map(n => `${n.value} ${n.label}`).join('\n'), `== ${p.copy.experienceTitle} ==`, p.experience.map(j => `${j.org} (${j.period})\n${j.roles.map(r => `  - ${r.title} ${r.desc}`).join('\n')}`).join('\n\n')].join('\n\n'), [], '#todo'),
     ...p.cases.map(c => F(c.slug, `${c.name.replace(/ /g, '_')}_caso_real_no_virus.txt`, c.name, `${c.meta}. ${c.description}`, `${c.meta}\n\n${c.description}\n\nHecho con: ${c.stack.join(', ')}${c.link ? `\nVer: ${c.link.href}` : ''}`, c.media.images, c.link ? c.link.href : '')),
-    ...p.projects.map(x => F(x.slug, `${x.short.replace(/ /g, '_')}_by_ivansan.txt`, x.short, `${x.title}. ${x.note}.`, `${x.title}.\n${x.note}.\n\nEl caso completo: https://ivansantander.com${projectUrl(x)}`, [], projectUrl(x))),
+    ...p.projects.map(x => F(x.slug, `${x.short.replace(/ /g, '_')}_by_ivansan.txt`, x.short, `${x.title}. ${x.note}.`, `${x.title}.\n${x.note}.\n\n${x.headline}`, [], projectUrl(x))),
     F('metodo', 'Como_trabajo_FULL_español_latino.txt', p.copy.waysTitle, `${p.copy.waysTitle} y ${p.copy.leadershipTitle.toLowerCase()}, en un solo archivo.`, `== ${p.copy.waysTitle} ==\n${tn(p.waysOfWorking)}\n\n== ${p.copy.leadershipTitle} ==\n${tn(p.leadership)}`),
     F('stack', 'Stack_y_aficiones_[parte_1_de_1].txt', `${p.copy.stackTitle} y aficiones`, 'Las herramientas, y lo que pasa después del trabajo.', `${p.stackGroups.map(g => `${g.label}: ${g.items.join(', ')}`).join('\n')}\n\n== ${p.copy.hobbiesTitle} ==\n${tn(p.hobbies)}`),
   ].map(f => ({ ...f, kb: (new TextEncoder().encode(f.x).length / 1024).toFixed(2).replace('.', ',') }));

@@ -56,7 +56,7 @@ function pages(/** @type {Portfolio} */ p) {
   P[199] = { t: 'Sobre este teletexto', f: [100, 101, 110, 200], s: [[...head('Sobre este teletexto', W, B), '', ...para(W, 'Recrea Ceefax, el teletexto que la BBC abrió el 23 de septiembre de 1974, como se veía hacia 1980.'), '', ...para(C, 'Las cuatro teclas de color llegaron más tarde, en los 80: aquí están porque hacen falta.'), '', ...para(Y, 'Recreación sin relación con la BBC.'), '', G + '>Todas las versiones<', G + '>ivansantander.com<']] };
   /** @type {[string,string[],number][]} */ const Q = [
     ['¿Desde qué año escribe software?', ['1999', p.numbers[0].value, '2012', '2023'], 1],
-    ['¿Qué proyecto suyo genera sitios estáticos?', [p.projects[4].short, p.projects[10].short, p.projects[2].short, p.projects[1].short], 2],
+    ['¿Qué proyecto suyo genera sitios estáticos?', [p.projects[4].short, p.projects[10].short, p.projects.find(x => x.slug === 'mini-astro')?.short || '', p.projects[1].short], 2],
     ['¿Qué hace primero antes de proponer?', ['Un café', 'Un rediseño', 'Una reunión', p.waysOfWorking[0].title.split(' ')[0]], 3],
     ['¿Quién usa QR Access?', ['Eventos y recintos', 'Astronautas', 'Submarinos', 'Los gatos'], 0]];
   P[800] = { t: 'Concurso', f: [801, 100, 600, 700], s: [[...head('Gánale al mando', R, Y), '', ...para(W, `${Q.length} preguntas sobre ${n}. Se contesta con las teclas de color. Si fallas, vuelves a empezar.`), '', C + 'Las respuestas están repartidas por', C + 'este mismo teletexto.', '', Y + FL + 'ROJO' + W + 'para empezar ........ 801']] };
@@ -134,7 +134,7 @@ export default {
   render(p) {
     const j = (/** @type {unknown} */ x) => JSON.stringify(x).replace(/</g, '\\u003c');
     const b = (/** @type {string} */ a, /** @type {string} */ t, cls = '', al = '') => `<button type="button" data-a="${a}"${cls ? ` class="${cls}"` : ''}${al ? ` aria-label="${al}"` : ''}>${t}</button>`;
-    /** @type {Record<string,string>} */ const L = { 'Escribir por LinkedIn': p.links.linkedin, 'Ver el código': p.links.github, 'Todas las versiones': '/versions/', 'ivansantander.com': '/' };
+    /** @type {Record<string,string>} */ const L = { 'Escribir por LinkedIn': p.links.linkedin, 'Ver el código': p.links.github, 'Todas las versiones': '/versions/', 'ivansantander.com': '#todo' };
     return `${STYLE}
 <h1 class="vh">${esc(p.profile.name)}, ${esc(p.profile.roleFull)}: portafolio en Ceefax, el teletexto de la BBC</h1>
 <main>

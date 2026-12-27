@@ -17,7 +17,7 @@
  * lustrosas, Helvetica como tipografía del sistema (aquí con fallback a Arial).
  */
 
-import { esc, shotImg } from './_shared.mjs';
+import { esc, shotImg, projectUrl } from './_shared.mjs';
 
 const BASE = '/versions/iphone-os/';
 const url = (/** @type {string} */ path) => (path ? BASE + path + '/' : BASE);
@@ -76,7 +76,7 @@ ${p.hobbies.map(h => `          <div class="cell"><b>${esc(h.title)}</b> ${esc(h
 function proyectosMain(/** @type {import('../portfolio.types.d.ts').Portfolio} */ p) {
   return `        <p class="lead">${esc(p.copy.projectsIntro)}</p>
         <div class="group">
-${p.projects.map(pr => `          <div class="cell"><b>${esc(pr.title)}</b><p class="t">${esc(pr.note)}</p></div>`).join('\n')}
+${p.projects.map(pr => `          <div class="cell"><b><a href="${projectUrl(pr)}">${esc(pr.title)}</a></b><p class="t">${esc(pr.note)}</p></div>`).join('\n')}
         </div>`;
 }
 
@@ -85,22 +85,22 @@ function contactoMain(/** @type {import('../portfolio.types.d.ts').Portfolio} */
         <div class="group">
           <a class="cell link" href="${esc(p.links.linkedin)}" target="_blank" rel="noopener noreferrer"><span class="k">LinkedIn</span><span class="go">&rsaquo;</span></a>
           <a class="cell link" href="${esc(p.links.github)}" target="_blank" rel="noopener noreferrer"><span class="k">GitHub</span><span class="go">&rsaquo;</span></a>
-          <a class="cell link" href="/"><span class="k">Sitio actual</span><span class="go">&rsaquo;</span></a>
+          <a class="cell link" href="/"><span class="k">Todo el portafolio</span><span class="go">&rsaquo;</span></a>
         </div>
         <p class="loc">${esc(p.profile.location)}</p>`;
 }
 
 /* ── Chrome: teléfono, status bar, lockscreen, springboard, app ─────────────── */
 
-const APPS = [
+const APPS = (/** @type {import('../portfolio.types.d.ts').Portfolio} */ p) => [
   { href: BASE + 'trabajo/', ic: '&#128188;', label: 'Trabajo', cls: 'a-work' },
   { href: BASE + 'sobre/', ic: '&#128100;', label: 'Sobre m&iacute;', cls: 'a-about' },
   { href: BASE + 'proyectos/', ic: '&#129520;', label: 'Proyectos', cls: 'a-proj' },
   { href: '/versions/', ic: '&#127760;', label: 'Versiones', cls: 'a-ver' },
-  { href: 'https://github.com/ivansantander-hub', ic: '&#128187;', label: 'GitHub', cls: 'a-gh', ext: true },
-  { href: 'https://www.linkedin.com/in/ivan-santander/', ic: '&#128279;', label: 'LinkedIn', cls: 'a-li', ext: true },
+  { href: p.links.github, ic: '&#128187;', label: 'GitHub', cls: 'a-gh', ext: true },
+  { href: p.links.linkedin, ic: '&#128279;', label: 'LinkedIn', cls: 'a-li', ext: true },
   { href: BASE + 'sobre/', ic: '&#9881;&#65039;', label: 'Ajustes', cls: 'a-set' },
-  { href: '/', ic: '&#129517;', label: 'Safari', cls: 'a-saf', ext: false },
+  { href: '#todo', ic: '&#129517;', label: 'Safari', cls: 'a-saf', ext: false },
 ];
 const DOCK = [
   { href: BASE + 'trabajo/', ic: '&#128188;', label: 'Trabajo' },
@@ -118,7 +118,7 @@ function statusbar() {
 }
 
 function lockHome(/** @type {import('../portfolio.types.d.ts').Portfolio} */ p) {
-  const icons = APPS.map(a => `        <a class="app ${a.cls}" href="${a.href}"${a.ext ? ' target="_blank" rel="noopener noreferrer"' : ''}><span class="app-ic">${a.ic}</span><span class="app-lb">${a.label}</span></a>`).join('\n');
+  const icons = APPS(p).map(a => `        <a class="app ${a.cls}" href="${a.href}"${a.ext ? ' target="_blank" rel="noopener noreferrer"' : ''}><span class="app-ic">${a.ic}</span><span class="app-lb">${a.label}</span></a>`).join('\n');
   const dock = DOCK.map(a => `        <a class="app" href="${a.href}"><span class="app-ic">${a.ic}</span><span class="app-lb">${a.label}</span></a>`).join('\n');
   return `    <div class="lockscreen" id="lock">
 ${statusbar()}

@@ -5,7 +5,7 @@
  * toda la rejilla (spotlight border), count-up de las cifras al entrar en viewport
  * y un mosaico «Ahora» con reloj en vivo. GENERADA desde src/data/portfolio.mjs. */
 
-import { esc } from './_shared.mjs';
+import { esc, projectUrl } from './_shared.mjs';
 
 function thumb(/** @type {import('../portfolio.types.d.ts').CaseMedia} */ m) {
   const im = m.kind === 'phones' ? m.images[1] : m.images[0];
@@ -239,7 +239,7 @@ ${p.leadership.map(w => `          <li><b>${esc(w.title)}</b> ${esc(w.desc)}</li
     <div class="tile s2" id="proyectos">
       <h2 class="htitle">${esc(p.copy.projectsTitle)}</h2>
       <ul class="projs">
-${p.projects.map(pr => `        <li><b>${esc(pr.title)}</b> <span class="t">&mdash; ${esc(pr.note)}</span></li>`).join('\n')}
+${p.projects.map(pr => `        <li><b><a href="${projectUrl(pr)}">${esc(pr.title)}</a></b> <span class="t">&mdash; ${esc(pr.note)}</span></li>`).join('\n')}
       </ul>
     </div>
 
@@ -267,7 +267,7 @@ ${p.hobbies.map(h => `        <div class="hob"><div class="hk">${esc(h.title)}</
   </div>
 
   <p class="foot">Versión «Bento Grid» (~2022): una cuadrícula modular de cajas redondeadas de distinto tamaño, cada una un módulo de contenido, al estilo de los keynotes de Apple. El borde de cada mosaico se ilumina donde pasa el cursor.<br>
-  Todas las versiones: <a href="/versions/">/versions/</a> &middot; Sitio actual: <a href="/">ivansantander.com</a></p>
+  Todas las versiones: <a href="/versions/">/versions/</a> &middot; Todo el portafolio: <a href="/">ivansantander.com</a></p>
 </div>
 ${SCRIPT}`;
   },

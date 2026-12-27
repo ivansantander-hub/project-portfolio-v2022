@@ -7,19 +7,15 @@
  * 2002; cerró en 2016) y 24horas.cl («F/F», «effes»). La moda flogger llegó unos
  * años después de 2004: aquí la jerga es un guiño, no un dato.
  */
+import { works } from '../work.mjs';
 import { esc, projectUrl } from './_shared.mjs';
 
 /** @typedef {import('../portfolio.types.d.ts').Portfolio} Portfolio */
 const BASE = '/versions/fotolog-2004/';
 const J = (/** @type {unknown} */ x) => JSON.stringify(x).replace(/</g, '\\u003c');
 
-/** Capturas reales de los proyectos, por slug. */
-const PIC = {
-  'avatar-studio': 'camara.webp', kinora: 'editor.webp', 'mini-astro': 'sitio.webp', 'super-8': 'la-nube.webp', 'mark-1': 'ensamble.webp',
-  'modo-7': 'home.webp', megabyte: 'sesion.webp', sgc: 'tablero.webp', english: 'camino.webp', 'eco-loop': 'laboratorios.webp',
-  'scrum-poker': 'votando.webp', 'blog-26': 'portada.webp', plataforma: 'esquema.svg',
-};
-const pic = (/** @type {string} */ s) => `/img/casos/${s}/${/** @type {any} */ (PIC)[s]}`;
+/** Captura principal de un proyecto. */
+const pic = (/** @type {string} */ s) => works.find(w => w.slug === s)?.images[0].src || '';
 
 /* Fotos dibujadas: el espejo del baño, el cuaderno, el bus y el papelito del contacto. */
 const svg = (/** @type {string} */ s) => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 375" width="500" height="375">${s}</svg>`);

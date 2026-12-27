@@ -33,6 +33,7 @@ import { PALETTE, PALETTE_PICKER, PALETTES, LINK_V1 } from '../site.config.mjs';
 import { portfolio } from '../src/data/portfolio.mjs';
 import { versionRenderers, versions } from '../src/data/versions/index.mjs';
 import { renderCatalog, renderFilters } from '../src/data/versions/_landing.mjs';
+import { lectorData, route, seal } from '../src/data/versions/_lector.mjs';
 import { FULLSCREEN } from '../src/data/versions/_fullscreen.mjs';
 
 if (!PALETTES.includes(PALETTE)) {
@@ -779,6 +780,8 @@ if (existsSync(pagesDir)) {
    edita una sola vez. Salen a .build/ (nunca a src/), igual que las páginas de
    contenido; el sitio sigue 100% estático. */
 const versionsWritten = [];
+/* El texto completo de los casos, una sola vez para las 119 versiones. */
+writeFileSync(join(root, 'public/js/versions-casos.json'), JSON.stringify(lectorData(portfolio)), 'utf8');
 
 /**
  * Semántica mínima para lectores de pantalla en los diseños que imitan HTML de
@@ -798,8 +801,8 @@ for (const r of versionRenderers) {
      a `versions/<slug>/trabajo.html` → /versions/<slug>/trabajo/ (en mini-astro
      `x/index.html` saldría como /x/index/, por eso la portada no es un index). */
   const outputs = typeof r.pages === 'function'
-    ? r.pages(portfolio)
-    : [{ path: '', title: r.title, body: r.render(portfolio) }];
+    ? r.pages(route(portfolio))
+    : [{ path: '', title: r.title, body: r.render(route(portfolio)) }];
 
   for (const pg of outputs) {
     const rel = pg.path
@@ -817,7 +820,7 @@ for (const r of versionRenderers) {
     }
     mkdirSync(dirname(outPath), { recursive: true });
     const fm = ['---', 'layout: Blank', `title: ${pg.title}`, '---', ''].join('\n');
-    writeFileSync(outPath, fm + landmarks(pg.body, pg.title) + FULLSCREEN, 'utf8');
+    writeFileSync(outPath, fm + seal(r.slug, landmarks(pg.body, pg.title)) + FULLSCREEN, 'utf8');
     versionsWritten.push(rel);
   }
 }

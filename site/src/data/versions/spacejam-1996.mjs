@@ -158,7 +158,7 @@ ${run(function (/** @type {string[]} */ W) {
 
 const salto = (/** @type {Portfolio} */ p) => frame(5, 'Est&aacute;s a punto de salir de esta galaxia', `<p>Desde aqu&iacute; se salta a otros sitios de la red. Abr&oacute;chate.</p>
 <h2>Galaxias habitadas</h2><p><a href="${esc(p.links.github)}" target="_blank" rel="noopener noreferrer">GitHub</a>, donde est&aacute; el c&oacute;digo<br>${p.cases.filter(c => c.link).map(c => c.link && `<a href="${esc(c.link.href)}" target="_blank" rel="noopener noreferrer">${esc(c.link.label)}</a>`).join('<br>')}</p>
-<h2>Saltos dentro de casa</h2><p><a href="/">El sitio principal</a><br><a href="/trabajo/">Todo el trabajo</a><br><a href="/versions/">El museo de versiones</a></p>
+<h2>Saltos dentro de casa</h2><p><a href="#todo">Todo el portafolio</a><br><a href="/versions/">El museo de versiones</a></p>
 <p><button id="az">Salto a ciegas</button></p><p id="ms" role="status"></p>
 ${run(function (/** @type {string[][]} */ U) { /** @type {any} */ (document.getElementById('az')).onclick = () => { const u = U[Math.floor(Math.random() * U.length)]; /** @type {any} */ (document.getElementById('ms')).textContent = 'Coordenadas: ' + u[0] + '. 3, 2, 1...'; setTimeout(() => { location.href = u[1]; }, 1300); }; }, p.projects.map(r => [r.short, projectUrl(r)]))}`);
 

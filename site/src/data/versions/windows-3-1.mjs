@@ -28,7 +28,7 @@
 
 import { icon, sprite } from './_icons.mjs';
 
-import { esc, shotImg } from './_shared.mjs';
+import { esc, shotImg, projectUrl } from './_shared.mjs';
 
 const BASE = '/versions/windows-3-1/';
 const url = (/** @type {string} */ path) => (path ? BASE + path + '/' : BASE);
@@ -95,7 +95,7 @@ function proyectosMain(/** @type {import('../portfolio.types.d.ts').Portfolio} *
   return `        <h1>${esc(p.copy.projectsTitle)}</h1>
         <p class="lead">${esc(p.copy.projectsIntro)}</p>
         <ul class="list">
-${p.projects.map(pr => `          <li>${esc(pr.title)} <span class="t">&mdash; ${esc(pr.note)}</span></li>`).join('\n')}
+${p.projects.map(pr => `          <li><a href="${projectUrl(pr)}">${esc(pr.title)}</a> <span class="t">&mdash; ${esc(pr.note)}</span></li>`).join('\n')}
         </ul>`;
 }
 
@@ -134,7 +134,7 @@ function pmGroups(/** @type {import('../portfolio.types.d.ts').Portfolio} */ p) 
     progIcon(esc(p.links.linkedin), icon('net'), 'LinkedIn', true),
     progIcon(esc(p.links.github), icon('web'), 'GitHub', true),
     progIcon('/versions/', icon('cards'), 'Otras versiones'),
-    progIcon('/', icon('pc'), 'Sitio actual'),
+    progIcon('#todo', icon('pc'), 'Todo el portafolio'),
   ].join('\n          ');
   return `      <div class="group active" data-group style="left:16px;top:16px;width:320px">
         <div class="gtitle" data-gtitle>
@@ -180,7 +180,7 @@ function pmMenubar(/** @type {import('../portfolio.types.d.ts').Portfolio} */ p)
 /** Barra de menús de una ventana de aplicación (sección). */
 function appMenubar(/** @type {string} */ active, /** @type {import('../portfolio.types.d.ts').Portfolio} */ p) {
   return `    <div class="menubar" id="menubar">
-      <div class="menu" data-menu><button class="mt" type="button"><u>A</u>rchivo</button><div class="drop"><a href="${url('')}">Volver al Administrador de programas</a><a href="/">Abrir sitio actual</a><div class="sep"></div><button data-action="close" type="button">Cerrar</button></div></div>
+      <div class="menu" data-menu><button class="mt" type="button"><u>A</u>rchivo</button><div class="drop"><a href="${url('')}">Volver al Administrador de programas</a><a href="/">Abrir todo el portafolio</a><div class="sep"></div><button data-action="close" type="button">Cerrar</button></div></div>
       <div class="menu" data-menu><button class="mt" type="button"><u>E</u>dici&oacute;n</button><div class="drop"><button data-action="copylink" type="button">Copiar direcci&oacute;n</button><button data-action="selectall" type="button">Seleccionar todo</button></div></div>
       <div class="menu" data-menu><button class="mt" type="button"><u>V</u>entana</button><div class="drop">${ventanaItems(active)}</div></div>
       <div class="menu" data-menu><button class="mt" type="button">Ay<u>u</u>da</button><div class="drop"><button data-action="about" type="button">Acerca de esta versi&oacute;n&hellip;</button><div class="sep"></div><a href="${esc(p.links.linkedin)}" target="_blank" rel="noopener noreferrer">Escr&iacute;beme en LinkedIn</a></div></div>
@@ -242,7 +242,7 @@ ${content}
         Inicio ni barra de tareas. El shell es el <b>Administrador de programas</b>, una ventana MDI con ventanas-grupo de iconos.
         Barra de t&iacute;tulo azul marino lisa, caja de men&uacute; de control a la izquierda y botones &#9660; / &#9650; a la derecha.
         Las ventanas se pueden <b>arrastrar</b> por su barra de t&iacute;tulo.</p>
-        <p>Todas las versiones: <a href="/versions/">/versions/</a> &middot; Sitio actual: <a href="/">ivansantander.com</a></p>
+        <p>Todas las versiones: <a href="/versions/">/versions/</a> &middot; Todo el portafolio: <a href="/">ivansantander.com</a></p>
       </div>
     </main>
     <div class="statusbar"><span class="sb-cell" id="sbcount"></span><span class="sb-cell grow"></span><span class="sb-cell">${esc(winTitle)}</span></div>
@@ -256,7 +256,7 @@ ${SCRIPT}`;
 function FOOT(/** @type {import('../portfolio.types.d.ts').Portfolio} */ p) {
   return `<div class="deskfoot">
   <p><b>Versi&oacute;n &laquo;Windows 3.1&raquo;</b> (1992). La portada es el <b>Administrador de programas</b>: abre un grupo y haz doble clic en un icono. Sin bot&oacute;n Inicio ni barra de tareas (eso lleg&oacute; con Windows 95).</p>
-  <p>Todas las versiones: <a href="/versions/">/versions/</a> &middot; Sitio actual: <a href="/">ivansantander.com</a></p>
+  <p>Todas las versiones: <a href="/versions/">/versions/</a> &middot; Todo el portafolio: <a href="/">ivansantander.com</a></p>
 </div>`;
 }
 

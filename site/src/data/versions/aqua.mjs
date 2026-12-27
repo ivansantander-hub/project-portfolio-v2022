@@ -14,7 +14,7 @@
  * Aqua: Macworld 6-ene-2000; Public Beta 13-sep-2000; 10.0 «Cheetah» 24-mar-2001.
  */
 
-import { esc, shotImg } from './_shared.mjs';
+import { esc, shotImg, projectUrl } from './_shared.mjs';
 
 const BASE = '/versions/aqua/';
 const url = (/** @type {string} */ path) => (path ? BASE + path + '/' : BASE);
@@ -112,7 +112,7 @@ function proyectosMain(/** @type {import('../portfolio.types.d.ts').Portfolio} *
   return `        <h1>${esc(p.copy.projectsTitle)}</h1>
         <p class="lead">${esc(p.copy.projectsIntro)}</p>
         <ul class="list">
-${p.projects.map(pr => `          <li>${esc(pr.title)} <span style="color:#6a7686">&mdash; ${esc(pr.note)}</span></li>`).join('\n')}
+${p.projects.map(pr => `          <li><a href="${projectUrl(pr)}">${esc(pr.title)}</a> <span style="color:#6a7686">&mdash; ${esc(pr.note)}</span></li>`).join('\n')}
         </ul>`;
 }
 
@@ -132,11 +132,11 @@ function menubar(/** @type {string} */ active, /** @type {import('../portfolio.t
   const vis = NAV.map(n => `<a href="${url(n.path)}"${n.path === active ? ' class="on"' : ''}>${n.label}</a>`).join('');
   return `<div class="menubar" id="menubar">
   <div class="menu" data-menu><button class="mtitle apple" aria-label="Menú Apple"><svg viewBox="0 0 14 17" width="13" height="16"><path fill="currentColor" d="M9.9 9c0-1.8 1.5-2.7 1.6-2.8-.9-1.3-2.2-1.4-2.7-1.5-1.1-.1-2.2.7-2.8.7-.6 0-1.5-.6-2.4-.6C2.3 4.8 1 5.6.4 6.8c-1.3 2.3-.3 5.6.9 7.5.6.9 1.4 1.8 2.4 1.8s1.3-.6 2.4-.6 1.4.6 2.4.6 1.6-.8 2.3-1.8c.4-.6.6-1.2.6-1.3 0 0-1.5-.6-1.5-2.1zM8.2 3.8c.5-.6.9-1.5.8-2.4-.8 0-1.6.5-2.1 1.1-.5.6-.9 1.4-.8 2.3.8.1 1.6-.4 2.1-1z"/></svg></button>
-    <div class="drop"><a href="${url('')}">Ir al inicio</a><a href="${url('sobre')}">Acerca de Iván&hellip;</a><div class="sep"></div><a href="/versions/">Todas las versiones</a><a href="/">Sitio actual (ivansantander.com)</a></div></div>
+    <div class="drop"><a href="${url('')}">Ir al inicio</a><a href="${url('sobre')}">Acerca de Iván&hellip;</a><div class="sep"></div><a href="/versions/">Todas las versiones</a><a href="/">Todo el portafolio (ivansantander.com)</a></div></div>
   <div class="menu" data-menu><button class="mtitle"><b>Finder</b></button>
     <div class="drop"><a href="${url('')}">Inicio</a><a href="${url('sobre')}">Acerca de Iván&hellip;</a><div class="sep"></div><button data-action="close">Cerrar (volver a Versions)</button></div></div>
   <div class="menu" data-menu><button class="mtitle">Archivo</button>
-    <div class="drop"><a href="${url('trabajo')}">Abrir Trabajo</a><a href="${url('proyectos')}">Abrir Proyectos</a><div class="sep"></div><a href="/">Abrir sitio actual</a><button data-action="close">Cerrar ventana</button></div></div>
+    <div class="drop"><a href="${url('trabajo')}">Abrir Trabajo</a><a href="${url('proyectos')}">Abrir Proyectos</a><div class="sep"></div><a href="/">Abrir todo el portafolio</a><button data-action="close">Cerrar ventana</button></div></div>
   <div class="menu" data-menu><button class="mtitle">Edición</button>
     <div class="drop"><button data-action="copylink">Copiar enlace de esta página</button><button data-action="selectall">Seleccionar todo</button><div class="sep"></div><a href="${esc(p.links.linkedin)}" target="_blank" rel="noopener noreferrer">Buscar a Iván en LinkedIn</a></div></div>
   <div class="menu" data-menu><button class="mtitle">Visualización</button>
@@ -189,7 +189,7 @@ ${content}
           Macworld el 6 de enero de 2000; Steve Jobs: &laquo;when you saw it you wanted to lick it&raquo;. Public Beta el
           13 de septiembre de 2000; Mac OS X 10.0 &laquo;Cheetah&raquo; el 24 de marzo de 2001. Pinstripes, sem&aacute;foro,
           botones gel, bot&oacute;n azul que pulsa y Dock con ampliaci&oacute;n. Tipograf&iacute;a Lucida Grande.</p>
-          <p>Todas las versiones: <a href="/versions/">/versions/</a> &middot; Sitio actual: <a href="/">ivansantander.com</a></p>
+          <p>Todas las versiones: <a href="/versions/">/versions/</a> &middot; Todo el portafolio: <a href="/">ivansantander.com</a></p>
         </div>
       </div>
     </div>

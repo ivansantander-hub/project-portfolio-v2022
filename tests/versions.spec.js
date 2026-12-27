@@ -280,3 +280,59 @@ test('ninguna versión pide una contraseña', () => {
     expect(readFileSync(join(DIST, url, 'index.html'), 'utf8'), url).not.toMatch(/type=["']?password/i);
   }
 });
+
+/* ── Nada saca de la versión: los casos y las direcciones se abren dentro ──── */
+const works = readdirSync(join(ROOT, 'src/content/work')).filter(f => f.endsWith('.es.md')).map(f => f.slice(0, -6));
+
+test('todas las versiones traen todos los proyectos y ningún enlace sale', () => {
+  for (const slug of slugs) {
+    const html = pagesOf(slug).map(u => readFileSync(join(DIST, u, 'index.html'), 'utf8')).join('\n');
+    const faltan = works.filter(w => !new RegExp(`#caso-${w}(?![\\w-])|id="d-proy-${w}"`).test(html));
+    expect(faltan, `${slug} no trae estos proyectos`).toEqual([]);
+    // El código que edita Dreamweaver muestra direcciones reales; su vista previa las intercepta.
+    const salen = slug === 'dreamweaver-2000' ? [] : [...html.matchAll(/<a\b[^>]*?\bhref=\\?["']([^"'\\]+)/gi)].map(m => m[1])
+      .filter(h => /^(https?:|mailto:|\/\/)/i.test(h) || (h[0] === '/' && !/^\/(versions|img|cv)\//.test(h)));
+    expect([...new Set(salen)], `${slug} tiene enlaces que salen`).toEqual([]);
+  }
+});
+
+for (const slug of slugs) {
+  test(`${slug}: abre un caso completo sin salir y vuelve`, async ({ page }) => {
+    const errors = watch(page);
+    const urls = pagesOf(slug), url = urls.find(u => u.endsWith('/proyectos/')) || urls[0];
+    await page.goto(url);
+    await page.waitForTimeout(250);
+    await page.evaluate(() => { location.hash = '#caso-sgc'; });
+    const lector = page.locator(DESKTOPS.includes(slug) ? (slug === 'chromeos-2011' ? '#pg' : '.w.act [data-view]') : '.cz');
+    // El primer párrafo y el último apartado: llegó el texto entero, no un resumen.
+    await expect(lector).toContainText('Talonaria es un sistema de gestión comercial');
+    await expect(lector).toContainText('Qué haría distinto');
+    const box = await lector.boundingBox();
+    expect(box && box.width, 'muy angosto para leer').toBeGreaterThan(190);
+    expect(new URL(page.url()).pathname.startsWith(`/versions/${slug}/`)).toBe(true);
+    if (!DESKTOPS.includes(slug)) {
+      await page.locator('.cz a[href="#volver"]').first().click();
+      await expect(page.locator('.cz')).toHaveCount(0);
+      await expect(page.locator('.cz-off')).toHaveCount(0);
+      expect(page.url()).not.toContain('#caso');
+    }
+    expect(errors).toEqual([]);
+  });
+}
+
+test('un enlace a un caso, el botón Atrás y una dirección de fuera', async ({ page }) => {
+  await page.goto('/versions/google-1998/proyectos/');
+  await page.locator('a[href="#caso-kinora"]').first().click();
+  await expect(page.locator('.cz h2').first()).toContainText('estudio creativo');
+  await page.goBack();
+  await expect(page.locator('.cz')).toHaveCount(0);
+  await expect(page).toHaveURL(/\/versions\/google-1998\/proyectos\/$/);
+  await page.goto('/versions/google-1998/contacto/');
+  await page.locator('a[href^="#sitio="]').first().click();
+  await expect(page.locator('.cz .cz-u')).toHaveText('https://www.linkedin.com/in/ivan-santander/');
+  await expect(page).toHaveURL(/\/versions\/google-1998\/contacto\//);
+  // Compartir la dirección de un caso lo abre directo.
+  await page.goto('about:blank');
+  await page.goto('/versions/gmail-2004/#caso-rosen');
+  await expect(page.locator('.cz h2').first()).toContainText('navegador');
+});

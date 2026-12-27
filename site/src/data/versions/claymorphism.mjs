@@ -8,7 +8,7 @@
  * mosaicos que FLOTAN suavemente. GENERADA desde src/data/portfolio.mjs.
  */
 
-import { esc } from './_shared.mjs';
+import { esc, projectUrl } from './_shared.mjs';
 
 function shotImg(/** @type {import('../portfolio.types.d.ts').CaseMedia} */ m) {
   if (m.kind === 'phones') {
@@ -45,7 +45,7 @@ export default {
       </div>
       <div class="clay pad"><h3>${esc(p.copy.stackTitle)}</h3><p class="chips">${p.stackGroups.flatMap(g => g.items).map(x => `<span class="chip">${esc(x)}</span>`).join('')}</p></div>
       <div class="clay pad"><h3>${esc(p.copy.hobbiesTitle)}</h3><ul>${p.hobbies.map(h => `<li><b>${esc(h.title)}</b> ${esc(h.desc)}</li>`).join('')}</ul></div>`;
-    const proyectos = `<div class="clay pad"><p class="lead">${esc(p.copy.projectsIntro)}</p><ul class="big">${p.projects.map(pr => `<li><b>${esc(pr.title)}</b> <span class="t">— ${esc(pr.note)}</span></li>`).join('')}</ul></div>`;
+    const proyectos = `<div class="clay pad"><p class="lead">${esc(p.copy.projectsIntro)}</p><ul class="big">${p.projects.map(pr => `<li><b><a href="${projectUrl(pr)}">${esc(pr.title)}</a></b> <span class="t">— ${esc(pr.note)}</span></li>`).join('')}</ul></div>`;
     const contacto = `<div class="clay pad center"><p class="lead">${esc(p.copy.contactBody)}</p>
       <p class="cta"><a class="cbtn solid" href="${esc(p.links.linkedin)}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       <a class="cbtn solid g" href="${esc(p.links.github)}" target="_blank" rel="noopener noreferrer">GitHub</a></p>
@@ -66,7 +66,7 @@ export default {
   <main class="content">${panelsHtml}</main>
 
   <footer class="cfoot">Versión «Claymorphism» (2022): todo parece de plastilina —muy redondeado, inflado, con sombra exterior suave y luces interiores— en tonos pastel y con aire juguetón. Pulsa las pestañas y verás el rebote.<br>
-  Todas las versiones: <a href="/versions/">/versions/</a> · Sitio actual: <a href="/">ivansantander.com</a></footer>
+  Todas las versiones: <a href="/versions/">/versions/</a> · Todo el portafolio: <a href="/">ivansantander.com</a></footer>
 </div>
 
 <script>

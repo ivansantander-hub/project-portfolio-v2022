@@ -126,7 +126,14 @@ per version drives both the pages and the landing list (`_landing.mjs` injects i
 Pages are `noindex`; `audit-semantics.mjs` skips the SEO-only checks for them but still requires `<main>` and one `<h1>`
 (`build-content.mjs` adds them, visually hidden, when a period layout has none).
 
-- `_shared.mjs`: `esc`, `shotImg`, `projectUrl`. Import them, don't redefine them.
+- Projects are not listed by hand: `src/data/work.mjs` turns every `content/work/*.es.md` into `portfolio.projects`
+  (texts, images with size, tags, links). A new `.md` shows up in all versions, so never index projects by position or assume how many there are.
+- **Nothing leaves a version.** `_lector.mjs` opens the full case inside it: links are `#caso-<slug>`, `#todo` (whole portfolio)
+  and `#sitio=<url>` (an outside address, shown with a copy button, never opened). `VIEWS` says where each version shows it
+  (`in` replaces the content, `over` covers a screen or panel) and its colours; a new version needs an entry or the build fails.
+  Desktops use their `visor`/browser window instead. Case HTML is one generated file, `/js/versions-casos.json` (gitignored).
+  Writing an address as text? Use `plainUrl` (build) or `LECTOR.pretty` (browser).
+- `_shared.mjs`: `esc`, `shotImg`, `projectUrl`, `siteUrl`, `plainUrl`. Import them, don't redefine them.
 - `_desktop.mjs`: window manager + shared apps (folders, viewer, terminal, Minesweeper, chat) for the
   desktop OSes. A renderer calls `makeDesktop({...})` with its own CSS, title bar, shell and signature
   features. The build fails if a `data-open` points to a window that doesn't exist. The attribute vocabulary is

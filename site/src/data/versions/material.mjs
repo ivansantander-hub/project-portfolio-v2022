@@ -13,7 +13,7 @@
  * Google I/O 25-jun-2014, «Quantum Paper», Matías Duarte, Android 5.0 Lollipop.
  */
 
-import { esc, shotImg } from './_shared.mjs';
+import { esc, shotImg, projectUrl } from './_shared.mjs';
 
 const TABS = [
   { id: 'inicio', label: 'Inicio' },
@@ -74,7 +74,7 @@ ${p.numbers.map(n => `      <div class="card num"><div class="card-body"><b>${es
 
 function pProyectos(p) {
   return `<div class="card"><div class="card-body"><h3>${esc(p.copy.projectsTitle)}</h3><p class="meta">${esc(p.copy.projectsIntro)}</p>
-    <ul class="list big">${p.projects.map(pr => `<li><b>${esc(pr.title)}</b> <span class="t">— ${esc(pr.note)}</span></li>`).join('')}</ul>
+    <ul class="list big">${p.projects.map(pr => `<li><b><a href="${projectUrl(pr)}">${esc(pr.title)}</a></b> <span class="t">— ${esc(pr.note)}</span></li>`).join('')}</ul>
   </div></div>`;
 }
 
@@ -125,7 +125,7 @@ ${panelsHtml}
 
   <div class="snackbar" id="snack"><span id="snackText"></span><button class="snack-act" id="snackAct">DESHACER</button></div>
 
-  <footer class="mfoot">Versión «Material Design» (Google I/O, 25 de junio de 2014; Matías Duarte; debutó en Android 5.0 Lollipop). Metáfora de papel y tinta con elevación, color primario y de acento, Roboto, FAB, pestañas y snackbar.<br>Todas las versiones: <a href="/versions/">/versions/</a> · Sitio actual: <a href="/">ivansantander.com</a></footer>
+  <footer class="mfoot">Versión «Material Design» (Google I/O, 25 de junio de 2014; Matías Duarte; debutó en Android 5.0 Lollipop). Metáfora de papel y tinta con elevación, color primario y de acento, Roboto, FAB, pestañas y snackbar.<br>Todas las versiones: <a href="/versions/">/versions/</a> · Todo el portafolio: <a href="/">ivansantander.com</a></footer>
 </div>
 
 <script>

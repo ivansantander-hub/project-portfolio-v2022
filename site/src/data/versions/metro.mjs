@@ -25,7 +25,7 @@
  * colores de acento; minúsculas; «content before chrome».
  */
 
-import { esc, shotImg } from './_shared.mjs';
+import { esc, shotImg, projectUrl } from './_shared.mjs';
 
 /** Logo de 4 cuadros de Windows 8 (ligeramente en perspectiva). */
 const WINLOGO = `<svg class="winlogo" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><g transform="skewY(-6)"><rect x="0" y="1" width="7" height="6.6" fill="currentColor"/><rect x="8" y="1" width="7" height="6.6" fill="currentColor"/><rect x="0" y="8.6" width="7" height="6.6" fill="currentColor"/><rect x="8" y="8.6" width="7" height="6.6" fill="currentColor"/></g></svg>`;
@@ -86,7 +86,7 @@ ${p.leadership.map(w => `            <li><b>${esc(w.title)}</b> ${esc(w.desc)}</
     const proyectos = [
       panel('propios', `<p class="big-lead">${esc(p.copy.projectsIntro)}</p>
           <ul class="plist">
-${p.projects.map(pr => `            <li><b>${esc(pr.title)}</b> <span class="t">&mdash; ${esc(pr.note)}</span></li>`).join('\n')}
+${p.projects.map(pr => `            <li><b><a href="${projectUrl(pr)}">${esc(pr.title)}</a></b> <span class="t">&mdash; ${esc(pr.note)}</span></li>`).join('\n')}
           </ul>`),
     ].join('\n');
 
@@ -338,7 +338,7 @@ ul.list{list-style:none}ul.list li{padding:9px 0;border-top:1px solid #262626}ul
       <button class="tile t-orange sq" data-open="proyectos"><span class="ic">&#129520;</span><b>proyectos</b><span>${esc(p.projects.length)} propios</span></button>
       <button class="tile t-blue sq" data-open="contacto"><span class="ic">&#9993;</span><b>contacto</b><span>hablemos</span></button>
       <a class="tile t-purple sq" href="/versions/"><span class="ic">&#127760;</span><b>versions</b><span>todas las versiones</span></a>
-      <a class="tile t-cobalt sq" href="/"><span class="ic">&#127968;</span><b>sitio actual</b><span>ivansantander.com</span></a>
+      <a class="tile t-cobalt sq" href="/"><span class="ic">&#127968;</span><b>todo el portafolio</b><span>ivansantander.com</span></a>
     </div>
     <p class="start-hint">Toca una tile para abrir la app &middot; clic derecho para la barra de comandos &middot; esquina inferior derecha para los charms</p>
   </section>
@@ -392,7 +392,7 @@ ${hub('contacto', 'contacto', 'blue', contacto)}
   <aside class="settings" id="settings" aria-hidden="true">
     <h3>Configuración</h3>
     <a href="/versions/">Todas las versiones</a>
-    <a href="/">Sitio actual (ivansantander.com)</a>
+    <a href="/">Todo el portafolio (ivansantander.com)</a>
     <a href="${esc(p.links.linkedin)}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
     <a href="${esc(p.links.github)}" target="_blank" rel="noopener noreferrer">GitHub</a>
     <p><b>Versión «Metro» — Windows 8 (2012).</b> La interfaz de Microsoft llevada al escritorio: Start de mosaicos (live tiles), charms, app bars y hot corners, tema oscuro y tipografía protagonista. Metro nació con Windows Phone 7 (2010).</p>

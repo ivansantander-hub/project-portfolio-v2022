@@ -16,6 +16,7 @@ import { createRequire } from 'node:module';
 import { dirname, extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { portfolio } from '../src/data/portfolio.mjs';
+import { lectorData, route, seal } from '../src/data/versions/_lector.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const { chromium } = createRequire(join(root, '..', 'package.json'))('@playwright/test');
@@ -32,10 +33,10 @@ for (const s of slugs) {
   const m = (await import(`../src/data/versions/${s}.mjs`)).default;
   if (m.slug !== s) throw new Error(`${s}: el slug del renderizador es "${m.slug}"`);
   byslug[s] = [];
-  for (const p of m.pages ? m.pages(portfolio) : [{ path: '', title: m.title, body: m.render(portfolio) }]) {
+  for (const p of m.pages ? m.pages(route(portfolio)) : [{ path: '', title: m.title, body: m.render(route(portfolio)) }]) {
     const url = `/versions/${s}/${p.path ? p.path + '/' : ''}`;
     byslug[s].push(url);
-    pages.set(url, `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>${p.title}</title></head><body>${p.body}</body></html>`);
+    pages.set(url, `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>${p.title}</title></head><body>${seal(s, p.body)}</body></html>`);
   }
 }
 /* Rutas del sitio que existen fuera de las versiones revisadas. */
@@ -70,10 +71,12 @@ const spy = () => {
   hit(w.AudioContext && w.AudioContext.prototype, 'suspend'); hit(w.AudioContext && w.AudioContext.prototype, 'resume'); hit(w.AudioContext && w.AudioContext.prototype, 'close');
   hit(w.Storage.prototype, 'setItem'); hit(w.Element.prototype, 'scrollIntoView'); hit(w.Element.prototype, 'requestFullscreen');
   w.speechSynthesis && (w.SpeechSynthesis.prototype.speak = () => { w.__fx++; }, w.SpeechSynthesis.prototype.cancel = () => { w.__fx++; });
-  w.open = () => { w.__fx++; return null; }; w.print = () => { w.__fx++; };
+  const inside = u => { try { const x = new URL(String(u), location.href); return /^(blob|data):$/.test(x.protocol) || x.origin === location.origin && /^\/versions\//.test(x.pathname); } catch { return true; } };
+  w.__out = [];
+  w.open = u => { w.__fx++; if (!inside(u)) w.__out.push(String(u)); return null; }; w.print = () => { w.__fx++; };
   w.alert = w.prompt = w.confirm = () => { w.__dialog = true; w.__fx++; return null; };
   if (navigator.clipboard) navigator.clipboard.writeText = () => { w.__fx++; return Promise.resolve(); };
-  if (w.navigation) w.navigation.addEventListener('navigate', e => { w.__fx++; if (e.cancelable && !e.destination.sameDocument) e.preventDefault(); });
+  if (w.navigation) w.navigation.addEventListener('navigate', e => { w.__fx++; if (!inside(e.destination.url)) w.__out.push(e.destination.url); if (e.cancelable && !e.destination.sameDocument) e.preventDefault(); });
 };
 
 /** Prueba los controles de la página; devuelve los que no hacen nada. */
@@ -132,7 +135,7 @@ const probe = async only => {
     }
     if (!ok) bad.push([i, name(e)]);
   }
-  return { bad, n: L.length, dialog: !!w.__dialog };
+  return { bad, n: L.length, dialog: !!w.__dialog, out: [...new Set(w.__out)] };
 };
 
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
@@ -175,6 +178,7 @@ await Promise.all(Array.from({ length: Math.min(Number(process.env.JOBS || 5), q
       try {
         const r = await p.evaluate(probe, null);
         controls += r.n;
+        for (const u of r.out) out.push(`${url} saca de la versión: ${u}`);
         if (r.dialog) out.push(`${url} usa alert/confirm/prompt`);
         for (const [i, name] of r.bad.slice(0, 40)) {
           const q = await open(url);

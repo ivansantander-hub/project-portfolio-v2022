@@ -8,7 +8,7 @@
  * GENERADA desde src/data/portfolio.mjs.
  */
 
-import { esc } from './_shared.mjs';
+import { esc, projectUrl } from './_shared.mjs';
 
 function shotImg(/** @type {import('../portfolio.types.d.ts').CaseMedia} */ m) {
   if (m.kind === 'phones') {
@@ -65,7 +65,7 @@ ${cases}
   </section>
 
   <section id="proyectos"><h2>${esc(p.copy.projectsTitle)}</h2><p class="sub">${esc(p.copy.projectsIntro)}</p>
-    <div class="panel pad"><ul class="big">${p.projects.map(pr => `<li><b>${esc(pr.title)}</b> <span class="t">— ${esc(pr.note)}</span></li>`).join('')}</ul></div>
+    <div class="panel pad"><ul class="big">${p.projects.map(pr => `<li><b><a href="${projectUrl(pr)}">${esc(pr.title)}</a></b> <span class="t">— ${esc(pr.note)}</span></li>`).join('')}</ul></div>
   </section>
 
   <section id="contacto"><h2>${esc(p.copy.contactHeading)}</h2>
@@ -77,7 +77,7 @@ ${cases}
   </section>
 
   <footer class="foot">Versión «Aurora / Mesh gradient» (~2021): fondo oscuro con manchas de color difusas (una aurora animada), brillos vivos y titulares con degradado. La estética SaaS que dominó la web moderna. Mueve el ratón.<br>
-  Todas las versiones: <a href="/versions/">/versions/</a> · Sitio actual: <a href="/">ivansantander.com</a></footer>
+  Todas las versiones: <a href="/versions/">/versions/</a> · Todo el portafolio: <a href="/">ivansantander.com</a></footer>
 </main>
 
 <script>

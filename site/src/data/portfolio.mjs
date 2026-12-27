@@ -12,6 +12,8 @@
  * aquí y se recompila — nunca en el markup de cada versión.
  */
 
+import { works } from './work.mjs';
+
 /** @type {import('./portfolio.types.d.ts').Portfolio} */
 export const portfolio = {
   profile: {
@@ -197,21 +199,8 @@ export const portfolio = {
     { title: 'Raspberry Pi y electrónica', desc: 'Proyectos con placas, sensores y circuitos.' },
   ],
 
-  projects: [
-    { slug: 'avatar-studio', short: 'Avatar Studio', title: 'Un estudio que produce y publica videos cortos con IA', note: 'Autor único · producto, arquitectura, código y dirección' },
-    { slug: 'kinora', short: 'Kinora', title: 'Un estudio creativo donde la IA propone y la persona aprueba', note: 'Product owner y desarrollador' },
-    { slug: 'mini-astro', short: 'mini-astro', title: 'Un generador de sitios estáticos propio', note: 'Autor único · mini-astro' },
-    { slug: 'super-8', short: 'Super 8', title: 'Animación 3D escrita en código', note: 'Autor único · escenas, rig, render y sitio' },
-    { slug: 'mark-1', short: 'Mark-1', title: 'Piezas reales diseñadas en código', note: 'Autor único · modelado, planos y cálculo · Mark-1' },
-    { slug: 'modo-7', short: 'Modo 7', title: 'Emuladores y juegos en el navegador, de C a WebAssembly', note: 'Autor único · CHIP-8, RetroArch, DOOM y Quake · Modo 7' },
-    { slug: 'megabyte', short: 'megabyte', title: 'Un agente de terminal con modelos locales', note: 'Autor único de la capa megabyte' },
-    { slug: 'sgc', short: 'Talonaria', title: 'Talonaria: un ERP multi-tenant para pymes', note: 'Autor único · diseño, arquitectura y desarrollo' },
-    { slug: 'english', short: 'English', title: 'Una app para practicar inglés a diario', note: 'Autor único · diseño y desarrollo' },
-    { slug: 'eco-loop', short: 'eco-loop', title: 'Dos IAs conversando entre ellas', note: 'Autor único · experimento' },
-    { slug: 'scrum-poker', short: 'Scrum Poker', title: 'Planning poker en tiempo real', note: 'Autor único · tiempo real' },
-    { slug: 'blog-26', short: 'blog-26', title: 'El historial de versiones que rehice tres veces', note: 'Autor único · diseño y desarrollo' },
-    { slug: 'plataforma', short: 'Plataforma', title: 'Convertir pantallas escritas a mano en una plataforma configurable', note: 'Technical Lead · arquitectura y equipo' },
-  ],
+  /* Salen de src/content/work/*.es.md: un archivo nuevo es un proyecto nuevo. */
+  projects: works,
 
   copy: {
     casesTitle: 'Trabajo en empresa',

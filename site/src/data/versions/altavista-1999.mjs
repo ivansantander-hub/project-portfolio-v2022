@@ -154,7 +154,7 @@ function homeMain(/** @type {import('../portfolio.types.d.ts').Portfolio} */ p) 
         <span class="rnum">${i + 1}.</span>
         <a class="rtitle" href="${r.href}">${esc(r.title)}</a>
         <div class="rsnippet">${esc(r.snippet)}</div>
-        <div class="rmeta"><a class="rurl" href="${r.href}">${esc(r.rurl)}</a> - size ${m.size} - ${m.date} - ${r.lang} - <a class="xlate" href="${/sobre/.test(r.href) ? '/en/about/' : /contacto/.test(r.href) ? '/en/' : '/en/work/'}" hreflang="en">[Traducir]</a></div>
+        <div class="rmeta"><a class="rurl" href="${r.href}">${esc(r.rurl)}</a> - size ${m.size} - ${m.date} - ${r.lang} - <a class="xlate" href="#todo" hreflang="en">[Traducir]</a></div>
       </li>`;
   }).join('\n');
 
@@ -178,7 +178,7 @@ function trabajoMain(/** @type {import('../portfolio.types.d.ts').Portfolio} */ 
             ${c.link ? `<a class="rtitle" href="${esc(c.link.href)}" target="_blank" rel="noopener noreferrer">` : '<b class="rtitle" style="color:inherit;text-decoration:none">'}${esc(c.name)} &mdash; ${esc(c.meta)}${c.link ? '</a>' : '</b>'}
             <div class="rsnippet">${esc(c.description)}</div>
             <div class="rstack"><b>Hecho con:</b> ${esc(c.stack.join(', '))}</div>
-            <div class="rmeta"><span class="rurl">${c.link ? esc(c.link.href.replace(/^https?:\/\//, '').replace(/\/$/, '')) : 'www.ivansantander.com/trabajo/' + esc(c.slug)}</span> - size ${m.size} - ${m.date} - Spanish - <a class="xlate" href="/en/work/" hreflang="en">[Traducir]</a></div>
+            <div class="rmeta"><span class="rurl">${c.link ? esc(c.link.label.replace(/^https?:\/\//, '').replace(/\/$/, '')) : 'www.ivansantander.com/trabajo/' + esc(c.slug)}</span> - size ${m.size} - ${m.date} - Spanish - <a class="xlate" href="#todo" hreflang="en">[Traducir]</a></div>
           </td>
         </tr>`;
   }).join('\n');

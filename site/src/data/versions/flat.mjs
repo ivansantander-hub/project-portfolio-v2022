@@ -13,7 +13,7 @@
  * parallax, Centro de Control, colores de sistema, tipografía fina.
  */
 
-import { esc } from './_shared.mjs';
+import { esc, projectUrl } from './_shared.mjs';
 
 /** Celda de lista agrupada de iOS 7. */
 function cell(opts) {
@@ -73,7 +73,7 @@ function scSobre(p) {
 }
 
 function scProyectos(p) {
-  return group('PROYECTOS PROPIOS', p.projects.map(pr => cell({ title: esc(pr.title), sub: esc(pr.note) })), p.copy.projectsIntro);
+  return group('PROYECTOS PROPIOS', p.projects.map(pr => cell({ title: esc(pr.title), sub: esc(pr.note), href: projectUrl(pr) })), p.copy.projectsIntro);
 }
 
 function scContacto(p) {
@@ -148,7 +148,7 @@ export default {
     <div class="cc-note">Centro de Control — desliza el brillo o enciende la linterna.</div>
   </div>
 
-  <footer class="appfoot">Versión «Flat Design» (iOS 7, 2013). Apple abandonó el esqueumorfismo: tipografía fina, colores vivos, barras translúcidas, parallax y Centro de Control. Presentado en la WWDC el 10 de junio de 2013; lanzado el 18 de septiembre; dirigido por Jony Ive.<br>Todas las versiones: <a href="/versions/">/versions/</a> · Sitio actual: <a href="/">ivansantander.com</a></footer>
+  <footer class="appfoot">Versión «Flat Design» (iOS 7, 2013). Apple abandonó el esqueumorfismo: tipografía fina, colores vivos, barras translúcidas, parallax y Centro de Control. Presentado en la WWDC el 10 de junio de 2013; lanzado el 18 de septiembre; dirigido por Jony Ive.<br>Todas las versiones: <a href="/versions/">/versions/</a> · Todo el portafolio: <a href="/">ivansantander.com</a></footer>
 </div>
 
 <script>

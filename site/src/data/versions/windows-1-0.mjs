@@ -32,7 +32,7 @@
  * CGA/EGA. Tipografía de sistema bitmap (no libre) → fallback monoespaciado.
  */
 
-import { esc, shotImg } from './_shared.mjs';
+import { esc, shotImg, projectUrl } from './_shared.mjs';
 
 const BASE = '/versions/windows-1-0/';
 const url = (/** @type {string} */ path) => (path ? BASE + path + '/' : BASE);
@@ -99,7 +99,7 @@ function proyectosMain(/** @type {import('../portfolio.types.d.ts').Portfolio} *
   return `        <h1>${esc(p.copy.projectsTitle)}</h1>
         <p class="lead">${esc(p.copy.projectsIntro)}</p>
         <ul class="list">
-${p.projects.map(pr => `          <li>${esc(pr.title)} <span class="t">&mdash; ${esc(pr.note)}</span></li>`).join('\n')}
+${p.projects.map(pr => `          <li><a href="${projectUrl(pr)}">${esc(pr.title)}</a> <span class="t">&mdash; ${esc(pr.note)}</span></li>`).join('\n')}
         </ul>`;
 }
 
@@ -120,7 +120,7 @@ function contactoMain(/** @type {import('../portfolio.types.d.ts').Portfolio} */
  * programas (secciones). Cada entrada abre su panel.
  * @param {string} active ruta de la sección activa, para resaltarla
  */
-function execListing(active) {
+function execListing(active, /** @type {import('../portfolio.types.d.ts').Portfolio} */ p) {
   const line = (/** @type {string} */ href, /** @type {string} */ file, /** @type {string} */ desc, /** @type {boolean} */ on, /** @type {boolean} */ ext) =>
     `      <a class="ex-row${on ? ' sel' : ''}" href="${href}"${ext ? ' target="_blank" rel="noopener noreferrer"' : ''}><span class="ex-nm">${file}</span><span class="ex-ds">${desc}</span></a>`;
   const progs = NAV.map(n => line(url(n.path), n.file, n.desc, n.path === active, false)).join('\n');
@@ -129,10 +129,10 @@ function execListing(active) {
     <div class="ex-list">
 ${line(url(''), 'IVAN     &lt;DIR&gt;', 'Portafolio (este directorio)', active === '' && false, false)}
 ${progs}
-      <a class="ex-row" href="https://www.linkedin.com/in/ivan-santander/" target="_blank" rel="noopener noreferrer"><span class="ex-nm">LINKEDIN.URL</span><span class="ex-ds">Perfil en LinkedIn</span></a>
-      <a class="ex-row" href="https://github.com/ivansantander-hub" target="_blank" rel="noopener noreferrer"><span class="ex-nm">GITHUB.URL</span><span class="ex-ds">C&oacute;digo en GitHub</span></a>
+      <a class="ex-row" href="${esc(p.links.linkedin)}" target="_blank" rel="noopener noreferrer"><span class="ex-nm">LINKEDIN.URL</span><span class="ex-ds">Perfil en LinkedIn</span></a>
+      <a class="ex-row" href="${esc(p.links.github)}" target="_blank" rel="noopener noreferrer"><span class="ex-nm">GITHUB.URL</span><span class="ex-ds">C&oacute;digo en GitHub</span></a>
       <a class="ex-row" href="/versions/"><span class="ex-nm">VERSIONS &lt;DIR&gt;</span><span class="ex-ds">Otras versiones del portafolio</span></a>
-      <a class="ex-row" href="/"><span class="ex-nm">SITIO    .URL</span><span class="ex-ds">ivansantander.com (sitio actual)</span></a>
+      <a class="ex-row" href="/"><span class="ex-nm">SITIO    .URL</span><span class="ex-ds">ivansantander.com (todo el portafolio)</span></a>
     </div>`;
 }
 
@@ -165,7 +165,7 @@ ${menus.map(m => `        <div class="menu" data-menu><button class="mt">${m.lab
 function execWindow(/** @type {import('../portfolio.types.d.ts').Portfolio} */ p, /** @type {string} */ active, /** @type {boolean} */ home) {
   const verItems = NAV.map(n => `<a href="${url(n.path)}"${n.path === active ? ' class="on"' : ''}>${n.desc}</a>`).join('');
   const menus = [
-    { label: '<u>A</u>rchivo', drop: `<a href="${url('trabajo')}">Correr programa&hellip;</a><a href="/">Abrir sitio actual</a><div class="sep"></div><button data-action="close">Salir</button>` },
+    { label: '<u>A</u>rchivo', drop: `<a href="${url('trabajo')}">Correr programa&hellip;</a><a href="/">Abrir todo el portafolio</a><div class="sep"></div><button data-action="close">Salir</button>` },
     { label: '<u>V</u>er', drop: verItems },
     { label: 'E<u>s</u>pecial', drop: `<a href="/versions/">Otras versiones&hellip;</a><a href="${url('sobre')}">Acerca de esta versi&oacute;n</a>` },
   ];
@@ -173,7 +173,7 @@ function execWindow(/** @type {import('../portfolio.types.d.ts').Portfolio} */ p
     <div class="titlebar">${CTRLBOX}<span class="wtitle">MS-DOS Executive</span><span class="tspacer" aria-hidden="true"></span></div>
 ${menubar(menus)}
     <div class="pane">
-${execListing(active)}${home ? '\n' + execHomeExtra(p) : ''}
+${execListing(active, p)}${home ? '\n' + execHomeExtra(p) : ''}
     </div>
     <div class="sbar" aria-hidden="true"><span class="sb-ar">&#9650;</span><span class="sb-th"></span><span class="sb-ar">&#9660;</span></div>
   </section>`;
@@ -196,7 +196,7 @@ ${content}
         ventanas en <b>mosaico</b> (nunca solapadas), shell <b>MS-DOS Executive</b> (una lista de programas en texto), paleta
         CGA/EGA, men&uacute;s hacia abajo y una <b>caja de control</b> en vez de botones min/max. Aqu&iacute; el panel de la
         izquierda es la Executive: elige un programa y su panel se muestra al lado. Fuente: Wikipedia, &laquo;Windows 1.0&raquo;.</p>
-        <p>Todas las versiones: <a href="/versions/">/versions/</a> &middot; Sitio actual: <a href="/">ivansantander.com</a></p>
+        <p>Todas las versiones: <a href="/versions/">/versions/</a> &middot; Todo el portafolio: <a href="/">ivansantander.com</a></p>
       </div>
     </main>
     <div class="sbar" aria-hidden="true"><span class="sb-ar">&#9650;</span><span class="sb-th"></span><span class="sb-ar">&#9660;</span></div>

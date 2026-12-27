@@ -139,7 +139,7 @@ export default {
       { k: 'doc', n: 'Aficiones', at: 7, b: [H(c.hobbiesTitle), ...notes(p.hobbies)] },
       { k: 'blank', n: 'Blank Document', at: 11 },
       { k: 'doc', n: 'Carta a Iván', at: 12, b: [H(c.contactHeading), P(c.contactBody), { t: 'Escribirle por LinkedIn', h: p.links.linkedin }, { t: 'Ver su GitHub', h: p.links.github }, P(p.profile.location), P('O llévame a la bandeja de salida con COPY.')] },
-      { k: 'dir', n: 'Directory', at: 16, kids: [{ k: 'doc', n: 'Todas las versiones', h: '/versions/' }, { k: 'doc', n: 'ivansantander.com', h: '/' }, { k: 'doc', n: 'LinkedIn', h: p.links.linkedin }, { k: 'doc', n: 'GitHub', h: p.links.github }] },
+      { k: 'dir', n: 'Directory', at: 16, kids: [{ k: 'doc', n: 'Todas las versiones', h: '/versions/' }, { k: 'doc', n: 'ivansantander.com', h: '#todo' }, { k: 'doc', n: 'LinkedIn', h: p.links.linkedin }, { k: 'doc', n: 'GitHub', h: p.links.github }] },
       { k: 'in', n: 'In-basket', at: 17, kids: [{ k: 'doc', n: 'Bienvenida', b: [H('Bienvenida a la oficina'), P('Esta máquina no tiene menús que explorar. Tiene cosas sobre un escritorio y teclas que actúan sobre ellas.'), P('Prueba esto: elige este párrafo, oprime BOLD y luego LARGER. Después lleva este documento a la impresora.')] }] },
       { k: 'out', n: 'Out-basket', at: 18 },
       { k: 'printer', n: 'Láser del pasillo', at: 19 },

@@ -6,7 +6,7 @@
  * No hay cifras inventadas: los commits se arman con las líneas de cada archivo y así se dice.
  * El logotipo de texto está hecho con CSS. Fuente de fechas: github.blog (We Launched, 2008).
  */
-import { esc, projectUrl } from './_shared.mjs';
+import { esc, plainUrl, projectUrl } from './_shared.mjs';
 
 /** @typedef {import('../portfolio.types.d.ts').Portfolio} Portfolio */
 /** @typedef {{n:string,d:string,w:string,url?:string,ext?:string,f:Record<string,string>,c:[string,string,string,string][]}} Repo */
@@ -29,7 +29,7 @@ function repos(/** @type {Portfolio} */ p) {
   add('metodo', `${p.copy.waysTitle}. ${p.copy.leadershipTitle}`, 'Las reglas se leen en orden, pero no se aplican en orden.', { ...Object.fromEntries(p.waysOfWorking.map(x => [`trabajo/${slug(x.title)}.md`, `# ${x.title}\n\n${x.desc}`])), ...Object.fromEntries(p.leadership.map(x => [`equipo/${slug(x.title)}.md`, `# ${x.title}\n\n${x.desc}`])), 'LEEME.md': `# ${p.copy.waysTitle}\n\n${p.waysOfWorking.map(x => `* ${x.title}`).join('\n')}\n\n## ${p.copy.leadershipTitle}\n${p.leadership.map(x => `* ${x.title}`).join('\n')}` });
   add('stack', p.copy.stackTitle, 'Una carpeta por grupo y una línea por herramienta.', { ...Object.fromEntries(p.stackGroups.map(g => [`${slug(g.label)}.txt`, g.items.join('\n')])), 'LEEME.md': `# ${p.copy.stackTitle}\n\n${p.stackGroups.map(g => `* ${g.label}: ${g.items.join(', ')}`).join('\n')}` });
   add('fuera-del-trabajo', p.copy.hobbiesTitle, 'Rama paralela. No se une a la principal.', { ...Object.fromEntries(p.hobbies.map(h => [`${slug(h.title)}.md`, `# ${h.title}\n\n${h.desc}`])), 'LEEME.md': `# ${p.copy.hobbiesTitle}\n\n${p.hobbies.map(h => `* ${h.title}`).join('\n')}` });
-  for (const x of p.projects) add(slug(x.short), x.title, `${p.copy.projectsIntro} Este es ${x.short}.`, { 'AUTOR.txt': x.note.split(' · ').join('\n'), 'caso.url': `${projectUrl(x)}`, 'LEEME.md': `# ${x.short}\n\n${x.title}.\n\n${x.note}.\n\nEl caso completo está en ${projectUrl(x)}` }, {}, { url: projectUrl(x) });
+  for (const x of p.projects) add(slug(x.short), x.title, `${p.copy.projectsIntro} Este es ${x.short}.`, { 'AUTOR.txt': x.note.split(' · ').join('\n'), 'caso.url': `ivansantander.com/${x.slug}`, 'LEEME.md': `# ${x.short}\n\n${x.title}.\n\n${x.note}.\n\nEl caso completo está en el botón de arriba.` }, {}, { url: projectUrl(x) });
   return r;
 }
 
@@ -80,7 +80,7 @@ footer{border-top:1px solid #ccc;background:#fff;color:#777}
 
 function render(/** @type {Portfolio} */ p) {
   const R = repos(p);
-  const user = p.links.github.split('/').pop() || '';
+  const user = plainUrl(p.links.github).split('/').pop() || '';
   const years = p.experience.map(j => { const y = [...j.period.matchAll(/(\d{4})/g)].map(m => Number(m[1])); return [j.org, y[0], /presente/.test(j.period) ? 0 : y[1] || y[0], j.period]; });
   return `${STYLE}
 <header><div class="w"><a class="lg" href="#inicio"><span><b>github</b><small>social code hosting</small></span></a><form id="sf"><input type="search" id="q" aria-label="Buscar en los repositorios" placeholder="Buscar repositorios" autocomplete="off"><button>Buscar</button></form></div></header>
@@ -98,7 +98,7 @@ function commits(r,mine){var a=r.c.map(function(c,i){return{m:c[0],f:c[1],t:c[2]
 function files(r,mine){var f=Object.assign({},r.f);if(mine&&S.f[r.n])S.f[r.n].forEach(function(x){f[x.f]=x.t});return f}
 /* Texto de los archivos: siempre textContent. */
 function code(t,add){var d=el('div','fi');if(/^img:/.test(t)){var m=t.slice(4).split('|'),g=el('img');g.src=m[0];g.alt=m[1];d.appendChild(g);return d}var p=el('pre');t.split('\\n').forEach(function(l,i){p.append(el('i','',i+1),el('span',add?'ad':'',(add?'+ ':'')+l))});d.appendChild(p);return d}
-function md(t){var o=el('div'),u=null;t.split('\\n').forEach(function(l){var m;if(m=l.match(/^(#+) (.*)/)){u=null;o.appendChild(el(m[1].length>1?'h3':'h2','',m[2]));return}if(m=l.match(/^\\* (.*)/)){if(!u)o.appendChild(u=el('ul'));u.appendChild(el('li','',m[1]));return}if(/^  \\S/.test(l)&&u){u.lastChild.append(' '+l.trim());return}u=null;if(!l.trim())return;var p=el('p'),x=l.split(/(\\/trabajo\\/[\\w-]+\\/|https?:\\S+)/);x.forEach(function(s){p.append(/^(\\/trabajo|http)/.test(s)?lnk(s,s):s)});o.appendChild(p)});return o}
+function md(t){var o=el('div'),u=null;t.split('\\n').forEach(function(l){var m;if(m=l.match(/^(#+) (.*)/)){u=null;o.appendChild(el(m[1].length>1?'h3':'h2','',m[2]));return}if(m=l.match(/^\\* (.*)/)){if(!u)o.appendChild(u=el('ul'));u.appendChild(el('li','',m[1]));return}if(/^  \\S/.test(l)&&u){u.lastChild.append(' '+l.trim());return}u=null;if(!l.trim())return;var p=el('p'),x=l.split(/(#caso-[\\w-]+|https?:\\S+)/);x.forEach(function(s){p.append(/^(#caso-|http)/.test(s)?lnk(s,window.LECTOR.pretty(s)):s)});o.appendChild(p)});return o}
 function home(){V.textContent='';var g=el('div','du'),a=el('div'),b=el('div');a.append(el('h1','','Repositorios'),el('p','','Cada proyecto y cada parte del portafolio es un repositorio. Ábrelo, haz un fork y cambia algo.'));var u=el('ul','rl');R.forEach(function(r){var l=el('li');l.append(lnk('#'+r.n,r.n),el('p','',r.d),el('small','',r.c.length+' commits'+(S.w[r.n]?', la sigues':'')+(S.f[r.n]?', tienes una copia':'')));u.appendChild(l)});a.appendChild(u);
 var m=el('div','bx');m.append(el('h2','',ME.n),el('p','',ME.r+'. '+ME.l+'.'),lnk(ME.gh,'GitHub'),' | ',lnk(ME.li,'LinkedIn'));b.appendChild(m);var c=el('div','bx');c.append(el('h2','',ME.h),el('p','',ME.b));b.appendChild(c);var w=el('div','bx');w.appendChild(el('h2','','Tu tablero'));var k=Object.keys(S.w).concat(Object.keys(S.f).filter(function(n){return!S.w[n]}));if(!k.length)w.appendChild(el('p','','Todavía no sigues ningún repositorio. En cada uno puedes pulsar «watch» o «fork».'));k.forEach(function(n){var q=el('p');q.append(lnk('#'+n,n),S.f[n]?' (visitante/'+n+')':'');w.appendChild(q)});b.appendChild(w);g.append(a,b);V.appendChild(g)}
 var TB=[['','Archivos'],['paradas','Commits'],['red','Red'],['wiki','Wiki'],['graficos','Gráficos']];

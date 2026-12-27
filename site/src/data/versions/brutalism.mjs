@@ -10,7 +10,7 @@
  * tamaño de ventana, contador de visitas real). GENERADA desde portfolio.mjs.
  */
 
-import { esc } from './_shared.mjs';
+import { esc, projectUrl } from './_shared.mjs';
 
 /** @type {import('../portfolio.types.d.ts').VersionRenderer} */
 export default {
@@ -95,7 +95,7 @@ ${p.hobbies.map(h => `      <li><b>${esc(h.title)}:</b> ${esc(h.desc)}</li>`).jo
     <h2>PROYECTOS PROPIOS</h2>
     <p>${esc(p.copy.projectsIntro)}</p>
     <ol>
-${p.projects.map(pr => `      <li><b>${esc(pr.title)}</b> — ${esc(pr.note)}</li>`).join('\n')}
+${p.projects.map(pr => `      <li><b><a href="${projectUrl(pr)}">${esc(pr.title)}</a></b> — ${esc(pr.note)}</li>`).join('\n')}
     </ol>
   </section>
 
@@ -113,7 +113,7 @@ ${p.projects.map(pr => `      <li><b>${esc(pr.title)}</b> — ${esc(pr.note)}</l
   <hr>
   <footer>
     <p>VERSIÓN «BRUTALISMO WEB» (~2014). Crudo y directo, estructura expuesta, alto contraste, tipografía de sistema y monoespacio. Una reacción contra el pulido de la web comercial. Pulsa DESNUDAR para ver que debajo solo hay HTML.</p>
-    <p>Todas las versiones: <a href="/versions/">/versions/</a> · Sitio actual: <a href="/">ivansantander.com</a></p>
+    <p>Todas las versiones: <a href="/versions/">/versions/</a> · Todo el portafolio: <a href="/">ivansantander.com</a></p>
   </footer>
 </div>
 

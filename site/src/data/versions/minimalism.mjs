@@ -9,7 +9,7 @@
  * GENERADA desde src/data/portfolio.mjs.
  */
 
-import { esc } from './_shared.mjs';
+import { esc, projectUrl } from './_shared.mjs';
 
 function shotImg(/** @type {import('../portfolio.types.d.ts').CaseMedia} */ m) {
   const im = m.kind === 'phones' ? m.images[1] : m.images[0];
@@ -82,7 +82,7 @@ ${cases}
     <div class="num">03</div>
     <h2>${esc(p.copy.projectsTitle)}</h2>
     <p class="intro">${esc(p.copy.projectsIntro)}</p>
-    <ol class="projs">${p.projects.map(pr => `<li><b>${esc(pr.title)}</b> <span>${esc(pr.note)}</span></li>`).join('')}</ol>
+    <ol class="projs">${p.projects.map(pr => `<li><b><a href="${projectUrl(pr)}">${esc(pr.title)}</a></b> <span>${esc(pr.note)}</span></li>`).join('')}</ol>
   </section>
 
   <section id="contacto" class="block">
@@ -98,7 +98,7 @@ ${cases}
 
   <footer class="foot">
     <p>Versión «Minimalismo» (~2015): mucho espacio en blanco, tipografía fina, casi sin color y máxima contención. Menos, pero mejor.</p>
-    <p>Todas las versiones: <a href="/versions/">/versions/</a> · Sitio actual: <a href="/">ivansantander.com</a></p>
+    <p>Todas las versiones: <a href="/versions/">/versions/</a> · Todo el portafolio: <a href="/">ivansantander.com</a></p>
   </footer>
 </main>
 

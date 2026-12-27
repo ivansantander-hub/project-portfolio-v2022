@@ -9,7 +9,7 @@
  * Fuentes: Wikipedia («UseModWiki», «History of Wikipedia»: primera edición
  * conservada, 15 de enero de 2001) y capturas de 2001 en Wikimedia Commons.
  */
-import { esc, projectUrl } from './_shared.mjs';
+import { esc, plainUrl, projectUrl } from './_shared.mjs';
 
 /** @typedef {import('../portfolio.types.d.ts').Portfolio} Portfolio */
 
@@ -58,9 +58,9 @@ ${p.facts.map(f => `* '''${f.k}:''' ${f.v}`).join('\n')}
 == Véase también ==
 TrayectoriA, TrabajoEnEmpresa, ProyectosPropios, ComoTrabaja, ComoLidera, CajaDeHerramientas, FueraDelTrabajo, ComoContactarlo`;
   A.TrabajoEnEmpresa = `${p.copy.casesIntro}\n\n${p.cases.map(c => `* ${cn(c)}: ${c.meta}`).join('\n')}\n\nVolver a IvanSantander.`;
-  p.cases.forEach(c => { A[cn(c)] = `'''${c.name}''' (${c.meta}). ${c.description}\n\n${c.media.images.map(m => m.src).join(' ')}\n\nHecho con ${c.stack.join(', ')}. Ver CajaDeHerramientas.${c.link ? `\n\nEnlace externo: [${c.link.href} ${c.link.label}]` : ''}\n\nOtros casos: ${p.cases.filter(x => x !== c).map(cn).join(', ')}`; });
+  p.cases.forEach(c => { A[cn(c)] = `'''${c.name}''' (${c.meta}). ${c.description}\n\n${c.media.images.map(m => m.src).join(' ')}\n\nHecho con ${c.stack.join(', ')}. Ver CajaDeHerramientas.${c.link ? `\n\nEnlace externo: [${plainUrl(c.link.href)} ${c.link.label}]` : ''}\n\nOtros casos: ${p.cases.filter(x => x !== c).map(cn).join(', ')}`; });
   A.ProyectosPropios = `${p.copy.projectsIntro}\n\n${p.projects.map(r => `* ${pn(r)}: ${r.title}`).join('\n')}`;
-  p.projects.forEach((r, i) => { A[pn(r)] = `'''${r.short}''': ${r.title}.\n\n${r.note}.\n\nEl caso completo: [${projectUrl(r)} ${r.short} en ivansantander.com]\n\n''Este artículo es un esbozo. Puedes ampliarlo.''\n\nSiguiente en la repisa: ${pn(p.projects[(i + 1) % p.projects.length])}. Todos: ProyectosPropios.`; });
+  p.projects.forEach((r, i) => { A[pn(r)] = `'''${r.short}''': ${r.title}.\n\n${r.note}.\n\nEl caso completo: [${projectUrl(r)} ${r.short}]\n\n''Este artículo es un esbozo. Puedes ampliarlo.''\n\nSiguiente en la repisa: ${pn(p.projects[(i + 1) % p.projects.length])}. Todos: ProyectosPropios.`; });
   A.TrayectoriA = `Los lugares por donde ha pasado IvanSantander, del más reciente al más antiguo.\n\n${p.experience.map(j => `* ${jn(j.org)} (${j.period})`).join('\n')}`;
   p.experience.forEach((j, i) => { const n = p.experience[i + 1], c = p.cases.find(x => camel(x.name) === jn(j.org)); A[jn(j.org)] = `'''${j.org}'''. Allí trabajó IvanSantander: ${j.period}.\n\n${j.roles.map(r => `* '''${r.title}''' ${r.desc}`).join('\n')}${c ? `\n\nTambién hay un artículo del producto: ${cn(c)}.` : ''}\n\n${n ? `Antes de eso: ${jn(n.org)}.` : 'Antes de eso, la enciclopedia no tiene registros.'} Ver TrayectoriA.`; });
   A.ComoTrabaja = `${bl(p.waysOfWorking)}\n\nVer también ComoLidera.`;
@@ -68,7 +68,7 @@ TrayectoriA, TrabajoEnEmpresa, ProyectosPropios, ComoTrabaja, ComoLidera, CajaDe
   A.CajaDeHerramientas = p.stackGroups.map(g => `== ${g.label} ==\n${g.items.join(', ')}`).join('\n\n');
   A.FueraDelTrabajo = `${bl(p.hobbies)}\n\nAlgunos de esos ratos terminaron en ProyectosPropios.`;
   A.EnNumeros = p.numbers.map(n => `* '''${n.value}''' ${n.label}`).join('\n');
-  A.ComoContactarlo = `${p.copy.contactHeading} ${p.copy.contactBody}\n\n* [${p.links.linkedin} LinkedIn]\n* [${p.links.github} GitHub]`;
+  A.ComoContactarlo = `${p.copy.contactHeading} ${p.copy.contactBody}\n\n* [${plainUrl(p.links.linkedin)} LinkedIn]\n* [${plainUrl(p.links.github)} GitHub]`;
   A.MedellinColombia = 'Ciudad donde vive IvanSantander. Para el resto del artículo hace falta alguien con tiempo y con ganas de discutir sobre el clima. ¿Tú?\n\nVer HistoriaDelTinto.';
   A.EnsayoClinico = 'Estudio que prueba un tratamiento en personas con un plan escrito, datos bien tomados y mucha paciencia. Las herramientas de CasoLearup acompañan a los equipos que los hacen.';
   A.HistoriaDelTinto = "En Colombia, el '''tinto''' es café negro y no vino. Este dato ha salvado más de un almuerzo de negocios.\n\nTodavía no existe el aviso de «cita requerida», así que hay que creernos.";
@@ -86,7 +86,7 @@ TrayectoriA, TrabajoEnEmpresa, ProyectosPropios, ComoTrabaja, ComoLidera, CajaDe
 /** Marcado UseMod a HTML. Corre en el build (portada) y en el navegador. Escapa primero, siempre. */
 function wiki(/** @type {string} */ src, /** @type {(n:string)=>boolean} */ has) {
   const e = (/** @type {string} */ s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'), hold = /** @type {string[]} */ ([]), keep = (/** @type {string} */ h) => '\u0001' + (hold.push(h) - 1) + '\u0002', ok = (/** @type {string} */ u) => /^(https?:\/\/|\/(?!\/))[^\s"'<>]*$/.test(u);
-  const inl = (/** @type {string} */ s) => e(s).replace(/\[(\S+) ([^\]]+)\]/g, (m, u, t) => ok(u) ? keep('<a href="' + u + '"' + (u[0] === '/' ? '' : ' target="_blank" rel="noopener noreferrer"') + '>[' + t + ']</a>') : m).replace(/(^|\s)(\/img\/portafolio\/[\w-]+\.webp)/g, (m, a, u) => a + keep('<img src="' + u + '" alt="Pantalla del caso">')).replace(/https?:\/\/[^\s<>&"']+/g, u => keep('<a href="' + u + '" target="_blank" rel="noopener noreferrer">' + u + '</a>')).replace(/\b[A-Z][a-z0-9]+(?:[A-Z][a-z0-9]*)+\b/g, n => keep(has(n) ? '<a href="?' + n + '">' + n + '</a>' : n + '<a href="?action=edit&amp;id=' + n + '" aria-label="Crear ' + n + '">?</a>')).replace(/'''(.+?)'''/g, '<b>$1</b>').replace(/''(.+?)''/g, '<i>$1</i>');
+  const inl = (/** @type {string} */ s) => e(s).replace(/\[(\S+) ([^\]]+)\]/g, (m, u, t) => ok(u) ? keep('<a href="' + u + '"' + (!/^http/.test(u) ? '' : ' target="_blank" rel="noopener noreferrer"') + '>[' + t + ']</a>') : m).replace(/(^|\s)(\/img\/portafolio\/[\w-]+\.webp)/g, (m, a, u) => a + keep('<img src="' + u + '" alt="Pantalla del caso">')).replace(/https?:\/\/[^\s<>&"']+/g, u => keep('<a href="' + u + '" target="_blank" rel="noopener noreferrer">' + u + '</a>')).replace(/\b[A-Z][a-z0-9]+(?:[A-Z][a-z0-9]*)+\b/g, n => keep(has(n) ? '<a href="?' + n + '">' + n + '</a>' : n + '<a href="?action=edit&amp;id=' + n + '" aria-label="Crear ' + n + '">?</a>')).replace(/'''(.+?)'''/g, '<b>$1</b>').replace(/''(.+?)''/g, '<i>$1</i>');
   let out = '', ul = false; src.split(/\n/).forEach(l => { const li = /^\*\s*(.*)/.exec(l); if (li && !ul) { out += '<ul>'; ul = true; } if (!li && ul) { out += '</ul>'; ul = false; } const h = /^==\s*(.+?)\s*==\s*$/.exec(l); if (li) out += '<li>' + inl(li[1]) + '</li>'; else if (h) out += '<h2>' + inl(h[1]) + '</h2>'; else if (/^----/.test(l)) out += '<hr>'; else if (l[0] === ':') out += '<div class="in">' + inl(l.slice(1).trim()) + '</div>'; else if (l.trim()) out += '<p>' + inl(l) + '</p>'; }); if (ul) out += '</ul>';
   return out.replace(/\u0001(\d+)\u0002/g, (_, i) => hold[+i]);
 }

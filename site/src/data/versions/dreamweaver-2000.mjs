@@ -7,7 +7,7 @@
  * una CSP que solo deja estilos e imágenes; lo escrito se queda en el navegador de quien lo escribe.
  * Fuentes: nota de prensa en whattheythink.com (nov. de 2000) y «Dreamweaver in a Nutshell», O'Reilly.
  */
-import { esc, projectUrl } from './_shared.mjs';
+import { esc, plainUrl, projectUrl } from './_shared.mjs';
 import { kit } from './_kit.mjs';
 
 /** @typedef {import('../portfolio.types.d.ts').Portfolio} Portfolio */
@@ -46,7 +46,7 @@ ${p.facts.map(f => `  <tr>\n    <td bgcolor="#e6eef5">${F}<b>${esc(f.k)}</b></fo
 <p>${F}${p.numbers.map(n => `<b>${esc(n.value)}</b> ${esc(n.label)}`).join('<br>\n')}</font></p>`),
     'trabajo.htm': page(p.copy.casesTitle, `<p>${F}${esc(p.copy.casesIntro)}</font></p>
 <table width="100%" border="0" cellpadding="10" cellspacing="0">
-${p.cases.map((c, i) => `  <tr bgcolor="${i % 2 ? '#ffffff' : '#f0f4f8'}">\n    <td width="${c.media.kind === 'phones' ? 100 : 210}" valign="top"><img src="${c.media.images[0].src}" width="${c.media.kind === 'phones' ? 90 : 200}" border="1" alt="${esc(c.media.images[0].alt)}"></td>\n    <td valign="top"><h3><font face="Georgia" color="#336699">${esc(c.name)}</font></h3>\n      <p>${F}<i>${esc(c.meta)}</i><br>${esc(c.description)}<br><b>${esc(c.stack.join(', '))}</b>${c.link ? `<br>${ext(c.link.href, c.link.label)}` : ''}</font></p></td>\n  </tr>`).join('\n')}
+${p.cases.map((c, i) => `  <tr bgcolor="${i % 2 ? '#ffffff' : '#f0f4f8'}">\n    <td width="${c.media.kind === 'phones' ? 100 : 210}" valign="top"><img src="${c.media.images[0].src}" width="${c.media.kind === 'phones' ? 90 : 200}" border="1" alt="${esc(c.media.images[0].alt)}"></td>\n    <td valign="top"><h3><font face="Georgia" color="#336699">${esc(c.name)}</font></h3>\n      <p>${F}<i>${esc(c.meta)}</i><br>${esc(c.description)}<br><b>${esc(c.stack.join(', '))}</b>${c.link ? `<br>${ext(plainUrl(c.link.href), c.link.label)}` : ''}</font></p></td>\n  </tr>`).join('\n')}
 </table>`),
     'proyectos.htm': page(p.copy.projectsTitle, `<p>${F}${esc(p.copy.projectsIntro)}</font></p>
 <table width="100%" border="1" cellpadding="5" cellspacing="0" bordercolor="#cccccc">
@@ -63,7 +63,7 @@ ${li(p.leadership)}
 <h3><font face="Georgia" color="#336699">${esc(p.copy.hobbiesTitle)}</font></h3>
 ${li(p.hobbies)}`, '#336633'),
     'contacto.htm': page(p.copy.contactTitle, `<h2 align="center"><font face="Georgia" color="#cc6600">${esc(p.copy.contactHeading)}</font></h2>
-<p align="center">${F}${esc(p.copy.contactBody)}<br><br>${ext(p.links.linkedin, 'LinkedIn')} | ${ext(p.links.github, 'GitHub')}<br><br>${esc(p.profile.location)}</font></p>`, '#993300'),
+<p align="center">${F}${esc(p.copy.contactBody)}<br><br>${ext(plainUrl(p.links.linkedin), 'LinkedIn')} | ${ext(plainUrl(p.links.github), 'GitHub')}<br><br>${esc(p.profile.location)}</font></p>`, '#993300'),
   };
 }
 
@@ -128,7 +128,7 @@ function hi(){var s=ta.value,o='',re=/<!--[\s\S]*?-->|<\/?([a-zA-Z][\w]*)((?:"[^
 function size(){var k=Math.max(1,Math.round(ta.value.length/1024*10)/10),im=K.$$('img',doc()).length*14;$('#sz').textContent=Math.round(k+im)+' K / '+Math.max(1,Math.round((k+im)/3.4))+' s a 28.8'}
 function design(){clearTimeout(t);fr.srcdoc=wrap(ta.value,1)}
 fr.addEventListener('load',function(){try{var d=doc();d.designMode='on';d.addEventListener('mousedown',function(e){sel(e.target)});d.addEventListener('mouseup',function(){var s=d.getSelection();if(s.anchorNode&&!s.isCollapsed)sel(s.anchorNode.nodeType===1?s.anchorNode:s.anchorNode.parentElement)});d.addEventListener('input',function(){clearTimeout(t);t=setTimeout(function(){push();sync()},200)});d.addEventListener('keydown',function(e){if(e.key==='F12'){e.preventDefault();A.prev()}});if(pick){var e=find(pick);if(e)return sel(e,1)}sel(d.body.querySelector('p')||d.body,1)}catch(x){}size()});
-function path(e){var p=[],b=doc().body;while(e&&e!==b){p.unshift([].indexOf.call(e.parentNode.childNodes,e));e=e.parentNode}return p}function find(p){var e=doc().body;for(var i=0;i<p.length&&e;i++)e=e.childNodes[p[i]];return e&&e.nodeType===1?e:null}
+function path(e){var p=[],b=doc().body;while(e&&e!==b&&e.parentNode){p.unshift([].indexOf.call(e.parentNode.childNodes,e));e=e.parentNode}return p}function find(p){var e=doc().body;for(var i=0;i<p.length&&e;i++)e=e.childNodes[p[i]];return e&&e.nodeType===1?e:null}
 /* Diseño -> código: se conserva la cabecera escrita y se reemplaza el cuerpo. */
 function sync(){var b=doc().body.cloneNode(true);K.$$('[data-dw]',b).forEach(function(e){e.removeAttribute('data-dw')});b.removeAttribute('data-dw');var m=/^[\s\S]*?<body[^>]*>/i.exec(ta.value);ta.value=(m?m[0]:'<html>\n<head>\n<title>Sin título</title>\n</head>\n<body>')+b.innerHTML.replace(/\s+$/,'')+'\n</body>\n</html>';L[cur]=ta.value;mark();hi();size()}
 function push(){U.push(L[cur]);if(U.length>60)U.shift();V=[]}
@@ -174,7 +174,7 @@ function log(s){var d=$('#log');d.appendChild(el('div',0,s));while(d.children.le
 function connect(cb){if(conn)return cb&&cb();if(busy)return;busy=true;var l=['> Conectando con ftp.ejemplo.invalid...','< 220 Servidor listo. Por favor no suba canciones.','> USER invitado','< 331 Contraseña no requerida: esto es de mentira','> PASV','< 227 Entering Passive Mode','< 230 Conectado'],i=0,z=setInterval(function(){log(l[i++]);if(i===l.length){clearInterval(z);busy=false;conn=true;files();msg('Conectado al servidor');cb&&cb()}},110)}
 function xfer(up){connect(function(){if(busy)return msg('Hay otra transferencia en curso');busy=true;var f=cur,b=$('#pg'),n=0,s=(up?L:R)[f]||'',z;log('> '+(up?'STOR ':'RETR ')+f);z=setInterval(function(){n=Math.min(100,n+7+Math.random()*12);b.style.width=n+'%';if(n<100)return;clearInterval(z);busy=false;if(up){R[f]=s;dirty[f]=false;K.mem('f-'+f,null,s);log('< 226 '+f+' subido ('+s.length+' bytes). Solo en tu navegador.');msg(f+' está «en línea» a las '+new Date().toLocaleTimeString('es-CO'))}else{R[f]=R[f]||s;if(R[f]){L[f]=R[f];dirty[f]=false;open(f)}log('< 226 '+f+' descargado')}files();setTimeout(function(){b.style.width=0},700)},70)})}
 function view(v){$('#vw').className='vw '+v;K.$$('[data-a^="v:"].b').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.a==='v:'+v)});hi();msg({code:'Vista de Código',split:'Código y diseño a la vez: cambia uno y mira el otro',design:'Vista de Diseño'}[v])}
-function pv(f){var p=$('#pv'),i=$('#pf');p.hidden=false;$('#pu').value='http://localhost/portafolio/'+f;i.setAttribute('sandbox','allow-same-origin allow-popups allow-popups-to-escape-sandbox');i.onload=function(){i.contentDocument.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');if(/^[\w-]+\.htm$/.test(h)){e.preventDefault();L[h]?pv(h):($('#pu').value='404: '+h)}else if(h[0]==='/'){e.preventDefault();location.href=h}})};i.srcdoc=wrap(L[f])}
+function pv(f){var p=$('#pv'),i=$('#pf');p.hidden=false;$('#pu').value='http://localhost/portafolio/'+f;i.setAttribute('sandbox','allow-same-origin allow-popups allow-popups-to-escape-sandbox');i.onload=function(){i.contentDocument.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');if(/^[\w-]+\.htm$/.test(h)){e.preventDefault();L[h]?pv(h):($('#pu').value='404: '+h)}else{e.preventDefault();if(h[0]==='/')location.href=h;else window.open(h)}})};i.srcdoc=wrap(L[f])}
 var SCH=[['#336699','#ffcc66','#ffffff'],['#000000','#ffff00','#111122'],['#cc3399','#ccffff','#ffeef8'],['#336633','#ccff99','#f4fff0']];
 var A={'new':function(){var n=1;while(L['sin_titulo-'+n+'.htm'])n++;var f='sin_titulo-'+n+'.htm';L[f]='<html>\n<head>\n<title>Documento sin título</title>\n</head>\n<body bgcolor="#ffffff" text="#000000">\n<p>Escribe aquí o usa el panel Objetos.</p>\n</body>\n</html>';open(f)},save:function(){K.mem('f-'+cur,null,ta.value);dirty[cur]=false;$('#tt').textContent=title()+' ('+cur+') - Dreamweaver';msg('Guardado en este navegador')},orig:function(){K.mem('f-'+cur,null,null);if(D.site[cur])R[cur]=D.site[cur];setCode(D.site[cur]||L[cur],'Página original')},
  word:function(){setCode(ta.value.replace(/<\/body>/i,function(){return WORD+'\n</body>'}),'HTML de Word importado. Mira el código y corre a Comandos, Limpiar HTML de Word.');ta.scrollTop=9e9},prev:function(){pv(cur)},closepv:function(){$('#pv').hidden=true;msg('De vuelta al editor')},undo:function(){if(!U.length)return msg('No hay nada que deshacer');V.push(ta.value);ta.value=U.pop();code();msg('Deshecho')},redo:function(){if(!V.length)return msg('No hay nada que rehacer');U.push(ta.value);ta.value=V.pop();code();msg('Rehecho')},copy:function(){if(navigator.clipboard)navigator.clipboard.writeText(ta.value);msg('HTML copiado: '+ta.value.length+' caracteres')},

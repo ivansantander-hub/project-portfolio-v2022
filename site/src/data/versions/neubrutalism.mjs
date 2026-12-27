@@ -9,7 +9,7 @@
  * GENERADA desde src/data/portfolio.mjs.
  */
 
-import { esc } from './_shared.mjs';
+import { esc, projectUrl } from './_shared.mjs';
 
 function shotImg(/** @type {import('../portfolio.types.d.ts').CaseMedia} */ m) {
   if (m.kind === 'phones') {
@@ -67,7 +67,7 @@ ${cases}
   </section>
 
   <section id="proyectos"><h2 class="tag">${esc(p.copy.projectsTitle)}</h2><p class="sub">${esc(p.copy.projectsIntro)}</p>
-    <div class="box pad"><ul class="big">${p.projects.map(pr => `<li><b>${esc(pr.title)}</b> — ${esc(pr.note)}</li>`).join('')}</ul></div>
+    <div class="box pad"><ul class="big">${p.projects.map(pr => `<li><b><a href="${projectUrl(pr)}">${esc(pr.title)}</a></b> — ${esc(pr.note)}</li>`).join('')}</ul></div>
   </section>
 
   <section id="contacto"><h2 class="tag">${esc(p.copy.contactHeading)}</h2>
@@ -79,7 +79,7 @@ ${cases}
   </section>
 
   <footer class="box foot">VERSIÓN «NEUBRUTALISMO» (~2021): colores planos y chillones, bordes negros gruesos, sombras duras sin desenfoque y tipografía grande. El brutalismo, pero divertido. Arrastra los stickers y pulsa REMEZCLAR.<br>
-  Todas las versiones: <a href="/versions/">/versions/</a> · Sitio actual: <a href="/">ivansantander.com</a></footer>
+  Todas las versiones: <a href="/versions/">/versions/</a> · Todo el portafolio: <a href="/">ivansantander.com</a></footer>
 </div>
 
 <script>

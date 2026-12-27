@@ -23,7 +23,7 @@ export default makeDesktop({
   bar: winBar,
   open: { '': ['pc', 'tip'], trabajo: ['trabajo', ['visor', 'caso-learup']], sobre: ['sobre', ['visor', 'leeme']], proyectos: ['proyectos'], contacto: ['contacto'] },
   windows: (p, d) => [
-    folder('pc', 'Mi PC', `<div class="fs">${file({ open: 'trabajo', label: 'Trabajo (C:)', icon: 'disk' })}${file({ open: 'proyectos', label: 'Proyectos (D:)', icon: 'disk' })}${file({ open: 'sobre', label: 'Sobre mí', icon: 'folder' })}${file({ open: 'contacto', label: 'Contacto', icon: 'mail' })}${linkIcon('/versions/', 'Todas las versiones', 'net')}${linkIcon('/', 'Sitio actual', 'web')}</div>`, [120, 30, 470, 270], 6),
+    folder('pc', 'Mi PC', `<div class="fs">${file({ open: 'trabajo', label: 'Trabajo (C:)', icon: 'disk' })}${file({ open: 'proyectos', label: 'Proyectos (D:)', icon: 'disk' })}${file({ open: 'sobre', label: 'Sobre mí', icon: 'folder' })}${file({ open: 'contacto', label: 'Contacto', icon: 'mail' })}${linkIcon('/versions/', 'Todas las versiones', 'net')}${linkIcon('/', 'Todo el portafolio', 'web')}</div>`, [120, 30, 470, 270], 6),
     folder('trabajo', 'Trabajo (C:)', files(d, 'trabajo', 'visor', '.doc'), [150, 60, 440, 260], p.cases.length),
     folder('proyectos', 'Proyectos (D:)', files(d, 'proyectos', 'visor', '.doc'), [180, 90, 560, 380], p.projects.length),
     folder('sobre', 'Sobre mí', files(d, 'sobre', 'visor', '.doc'), [170, 70, 460, 270], 7),
