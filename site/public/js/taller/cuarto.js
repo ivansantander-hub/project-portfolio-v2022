@@ -7,102 +7,14 @@
  * En `cine` corre el tiempo; en las demás técnicas todo lo que se mueve queda congelado.
  *   mueve(t)  → [dx, dy] de una caja que va y viene
  *   ficha     → una ficha de dominó que cae hacia la derecha al empujarla
+ *   caja, peso, empuja → un bulto que pesa, y que se puede empujar
+ *   plato     → [balanza, lado]: baja si pesa más que el otro. Lo que no existe en la técnica no pesa
+ *   puerta    → función que dice si se abre; `queda`: abierta una vez, no se cierra
+ *   sube      → [botón, altura]: sube mientras alguien pise ese botón
+ *   copia     → se puede cortar y pegar
  */
-export const LAPIZ = 'lapiz', PIXEL = 'pixel', PLANO = 'plano', CINE = 'cine';
-const c = (tipo, x0, x1, y, z0, z1, mas = {}) => ({ tipo, x0, x1, y1: y, y0: mas.y0 ?? (tipo === 'firme' ? -14 : y - (mas.g || 0.5)), z0, z1, ...mas });
-const vaiven = (a, b, periodo, fase = 0) => t => [a + (b - a) * (0.5 - 0.5 * Math.cos((t / periodo + fase) * Math.PI * 2)), 0];
-
-/* ── Cuarto 1 · Mark 1 ────────────────────────────────────────────────────── */
-const uno = {
-  id: 'mark-1', centro: 52, sabe: [LAPIZ], inicio: { x: -5, y: 0, z: 0 }, molde: { x: 107.5, y: 9.4, z: -14, r: 3.2 },
-  cajas: [
-    c('firme', -9, 10, 0, -9, 7, { pinta: 'mesa' }),
-    c('firme', 1.6, 4, 0.95, -3, 1.5, { y0: 0, pinta: 'borrador' }),
-    c('firme', 6.2, 9.4, 1.5, -7.5, -2.5, { y0: 0, pinta: 'libros' }),
-    /* Tres repisas que solo son escalera cuando el mundo es plano. */
-    c('firme', 12, 14.6, 0.8, -20, -16, { pinta: 'torre' }),
-    c('firme', 17, 19.2, 1.8, 3.5, 7, { pinta: 'lata' }),
-    c('firme', 21.6, 24, 2.6, -15, -11, { pinta: 'torre' }),
-    /* El muro se rodea en 3D y el vacío se cruza en 2D: hay que alternar. */
-    c('firme', 26, 33, 3, -6, 6, { pinta: 'repisa' }),
-    c('firme', 29.6, 30.7, 8.6, -6, 2.4, { y0: 3, pinta: 'muro' }),
-    c('firme', 35.5, 44, 3.4, -20, -12, { pinta: 'mesa' }),
-    c('carton', 41, 41.7, 9, -20, -12, { y0: 3.4, pinta: 'carton' }),
-    c('plan', 44, 51.2, 3.4, -17.5, -14.5),
-    c('firme', 51.2, 54.2, 3.4, -20, -12, { pinta: 'repisa' }),
-    /* Existe, no existe, existe: el cambio se hace en el aire. */
-    c('carton', 56.4, 59, 4.1, -18, -14, { g: 1.8 }),
-    c('plan', 61.2, 63.8, 4.8, -18, -14),
-    c('carton', 66, 68.6, 5.5, -18, -14, { g: 1.8 }),
-    c('firme', 70.8, 80, 6, -20, -6, { pinta: 'mesa' }),
-    /* Las tres juntas: aplastar para llegar, saltar en cartón y caer en plano. */
-    c('firme', 77.8, 80, 7.5, -20, -17, { y0: 6, pinta: 'libros' }),
-    c('carton', 82, 84.4, 8.8, 0, 4.4, { g: 1.8 }),
-    c('plan', 86.6, 89.2, 9.8, 0.4, 4.2),
-    c('firme', 91.2, 98.6, 10.2, -2, 6, { pinta: 'repisa' }),
-    c('carton', 93.2, 93.5, 13.6, 0, 4, { y0: 10.2 }), c('carton', 96.7, 97, 13.6, 0, 4, { y0: 10.2 }),
-    c('carton', 93.2, 97, 13.6, 0, 0.3, { y0: 10.2 }), c('carton', 93.2, 97, 13.6, 3.7, 4, { y0: 10.2 }),
-    c('carton', 93.2, 97, 13.9, 0, 4, { g: 0.3 }),
-    c('firme', 100.6, 113, 9.4, -20, -8, { pinta: 'corte' }),
-  ],
-  cosas: [
-    { tipo: 'tecnica', da: PIXEL, x: 7.8, y: 1.5, z: -5 },
-    { tipo: 'pieza', x: 18.1, y: 1.8, z: 5.2 },
-    { tipo: 'tecnica', da: PLANO, x: 38, y: 3.4, z: -15.5 },
-    { tipo: 'pieza', x: 52.7, y: 3.4, z: -16 },
-    { tipo: 'pieza', x: 95.1, y: 10.2, z: 2 },
-  ],
-  ruta: [
-    [LAPIZ, 5.4, -5], [LAPIZ, 7.8, -5, { s: 5.4 }], [LAPIZ, 9, -5],
-    [PIXEL, 13.2, 0, { s: 9.2 }], [PIXEL, 18.1, 0, { s: 14.4 }], [PIXEL, 22.8, 0, { s: 19 }], [PIXEL, 27.6, 0, { s: 23.8 }],
-    [LAPIZ, 27.6, 4.6], [LAPIZ, 32.4, 4.6], [PIXEL, 37, 0, { s: 32.8 }], [LAPIZ, 38, -15.5],
-    [PLANO, 52.7, -16], [LAPIZ, 57.7, -16, { s: 54 }], [LAPIZ, 62.5, -16, { s: 58.8, a: PLANO }], [PLANO, 67.3, -16, { s: 63.6, a: LAPIZ }], [LAPIZ, 72, -16, { s: 68.4 }],
-    [LAPIZ, 77, -18.5], [LAPIZ, 78.9, -18.5, { s: 77 }], [PIXEL, 83.2, 0, { s: 79.8 }], [LAPIZ, 83.2, 2.2], [LAPIZ, 87.9, 2.2, { s: 84.2, a: PLANO }], [PLANO, 92, 2.2, { s: 89 }],
-    [PLANO, 95.1, 2], [PLANO, 98, 2], [PIXEL, 102, 0, { s: 98.4 }], [PIXEL, 107.5, 0],
-  ],
-};
-
-/* ── Cuarto 2 · Super 8 ───────────────────────────────────────────────────── */
-const dos = {
-  id: 'super-8', centro: 70, sabe: [LAPIZ, PIXEL, PLANO], inicio: { x: -4, y: 0, z: 0 }, molde: { x: 117.4, y: 12.6, z: 0, r: 2.6 },
-  cajas: [
-    c('firme', -9, 10, 0, -7, 6, { pinta: 'mesa' }),
-    /* Está lejos y quieto: hay que poner a correr el tiempo y dejar que llegue. */
-    c('firme', -1.7, 1.7, 0.1, -2, 2, { y0: -0.8, pinta: 'vagon', mueve: vaiven(21.5, 13, 7) }),
-    c('firme', 24.5, 30, 0.4, -6, 6, { pinta: 'repisa' }),
-    /* Tres pistones que nunca paran: se congelan cuando hacen escalera. */
-    ...[[31.4, 2.6, 2.2, 0], [35.1, 3.6, 1.7, 1.2], [38.8, 4, 1.45, 2.6]].map(([x, m, w, f]) => c('firme', x, x + 2.3, m, -3, 3, { pinta: 'piston', mueve: t => [0, 3 * Math.sin(t * w + f)] })),
-    c('firme', 42.6, 52, 6.4, -7, 5, { pinta: 'mesa' }),
-    { tipo: 'firme', ficha: true, x: 51.4, y: 6.4, alto: 7.6, grueso: 0.9, z0: -3.4, z1: 0.6 },
-    c('firme', 58.2, 66, 6.4, -7, 5, { pinta: 'mesa' }),
-    /* Si cae del todo no sirve: hay que pararla a mitad de camino. */
-    { tipo: 'firme', ficha: true, x: 65.4, y: 6.4, alto: 6, grueso: 0.9, z0: -3.4, z1: 0.6 },
-    c('firme', 71.6, 80, 11.6, -6, 6, { pinta: 'repisa' }),
-    /* Un vagón que pasa lejísimos: se para en su sitio y se aplasta el mundo. */
-    c('firme', -1.8, 1.8, 12.2, -23, -19, { y0: 11.3, pinta: 'vagon', mueve: vaiven(96, 77, 9, 0.02) }),
-    c('firme', 88.6, 96, 12.4, -6, 4, { pinta: 'repisa' }),
-    c('plan', -1.6, 1.6, 12.6, -2.2, 2.2, { mueve: vaiven(108.5, 98, 7) }),
-    c('carton', 105.4, 108, 12.8, -2.5, 2.5, { g: 1.8 }),
-    c('firme', 110.4, 152, 12.6, -9, 6, { pinta: 'mesa' }),
-  ],
-  cosas: [
-    { tipo: 'tecnica', da: CINE, x: 5.6, y: 0, z: 0 },
-    { tipo: 'pieza', x: 45.2, y: 6.4, z: 1.5 },
-    { tipo: 'pieza', x: 76, y: 11.6, z: 0 },
-    { tipo: 'pieza', x: 112.6, y: 12.6, z: 0 },
-  ],
-  ruta: [
-    [LAPIZ, 5.6, 0], [CINE, 9.2, 0, { hasta: j => vivas(j)[1].x0 < 11.9 }], [CINE, 13, 0, { s: 9.4, sobre: 1 }], [CINE, null, 0, { hasta: j => vivas(j)[1].x1 > 22.9 }], [LAPIZ, 26, 0, { s: 21.9 }],
-    [CINE, 29.4, 0, { hasta: j => { const v = vivas(j), h = [0.4, v[3].y1, v[4].y1, v[5].y1, 6.4]; return h.every((y, i) => !i || y - h[i - 1] < 1.9); } }],
-    [LAPIZ, 32.5, 0, { s: 29.5 }], [LAPIZ, 36.2, 0, { s: 33.3 }], [LAPIZ, 39.9, 0, { s: 37 }], [LAPIZ, 44, 1, { s: 40.7 }], [LAPIZ, 45.2, 1.5],
-    [CINE, 50.1, -1.4, { hasta: j => j.fichas[7] && j.fichas[7].t > 2.4 }], [LAPIZ, 48.4, -1.4], [LAPIZ, 53, -1.4, { s: 49.6 }], [LAPIZ, 60.5, -1.4],
-    [CINE, 64.1, -1.4, { hasta: j => angulo(j.fichas[9]) > 0.86 }], [LAPIZ, 62.6, -1.4], [LAPIZ, 66, -1.4, { s: 63.4 }], [LAPIZ, 69.1, -1.4, {}], [LAPIZ, 73, -1.4, { s: 69 }], [LAPIZ, 76, 0],
-    [CINE, 79, 0, { hasta: j => Math.abs(vivas(j)[11].x0 - 82.4) < 0.5 }], [PIXEL, 84.2, 0, { s: 79.7 }], [PIXEL, 90, 0, { s: 85.8 }], [LAPIZ, 91, 0],
-    [CINE, 95, 0, { hasta: j => Math.abs(vivas(j)[13].x0 - 99.2) < 0.4 }], [PLANO, 100.8, 0, { s: 95.7 }], [PLANO, 106.7, 0, { s: 102.2, a: LAPIZ }], [LAPIZ, 112.6, 0, { s: 107.7 }], [LAPIZ, 117, 0],
-  ],
-};
-for (const s of [uno, dos]) s.cajas = s.cajas.map((b, i) => ({ ...b, i }));
-export const SALAS = [uno, dos];
+import { SALAS, LAPIZ, PIXEL, PLANO, CINE } from './salas.js';
+export { SALAS, LAPIZ, PIXEL, PLANO, CINE };
 
 export const R = 0.34, ALTO = 1.5, CAIDA = 2.3;
 const VEL = 7, G = 34, SALTO = 12.2, ESCALON = 0.5;
@@ -120,7 +32,10 @@ function columnas(b, a) {
 /** Dónde está ahora cada caja del cuarto. Las fichas inclinadas traen sus columnas en `partes`. */
 export function vivas(j) {
   if (j.vivas) return j.vivas;
-  return (j.vivas = j.sala.cajas.map(b => {
+  return (j.vivas = (j.pegada ? [...j.sala.cajas, j.pegada] : j.sala.cajas).map(b => {
+    if (b.caja) { const o = j.cajas[b.i]; return { ...b, x0: b.x0 + o.x, x1: b.x1 + o.x, y0: b.y0 + o.y, y1: b.y1 + o.y, z0: b.z0 + o.z, z1: b.z1 + o.z }; }
+    const alza = b.plato ? (b.plato[1] === 'a' ? -1 : 1) * (j.bal[b.plato[0]] || 0) : b.puerta ? (j.abiertas[b.i] || 0) * 4.9 : b.sube ? (j.alza[b.i] || 0) : null;
+    if (alza != null) return { ...b, y0: b.y0 + alza, y1: b.y1 + alza };
     if (b.ficha) { const p = columnas(b, angulo(j.fichas[b.i])); return { ...b, partes: p, x0: p[0].x0, x1: p[p.length - 1].x1, y0: b.y, y1: Math.max(...p.map(q => q.y1)) }; }
     if (!b.mueve) return b; const [dx, dy] = b.mueve(j.reloj); return { ...b, x0: b.x0 + dx, x1: b.x1 + dx, y0: b.y0 + dy, y1: b.y1 + dy };
   }));
@@ -128,11 +43,53 @@ export function vivas(j) {
 export const existe = (b, modo) => b.tipo === 'firme' || (b.tipo === 'carton' ? modo !== PLANO : modo === PLANO);
 const choca = (b, p, modo) => p.x + R > b.x0 && p.x - R < b.x1 && p.y + ALTO > b.y0 && p.y < b.y1 && (modo === PIXEL || (p.z + R > b.z0 && p.z - R < b.z1));
 export const solidas = (j, modo = j.modo) => vivas(j).filter(b => existe(b, modo)).flatMap(b => b.partes || [b]);
+const encima = (a, b) => a.x1 > b.x0 + 0.02 && a.x0 < b.x1 - 0.02 && a.z1 > b.z0 + 0.02 && a.z0 < b.z1 - 0.02;
 
-export const crearPartida = (n = 0) => { const sala = SALAS[n]; return {
+/** Balanzas, puertas, botones y bultos. Esto no depende de Cine: es el peso, no el tiempo. */
+function mecanismos(j, dt, pasa, mudo) {
+  const { sala, modo } = j, antes = vivas(j), p = j.p, base = {}, raiz = i => { let k = i, n = 0; while (base[k] != null && n++ < 6) k = base[k]; return k; };
+  /* Cada bulto descansa en lo más alto que tenga debajo. */
+  for (const b of antes) if (b.caja) { let s = null; for (const q of antes) if (q !== b && existe(q, modo) && !q.puerta && encima(b, q) && q.y1 <= b.y0 + 0.45 && (!s || q.y1 > s.y1)) s = q; if (s) base[b.i] = s.i; const o = j.cajas[b.i], y = s ? s.y1 : -99; o.y += y > b.y0 ? y - b.y0 : Math.max(y - b.y0, -11 * dt); if (b.y0 < -9) { j.cajas[b.i] = { x: 0, y: 0, z: 0 }; pasa.push(['bulto']); } }
+  const yo = j.suelo && j.apoyo ? raiz(j.apoyo.i) : -1;
+  for (let k = 0; k < j.bal.length; k++) {
+    const w = { a: 0, b: 0 }; for (const q of antes) if (q.plato && q.plato[0] === k) { for (const b of antes) if (b.caja && existe(b, modo) && raiz(b.i) === q.i) w[q.plato[1]] += b.peso; if (yo === q.i) w[q.plato[1]]++; }
+    j.pesos[k] = [w.a, w.b]; const meta = Math.max(-1.9, Math.min(1.9, (w.a - w.b) * 0.63)), d = meta - j.bal[k]; j.bal[k] += Math.sign(d) * Math.min(Math.abs(d), 4.4 * dt);
+  }
+  (sala.botones || []).forEach((q, k) => { const pisa = (u, s) => s && Math.abs(u.x - q.x) < 0.95 && Math.abs(u.z - q.z) < 0.95 && Math.abs(u.y - q.y) < 0.3, si = pisa(p, j.suelo && modo !== PIXEL) || !!(j.eco && pisa(j.eco.p, true)); if (si !== j.bot[k]) pasa.push([si ? 'hunde' : 'suelta', k]); j.bot[k] = si; });
+  for (const b of sala.cajas) {
+    if (b.puerta) { const v = j.abiertas[b.i] || 0, si = (b.queda && v >= 1) || (b.queda && j.fijas && j.fijas[b.i]) || b.puerta(j); if (si && b.queda && !(j.fijas ??= {})[b.i]) { j.fijas[b.i] = 1; if (!mudo) pasa.push(['abre', b.i]); } j.abiertas[b.i] = Math.max(0, Math.min(1, v + (si ? dt / 0.7 : -dt / 0.35))); }
+    if (b.sube) { const v = j.alza[b.i] || 0, m = j.bot[b.sube[0]] ? b.sube[1] : 0; j.alza[b.i] = v + Math.sign(m - v) * Math.min(Math.abs(m - v), 2.1 * dt); }
+  }
+  j.vivas = null; const ya = vivas(j);
+  if (j.suelo && j.apoyo && antes[j.apoyo.i]) { const a = antes[j.apoyo.i], b = ya[j.apoyo.i]; if (b.plato || b.caja || b.sube) p.y += b.y1 - a.y1; }
+}
+
+/* ── Guardar y cargar: el eco repite lo que hiciste ── */
+export const estado = j => {
+  if (!j.sabe.has('estado')) return null;
+  if (!j.graba) { if (!j.suelo) return null; j.graba = { desde: { p: { ...j.p }, modo: j.modo }, q: [] }; j.eco = null; return 'guarda'; }
+  j.graba.q.push([j.p.x, j.p.y, j.p.z, j.modo]); j.eco = { q: j.graba.q, t: 0, p: { ...j.graba.desde.p } }; j.p = { ...j.graba.desde.p }; j.v = { x: 0, y: 0, z: 0 }; j.modo = j.graba.desde.modo; j.suelo = true; j.apoyo = null; j.graba = null; return 'carga';
+};
+function repite(j, dt) { if (j.graba) { j.graba.t = (j.graba.t || 0) + dt; if (j.graba.q.length < j.graba.t * 30) j.graba.q.push([j.p.x, j.p.y, j.p.z, j.modo]); } const e = j.eco; if (!e || !e.q.length) return; e.t += dt; const k = Math.min(e.q.length - 1, e.t * 30), i = k | 0, f = k - i, a = e.q[i], b = e.q[Math.min(i + 1, e.q.length - 1)]; e.antes = e.p; e.p = { x: a[0] + (b[0] - a[0]) * f, y: a[1] + (b[1] - a[1]) * f, z: a[2] + (b[2] - a[2]) * f }; e.modo = a[3]; e.quieto = i >= e.q.length - 1; }
+
+/* ── Cortar y pegar ── */
+export const corta = j => {
+  if (!j.sabe.has('corte') || !j.suelo) return null; const a = j.apoyo && j.apoyo.i < 900 ? j.sala.cajas[j.apoyo.i] : null; if (a && a.copia && (!j.clip || j.clip.i !== a.i)) { j.clip = a; return 'corta'; }
+  if (!j.clip || (j.apoyo && j.apoyo.i >= 900)) return 'no'; const b = j.clip, p = j.p, n = j.sala.cajas.length, m = j.mira, z = (b.z1 - b.z0) / 2, h = b.y1 - b.y0; let q;
+  if (b.ficha) q = { ...b, x: p.x + 1.4 + b.grueso, y: p.y, z0: p.z - z, z1: p.z + z }; else { const w = b.x1 - b.x0, x0 = m > 0 ? p.x + 0.6 : p.x - 0.6 - w; q = { ...b, x0, x1: x0 + w, y0: h > 1 ? p.y : p.y - h, y1: h > 1 ? p.y + h : p.y, z0: p.z - z, z1: p.z + z }; if (b.mueve) { const t0 = j.reloj; q.mueve = t => b.mueve(t - t0); } }
+  q.i = n; q.pegada = true; delete j.fichas[n]; const viejo = j.pegada; j.pegada = q; j.vivas = null; if (solidas(j).some(s => s.i === n && choca(s, { ...p, y: p.y + 0.05 }, j.modo))) { j.pegada = viejo; j.vivas = null; return 'no'; } return 'pega';
+};
+
+export const crearPartida = (n = 0) => { const sala = typeof n === 'number' ? SALAS[n] : n; const j = {
   n, sala, p: { ...sala.inicio }, v: { x: 0, y: 0, z: 0 }, modo: LAPIZ, suelo: true, apoyo: sala.cajas[0], colgado: 0, pedido: 0, saltando: false, reloj: 0, fichas: {}, vivas: null,
+  cajas: {}, bal: [], pesos: [], abiertas: {}, alza: {}, bot: [], graba: null, eco: null, clip: null, pegada: null,
   sabe: new Set(sala.sabe), piezas: 0, tomadas: new Set(), seguro: { ...sala.inicio }, fin: false, mira: 1, t: 0, caidas: 0, cambios: 0,
-}; };
+}; ordena(j); return j; };
+/** Deja los bultos y las balanzas como al principio. */
+export function ordena(j) {
+  j.cajas = {}; j.sala.cajas.forEach(b => { if (b.caja) j.cajas[b.i] = { x: 0, y: 0, z: 0 }; }); j.bal = Array(j.sala.balanzas || 0).fill(0); j.pesos = j.bal.map(() => [0, 0]); j.bot = (j.sala.botones || []).map(() => false); j.vivas = null;
+  if (j.sala.balanzas) for (let i = 0; i < 90; i++) mecanismos(j, 1 / 30, [], true);
+}
 
 /** Cambia de técnica. Devuelve false si ahí no cabe: dentro de algo que en la otra técnica es sólido. */
 export function cambia(j, modo) {
@@ -155,17 +112,18 @@ function corre(j, dt, pasa) {
 
 /** Avanza `dt` segundos. `m` trae x, z (-1..1) y salta (mantenido); `m.pulsa`, si el salto acaba de oprimirse. */
 export function avanza(j, m, dt) {
-  const pasa = [], { v, modo, sala } = j, plano = modo === PIXEL; j.t += dt; if (modo === CINE) corre(j, dt, pasa); const p = j.p;
+  const pasa = [], { v, modo, sala } = j, plano = modo === PIXEL; j.t += dt; if (modo === CINE) corre(j, dt, pasa); if (sala.vivo) { repite(j, dt); mecanismos(j, dt, pasa); } const p = j.p;
   let mx = m.x, mz = plano ? 0 : m.z; const l = Math.hypot(mx, mz); if (l > 1) { mx /= l; mz /= l; }
   const k = Math.min(1, (j.suelo ? 14 : 8) * dt); v.x += (mx * VEL - v.x) * k; v.z += (mz * VEL - v.z) * k; if (plano) v.z = 0;
   if (Math.abs(mx) > 0.1) j.mira = Math.sign(mx);
-  j.colgado = j.suelo ? 0.1 : j.colgado - dt; j.pedido = m.pulsa ? 0.13 : j.pedido - dt;
+  if (j.arrastra > 0) j.arrastra -= dt; j.colgado = j.suelo ? 0.1 : j.colgado - dt; j.pedido = m.pulsa ? 0.13 : j.pedido - dt;
   if (j.pedido > 0 && j.colgado > 0) { v.y = SALTO; j.suelo = false; j.saltando = true; j.pedido = j.colgado = 0; j.apoyo = plano ? j.apoyo : null; pasa.push(['salta']); }
   if (j.saltando && !m.salta && v.y > 5) { v.y = 5; j.saltando = false; }
   v.y = Math.max(-26, v.y - G * dt * (v.y < 0 ? 1.12 : 1));
   const hay = solidas(j), libre = q => !hay.some(b => choca(b, q, modo)), frena = (b, e) => {
     if (j.suelo && b.y1 - p.y <= ESCALON && b.y1 > p.y) { const q = { ...p, y: b.y1 + 1e-4 }; if (libre(q)) { p.y = q.y; return; } }
     if (e === 'x' && b.ficha && v.x > 0) { if (modo === CINE && !j.fichas[b.i]) { j.fichas[b.i] = { t: 0.35 }; pasa.push(['empuja']); } else if (modo !== CINE && !j.fichas[b.i] && !j.topo) { j.topo = 1; pasa.push(['quieta']); } }
+    if (b.empuja && existe(b, modo) && !plano && j.suelo && Math.abs(b.y0 - p.y) < 0.4) { const vm = Math.sign(v[e]) * Math.min(Math.abs(v[e]), 3.3), d = vm * dt, q = { ...b, [e + '0']: b[e + '0'] + d, [e + '1']: b[e + '1'] + d }; if (!hay.some(s => s.i !== b.i && encima(q, s) && s.y1 > q.y0 + 0.12 && s.y0 < q.y1 - 0.02)) { j.cajas[b.i][e] += d; b[e + '0'] += d; b[e + '1'] += d; j.vivas = null; j.arrastra = 0.12; p[e] = vm > 0 ? b[e + '0'] - R - 1e-4 : b[e + '1'] + R + 1e-4; v[e] = vm; return; } }
     const a = e + '0', z = e + '1'; p[e] = v[e] > 0 ? b[a] - R - 1e-4 : b[z] + R + 1e-4; v[e] = 0;
   };
   p.x += v.x * dt; for (const b of hay) if (choca(b, p, modo)) frena(b, 'x');
@@ -176,14 +134,16 @@ export function avanza(j, m, dt) {
   }
   /* Bajando una rampa los pies siguen pegados a ella. */
   if (!sobre && estaba && vy <= 0) for (const b of hay) if (b.ficha && choca(b, { ...p, y: p.y - ESCALON }, modo) && (!sobre || b.y1 > sobre.y1)) sobre = b;
-  if (sobre) { p.y = sobre.y1; v.y = 0; j.suelo = true; j.saltando = false; j.apoyo = sobre; if (!estaba && vy < -4) pasa.push(['cae', -vy]); if (sobre.tipo === 'firme' && !sobre.mueve && !sobre.ficha && p.x > sobre.x0 + 0.5 && p.x < sobre.x1 - 0.5) j.seguro = { x: p.x, y: p.y, z: Math.max(sobre.z0 + 0.6, Math.min(sobre.z1 - 0.6, p.z)) }; }
+  /* El eco solo se siente desde arriba: sirve de escalón y no estorba. */
+  const E = j.eco && j.eco.p; if (E && v.y <= 0 && Math.abs(E.x - p.x) < 0.72 && (plano || Math.abs(E.z - p.z) < 0.72) && p.y <= E.y + ALTO && p.y - v.y * dt >= E.y + ALTO - 0.12 && (!sobre || sobre.y1 < E.y + ALTO)) sobre = { tipo: 'eco', i: -1, y1: E.y + ALTO, z0: E.z - 0.7, z1: E.z + 0.7, x0: E.x, x1: E.x };
+  if (sobre) { p.y = sobre.y1; v.y = 0; j.suelo = true; j.saltando = false; j.apoyo = sobre; if (!estaba && vy < -4) pasa.push(['cae', -vy]); if (sobre.tipo === 'firme' && !sobre.mueve && !sobre.ficha && !sobre.caja && !sobre.plato && !sobre.sube && !sobre.pegada && p.x > sobre.x0 + 0.5 && p.x < sobre.x1 - 0.5) j.seguro = { x: p.x, y: p.y, z: Math.max(sobre.z0 + 0.6, Math.min(sobre.z1 - 0.6, p.z)) }; }
   if (p.y < -9) { j.caidas++; j.p = { ...j.seguro }; j.v = { x: 0, y: 0, z: 0 }; j.modo = LAPIZ; j.suelo = true; if (!libreEn(j)) { j.fichas = {}; j.vivas = null; } pasa.push(['vuelve']); return pasa; }
   sala.cosas.forEach((o, i) => {
     if (j.tomadas.has(i) || Math.abs(o.x - p.x) > 1 || Math.abs(o.y - p.y) > 1.5 || (!plano && Math.abs(o.z - p.z) > 1.1)) return;
     j.tomadas.add(i); if (o.tipo === 'pieza') j.piezas++; else j.sabe.add(o.da); pasa.push([o.tipo, i, o.da]);
   });
   const M = sala.molde;
-  if (!j.fin && Math.abs(p.x - M.x) < M.r && p.y >= M.y - 0.1 && (plano || Math.abs(p.z - M.z) < M.r + (j.n ? 5 : 0))) { if (j.piezas === 3) { j.fin = true; pasa.push(['fin']); } else if (!j.aviso) { j.aviso = 1; pasa.push(['faltan', 3 - j.piezas]); } } else if (Math.abs(p.x - M.x) > M.r + 1) j.aviso = 0;
+  if (!j.fin && Math.abs(p.x - M.x) < M.r && p.y >= M.y - 0.1 && (plano || Math.abs(p.z - M.z) < M.r + (j.n || j.sala !== SALAS[0] ? 5 : 0))) { if (j.piezas === 3) { j.fin = true; pasa.push(['fin']); } else if (!j.aviso) { j.aviso = 1; pasa.push(['faltan', 3 - j.piezas]); } } else if (Math.abs(p.x - M.x) > M.r + 1) j.aviso = 0;
   return pasa;
 }
 const lejos = (b, p) => Math.max(b.z0 - p.z, p.z - b.z1, 0), libreEn = j => !solidas(j).some(b => choca(b, { ...j.p, y: j.p.y + 0.02 }, j.modo));
@@ -191,14 +151,14 @@ const lejos = (b, p) => Math.max(b.z0 - p.z, p.z - b.z1, 0), libreEn = j => !sol
 /**
  * Sigue la solución del cuarto: sirve para comprobar que se puede terminar.
  * [técnica, x, z, opciones]: `s` salta al llegar a esa x; `a` cambia de técnica en el aire;
- * `hasta` espera ahí a que algo pase.
+ * `hasta` espera ahí a que algo pase; `espera`, unos segundos; `u` usa la herramienta al llegar.
  */
 export function piloto(j, e) {
   const q = j.sala.ruta[e.i]; if (!q) return { x: 0, z: 0, salta: false };
   const [modo, x0, z, o = {}] = q, p = j.p, x = x0 ?? (e.x ??= p.x); if (x0 == null) e.x = p.x; if (!e.listo && j.suelo) { if (j.modo !== modo) cambia(j, modo); e.listo = j.modo === modo; }
-  const pulsa = !!(o.s && !e.salto && j.suelo && p.x >= o.s - 0.05); if (pulsa) e.salto = true;
+  const pulsa = !!(o.s != null && !e.salto && j.suelo && p.x >= o.s - 0.05); if (pulsa) e.salto = true;
   if (e.salto && o.a && !j.suelo && j.modo !== o.a && j.v.y < 6) cambia(j, o.a);
   const dx = x - p.x, dz = z - p.z, junto = (Math.abs(dx) < 0.25 || (o.sobre && j.apoyo && j.apoyo.i === o.sobre)) && (modo === PIXEL || Math.abs(dz) < 0.25);
-  if (e.listo && (o.hasta ? o.hasta(j) : junto && j.suelo && (!o.s || e.salto))) { e.i++; e.listo = e.salto = false; e.x = null; }
-  return { x: Math.abs(dx) < 0.12 ? 0 : Math.max(-1, Math.min(1, dx * 3)), z: Math.abs(dz) < 0.12 ? 0 : Math.max(-1, Math.min(1, dz * 3)), salta: e.salto, pulsa };
+  if (e.listo) e.t = (e.t || 0) + 1 / 60; if (e.listo && (o.hasta ? o.hasta(j) : o.espera ? e.t > o.espera : junto && j.suelo && (o.s == null || e.salto))) { if (o.u) e.usa = 1; e.i++; e.listo = e.salto = false; e.x = null; e.t = 0; }
+  return { x: Math.abs(dx) < 0.12 ? 0 : Math.max(-1, Math.min(1, dx * 3)), z: Math.abs(dz) < 0.12 ? 0 : Math.max(-1, Math.min(1, dz * 3)), salta: e.salto, pulsa, usa: e.usa && !(e.usa = 0) };
 }

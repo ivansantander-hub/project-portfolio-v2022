@@ -179,4 +179,21 @@ vec3 draw(Px o) {
   if (b > .5) return vec3(.13, .09, .2);
   return n > .5 ? r * .62 : r;
 }`,
+  /* Película vieja: tembleque, grano, rayones, parpadeo y las perforaciones corriendo a los lados. */
+  cine: `
+vec3 draw(Px o) {
+  float b = floor(time * 14.), ancho = res.x / px, tira = min(40., ancho * .06);
+  vec2 t = (vec2(hash(vec2(b, 1.)), hash(vec2(b, 2.))) - .5) * vec2(1.6, 2.4) * px / res;
+  vec3 c = world(vUv + t); float l = smoothstep(.02, .95, luma(c));
+  l *= 1. - .62 * edge(vUv + t, 1., .6) * o.fade;
+  l = l * (.95 + .07 * hash(vec2(b, 9.))) + (noise(o.q * 1.5 + b * 17.) - .5) * .15 + (noise(o.q * .5 + b * 5.) - .5) * .05;
+  for (int i = 0; i < 3; i++) { float k = float(i), v = floor(time * (.7 + k * .5)), x = hash(vec2(v, k + 3.)) * ancho; if (hash(vec2(v, k + 8.)) > .45) l += .22 * smoothstep(1.3, .2, abs(o.q.x - x - noise(vec2(o.q.y * .01, v)) * 5.)); }
+  l -= smoothstep(.985, 1., noise(o.q * .035 + b * 3.7)) * .5;
+  vec3 r = mix(vec3(.075, .05, .035), vec3(.98, .9, .74), clamp(l, 0., 1.));
+  if (o.loud) r = mix(r, o.col, .5);
+  vec2 g = vUv - .5; r *= 1. - 1.05 * dot(g, g);
+  float d = min(o.q.x, ancho - o.q.x);
+  if (d < tira) { vec2 h = vec2(d - tira * .5, mod(o.q.y + b * 7., tira * 1.5) - tira * .75); r = vec3(.05, .04, .035); if (max(abs(h.x) - tira * .2, abs(h.y) - tira * .3) < 0.) r = vec3(.93, .86, .7); }
+  return r;
+}`,
 };

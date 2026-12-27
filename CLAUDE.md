@@ -151,6 +151,10 @@ Pages are `noindex`; `audit-semantics.mjs` skips the SEO-only checks for them bu
 - `_fullscreen.mjs`: the full-screen button the build appends to the landing, every version and the game. Move it per
   version with `--fsr` / `--fsb` on `body`.
 
+- `/taller/` (`src/pages/taller.html` + `public/js/taller/`): "El taller", a puzzle game where each drawing technique changes the rules
+  of the world. `cuarto.js` is the engine of the rules and `salas.js` the rooms (no graphics: tested in Node with each room's `ruta`);
+  `estilos.js`/`dibujo.js` draw (from `sketch-arcade`), `figuras.js` models, `taller.js` runs the game. A new room is data in `salas.js`
+  with ONE new rule that comes from its project, its `ruta`, and its scenery. Iván plays it before the next one is built.
 - `/juego/` (`src/pages/juego.html`): frames "Carritos" (Toy Racers) from its own repository, `sketch-arcade`, on GitHub Pages. Change the game there.
 
 After changing how a version looks: `pnpm build && pnpm --filter portfolio-site run thumbs -- <slug>` and commit the
