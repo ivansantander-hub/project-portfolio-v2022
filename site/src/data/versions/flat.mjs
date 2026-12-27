@@ -13,8 +13,7 @@
  * parallax, Centro de Control, colores de sistema, tipografía fina.
  */
 
-const esc = (/** @type {string} */ s) =>
-  String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+import { esc } from './_shared.mjs';
 
 /** Celda de lista agrupada de iOS 7. */
 function cell(opts) {

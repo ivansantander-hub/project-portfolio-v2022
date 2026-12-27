@@ -26,8 +26,9 @@
  * abajo-derecha. (Windows 3.1 es anterior a Windows 95: nada de barra de tareas.)
  */
 
-const esc = (/** @type {string} */ s) =>
-  String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+import { icon, sprite } from './_icons.mjs';
+
+import { esc, shotImg } from './_shared.mjs';
 
 const BASE = '/versions/windows-3-1/';
 const url = (/** @type {string} */ path) => (path ? BASE + path + '/' : BASE);
@@ -38,15 +39,6 @@ const NAV = [
   { path: 'proyectos', label: 'Proyectos', icon: '&#129520;' },
   { path: 'contacto', label: 'Contacto', icon: '&#9993;' },
 ];
-
-function shotImg(/** @type {import('../portfolio.types.d.ts').CaseMedia} */ m) {
-  if (m.kind === 'phones') {
-    return `<span class="phones">` + m.images.map(im =>
-      `<img class="shot phone" src="${esc(im.src)}" alt="${esc(im.alt)}" width="${im.w}" height="${im.h}" loading="lazy">`).join('') + `</span>`;
-  }
-  const im = m.images[0];
-  return `<img class="shot" src="${esc(im.src)}" alt="${esc(im.alt)}" width="${im.w}" height="${im.h}" loading="lazy">`;
-}
 
 /* ── Contenido por sección (va dentro de la ventana de aplicación) ───────────── */
 
@@ -132,17 +124,17 @@ const WBTNS = `<span class="wbtns"><button class="wb wmin" type="button" title="
 
 function pmGroups(/** @type {import('../portfolio.types.d.ts').Portfolio} */ p) {
   const portafolio = [
-    progIcon(url('trabajo'), '&#128188;', 'Trabajo'),
-    progIcon(url('sobre'), '&#128100;', 'Sobre m&iacute;'),
-    progIcon(url('proyectos'), '&#129520;', 'Proyectos'),
-    progIcon(url('contacto'), '&#9993;&#65039;', 'Contacto'),
+    progIcon(url('trabajo'), icon('folder'), 'Trabajo'),
+    progIcon(url('sobre'), icon('user'), 'Sobre m&iacute;'),
+    progIcon(url('proyectos'), icon('doc'), 'Proyectos'),
+    progIcon(url('contacto'), icon('mail'), 'Contacto'),
   ].join('\n          ');
   const accesorios = [
-    progIcon(url('sobre'), '&#8505;&#65039;', 'Acerca de m&iacute;'),
-    progIcon(esc(p.links.linkedin), '&#128279;', 'LinkedIn', true),
-    progIcon(esc(p.links.github), '&#128187;', 'GitHub', true),
-    progIcon('/versions/', '&#127760;', 'Otras versiones'),
-    progIcon('/', '&#128421;&#65039;', 'Sitio actual'),
+    progIcon(url('sobre'), icon('info'), 'Acerca de m&iacute;'),
+    progIcon(esc(p.links.linkedin), icon('net'), 'LinkedIn', true),
+    progIcon(esc(p.links.github), icon('web'), 'GitHub', true),
+    progIcon('/versions/', icon('cards'), 'Otras versiones'),
+    progIcon('/', icon('pc'), 'Sitio actual'),
   ].join('\n          ');
   return `      <div class="group active" data-group style="left:16px;top:16px;width:320px">
         <div class="gtitle" data-gtitle>
@@ -211,7 +203,7 @@ function clockApp() {
 
 /** Portada: el Administrador de programas (ventana MDI con grupos). */
 function pmChrome(/** @type {import('../portfolio.types.d.ts').Portfolio} */ p) {
-  return STYLE +
+  return STYLE + sprite('pixel') +
 `<div class="desktop" id="desktop">
   <div class="win pm" id="win">
     <div class="titlebar" id="titlebar">
@@ -234,7 +226,7 @@ ${SCRIPT}`;
 
 /** Sección: una ventana de aplicación sobre el escritorio teal. */
 function appChrome(/** @type {import('../portfolio.types.d.ts').Portfolio} */ p, /** @type {string} */ active, /** @type {string} */ winTitle, /** @type {string} */ content) {
-  return STYLE +
+  return STYLE + sprite('pixel') +
 `<div class="desktop" id="desktop">
   <div class="win app" id="win">
     <div class="titlebar" id="titlebar">
@@ -370,7 +362,7 @@ body{font-family:var(--sans);font-size:12px;color:#000;min-height:100vh;position
 /* iconos de programa 32×32 con etiqueta centrada debajo */
 .pIcon{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:#000;width:74px;padding:4px 2px;cursor:default}
 .pIc{width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-size:26px;line-height:1;
-  background:#eee;border:2px solid;border-color:var(--hl) var(--sh) var(--sh) var(--hl)}
+  }
 .pLb{font-size:11px;text-align:center;line-height:1.15;padding:0 2px;max-width:72px}
 .pIcon.sel .pLb{background:var(--sel);color:#fff;outline:1px dotted #fff}
 .pIcon.sel .pIc{outline:1px dotted var(--navy)}
@@ -449,7 +441,7 @@ a{color:#0000c0}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 
 @media (max-width:760px){
-  .desktop{align-items:stretch}
+  .desktop{align-items:stretch;flex-direction:column;justify-content:flex-start;min-height:0}
   .mdi{min-height:0;overflow:visible;background:var(--work);padding:8px;display:flex;flex-direction:column;gap:10px}
   .group{position:static!important;width:auto!important;left:auto!important;top:auto!important}
   .clockwin{position:static;width:auto;margin-top:10px}

@@ -39,6 +39,10 @@ for (const file of paginas(dist).sort()) {
   const en = m => fallos.push(`${ruta}  ${m}`);
   const av = m => avisos.push(`${ruta}  ${m}`);
 
+  /* Las páginas `noindex` (/versions/, /videogames/) no salen en buscadores: no
+     necesitan canonical, hreflang, descripción ni JSON-LD. La semántica sí se les exige. */
+  const indexable = !/<meta name="robots" content="[^"]*noindex/.test(s);
+
   // ── Encabezados ──────────────────────────────────────────────────────────
   const hs = [...s.matchAll(/<h([1-6])[^>]*>([\s\S]*?)<\/h\1>/g)]
     .map(m => ({ n: +m[1], t: sinTags(m[2]).slice(0, 46) }));
@@ -48,7 +52,7 @@ for (const file of paginas(dist).sort()) {
 
   let prev = 0;
   for (const h of hs) {
-    if (prev && h.n > prev + 1) en(`salto de h${prev} a h${h.n} en "${h.t}"`);
+    if (prev && h.n > prev + 1) (indexable ? en : av)(`salto de h${prev} a h${h.n} en "${h.t}"`);
     prev = h.n;
   }
   if (hs.some(h => !h.t)) en('hay un encabezado vacío');
@@ -56,26 +60,29 @@ for (const file of paginas(dist).sort()) {
   // ── Landmarks ────────────────────────────────────────────────────────────
   if (!/<main[\s>]/.test(s)) en('falta <main>');
   if ((s.match(/<main[\s>]/g) || []).length > 1) en('más de un <main>');
-  if (!/<header[\s>]/.test(s)) av('falta <header>');
-  if (!/<footer[\s>]/.test(s)) av('falta <footer>');
-  if (!/<nav[^>]*aria-label/.test(s)) av('<nav> sin aria-label');
+  if (indexable && !/<header[\s>]/.test(s)) av('falta <header>');
+  if (indexable && !/<footer[\s>]/.test(s)) av('falta <footer>');
+  if (/<nav[\s>]/.test(s) && !/<nav[^>]*aria-label/.test(s)) av('<nav> sin aria-label');
 
   // ── Metadatos ────────────────────────────────────────────────────────────
   const title = (s.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || '';
   if (!title.trim()) en('sin <title>');
   else if (title.length > 62) av(`<title> de ${title.length} caracteres (se corta sobre ~60)`);
 
+  if (!/<html[^>]+lang="(es|en)"/.test(s)) en('sin lang en <html>');
+
+  if (indexable) {
   const desc = (s.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '';
   if (!desc.trim()) en('sin meta description');
   else if (desc.length > 160) av(`description de ${desc.length} caracteres (se corta sobre ~160)`);
 
   if (!/<link rel="canonical"/.test(s)) en('sin canonical');
   if (!/hreflang="es"/.test(s) || !/hreflang="en"/.test(s)) en('hreflang incompleto');
-  if (!/<html[^>]+lang="(es|en)"/.test(s)) en('sin lang en <html>');
   if (!/property="og:image"/.test(s)) av('sin og:image (peor tarjeta al compartir)');
 
   // ── Datos estructurados ──────────────────────────────────────────────────
   if (!/application\/ld\+json/.test(s)) en('sin JSON-LD embebido');
+  }
 
   // ── Imágenes ─────────────────────────────────────────────────────────────
   for (const m of s.matchAll(/<img\b[^>]*>/g)) {

@@ -31,7 +31,8 @@ import matter from 'gray-matter';
 import { marked } from 'marked';
 import { PALETTE, PALETTE_PICKER, PALETTES, LINK_V1 } from '../site.config.mjs';
 import { portfolio } from '../src/data/portfolio.mjs';
-import { versionRenderers } from '../src/data/versions/index.mjs';
+import { versionRenderers, versions } from '../src/data/versions/index.mjs';
+import { renderCatalog } from '../src/data/versions/_landing.mjs';
 
 if (!PALETTES.includes(PALETTE)) {
   throw new Error(
@@ -777,6 +778,18 @@ if (existsSync(pagesDir)) {
    edita una sola vez. Salen a .build/ (nunca a src/), igual que las páginas de
    contenido; el sitio sigue 100% estático. */
 const versionsWritten = [];
+
+/**
+ * Semántica mínima para lectores de pantalla en los diseños que imitan HTML de
+ * época: si la versión no trae `<main>` o `<h1>`, se añaden sin tocar su aspecto
+ * (`display:contents` no crea caja; el título queda oculto a la vista).
+ */
+function landmarks(body, title) {
+  const h1 = /<h1[\s>]/.test(body) ? ''
+    : `<h1 style="position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap">${title}</h1>`;
+  if (/<main[\s>]/.test(body)) return body.replace(/<main[^>]*>/, m => m + h1);
+  return `<main style="display:contents">${h1}${body}</main>`;
+}
 for (const r of versionRenderers) {
   /* Dos formas de renderizador: `pages` (varias páginas reales con URL propia,
      como los sitios de los 90/2000) o `render` (una sola landing). La portada
@@ -803,9 +816,32 @@ for (const r of versionRenderers) {
     }
     mkdirSync(dirname(outPath), { recursive: true });
     const fm = ['---', 'layout: Blank', `title: ${pg.title}`, '---', ''].join('\n');
-    writeFileSync(outPath, fm + pg.body, 'utf8');
+    writeFileSync(outPath, fm + landmarks(pg.body, pg.title), 'utf8');
     versionsWritten.push(rel);
   }
+}
+
+/* ── Portada /versions/: la lista se genera desde el catálogo (fuente única) ──
+   `src/pages/versions.html` es solo la plantilla (estilo CRT, sonido, teclado);
+   aquí se sustituyen sus marcadores por los grupos/filas del catálogo, para que
+   la lista nunca se desajuste del registro de `versions`. */
+{
+  const landingPath = join(buildPagesDir, 'versions.html');
+  if (!existsSync(landingPath)) {
+    throw new Error('Falta src/pages/versions.html (plantilla de la portada /versions/).');
+  }
+  let landing = readFileSync(landingPath, 'utf8');
+  if (!landing.includes('<!--VERSIONS_CATALOG-->')) {
+    throw new Error(
+      'src/pages/versions.html no tiene el marcador <!--VERSIONS_CATALOG-->.\n' +
+      '  La lista de versiones se genera ahí desde src/data/versions/index.mjs.',
+    );
+  }
+  landing = landing
+    .replace('<!--VERSIONS_CATALOG-->', renderCatalog(versions))
+    .replace(/<!--VERSIONS_TOTAL-->/g, String(versions.length));
+  writeFileSync(landingPath, landing, 'utf8');
+  console.log(`[versions] portada /versions/ generada desde el catálogo (${versions.length} versiones).`);
 }
 
 const work = readCollection('work');

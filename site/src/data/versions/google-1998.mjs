@@ -18,8 +18,7 @@
  * negro, HTML mínimo y tablas.
  */
 
-const esc = (/** @type {string} */ s) =>
-  String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+import { esc, shotImg, projectUrl } from './_shared.mjs';
 
 const BASE = '/versions/google-1998/';
 const url = (/** @type {string} */ path) => (path ? BASE + path + '/' : BASE);
@@ -45,15 +44,6 @@ function logo(/** @type {string} */ cls) {
   return `<span class="glogo ${cls}" role="img" aria-label="Google!"
     ><span class="l b">G</span><span class="l r">o</span><span class="l y">o</span
     ><span class="l b">g</span><span class="l gr">l</span><span class="l r">e</span><span class="bang">!</span></span>`;
-}
-
-function shotImg(/** @type {import('../portfolio.types.d.ts').CaseMedia} */ m) {
-  if (m.kind === 'phones') {
-    return `<span class="phones">` + m.images.map(im =>
-      `<img class="shot phone" src="${esc(im.src)}" alt="${esc(im.alt)}" width="${im.w}" height="${im.h}" loading="lazy">`).join('') + `</span>`;
-  }
-  const im = m.images[0];
-  return `<img class="shot" src="${esc(im.src)}" alt="${esc(im.alt)}" width="${im.w}" height="${im.h}" loading="lazy">`;
 }
 
 /* ── El formulario de búsqueda (caja + dos botones) ──────────────────────────── */
@@ -144,7 +134,7 @@ function trabajoMain(/** @type {import('../portfolio.types.d.ts').Portfolio} */ 
   const rows = p.cases.map(c => `      <tr>
         <td class="thumb">${shotImg(c.media)}</td>
         <td class="rbody">
-          <a class="rtitle" ${c.link ? `href="${esc(c.link.href)}" target="_blank" rel="noopener noreferrer"` : 'href="#"'}>${esc(c.name)} &mdash; ${esc(c.meta)}</a>
+          ${c.link ? `<a class="rtitle" href="${esc(c.link.href)}" target="_blank" rel="noopener noreferrer">` : '<b class="rtitle" style="color:inherit;text-decoration:none">'}${esc(c.name)} &mdash; ${esc(c.meta)}${c.link ? '</a>' : '</b>'}
           <div class="rurl">${c.link ? esc(c.link.href.replace(/^https?:\/\//, '').replace(/\/$/, '')) : 'www.ivansantander.com/trabajo/' + esc(c.slug)}</div>
           <div class="rsnippet">${esc(c.description)}</div>
           <div class="rstack"><b>Hecho con:</b> ${esc(c.stack.join(', '))}</div>
@@ -197,7 +187,7 @@ function proyectosMain(/** @type {import('../portfolio.types.d.ts').Portfolio} *
   return `  <h2 class="sec">${esc(p.copy.projectsTitle)} &mdash; ${esc(p.copy.projectsHeading)}</h2>
   <p class="lead">${esc(p.copy.projectsIntro)}</p>
   <ul class="plain">
-${p.projects.map(pr => `    <li><a class="rtitle" href="#">${esc(pr.title)}</a><br><span class="rsnippet">${esc(pr.note)}</span></li>`).join('\n')}
+${p.projects.map(pr => `    <li><a class="rtitle" href="${projectUrl(pr)}">${esc(pr.title)}</a><br><span class="rsnippet">${esc(pr.note)}</span></li>`).join('\n')}
   </ul>`;
 }
 

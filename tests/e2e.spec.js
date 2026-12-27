@@ -1,5 +1,15 @@
 // @ts-check
 const { test, expect } = require('@playwright/test');
+const { readdirSync, readFileSync } = require('node:fs');
+const { join } = require('node:path');
+
+/** Los casos, en el orden del índice, leídos del contenido: añadir uno no rompe las pruebas. */
+const WORK = join(__dirname, '..', 'site', 'src', 'content', 'work');
+const CASES = readdirSync(WORK).filter(f => f.endsWith('.es.md')).map(f => {
+  const head = readFileSync(join(WORK, f), 'utf8').split(/^---$/m)[1];
+  const get = k => (head.match(new RegExp(`^${k}:\\s*(.+?)\\s*$`, 'm')) || [])[1];
+  return { slug: f.replace('.es.md', ''), order: Number(get('order') ?? 99), featured: get('featured') === 'true' };
+}).sort((a, b) => a.order - b.order);
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Portfolio E2E — quality gate for the v3 site (mini-astro + content
@@ -46,38 +56,25 @@ test('hero CTAs point to work index and the contact anchor', async ({ page }) =>
   await expect(page.locator('.hero__actions .btn:not(.btn--primary)')).toHaveAttribute('href', '#contact');
 });
 
-// ─── 4. Thesis ────────────────────────────────────────────────────────────────
-test('thesis section states the core argument', async ({ page }) => {
-  await expect(page.locator('.thesis__title')).toHaveText('Enfoque');
-  await expect(page.locator('.thesis__body')).toContainText('sin frenar las entregas');
+// ─── 4. Core argument ────────────────────────────────────────────────────────────────
+test('the hero lead states the core argument', async ({ page }) => {
+  await expect(page.locator('.hero__lead')).toContainText('sin frenar las entregas');
 });
 
 // ─── 5. Work preview (home) — only featured cases ───────────────────────────
-test('home shows only the 3 featured cases, plus a link to the full index', async ({ page }) => {
-  const cards = page.locator('.work-preview .work-card');
-  await expect(cards).toHaveCount(3);
-  // Solo proyectos propios en la home, ninguno del trabajo en la plataforma de ensayos
-  const hrefs = await page.locator('.work-preview .work-card__link').evaluateAll(as => as.map(a => a.getAttribute('href')));
-  expect(hrefs).toEqual(['/trabajo/sgc/', '/trabajo/english/', '/trabajo/eco-loop/']);
-
-  const more = page.locator('.work-preview__more a');
-  await expect(more).toHaveAttribute('href', '/trabajo/');
-  await expect(more).toContainText('Ver todos los casos');
+test('home shows the featured cases, in index order, plus a link to the full index', async ({ page }) => {
+  const hrefs = await page.locator('.work-preview .vcard__link').evaluateAll(as => as.map(a => a.getAttribute('href')));
+  // La última tarjeta de la rejilla lleva al índice completo.
+  expect(hrefs).toEqual([...CASES.filter(c => c.featured).map(c => `/trabajo/${c.slug}/`), '/trabajo/']);
 });
 
-test('each home work-card has project, title and arrow, and no NDA label', async ({ page }) => {
-  const first = page.locator('.work-preview .work-card').first();
-  await expect(first.locator('.work-card__project')).not.toBeEmpty();
-  await expect(page.locator('.work-preview .work-card__state')).toHaveCount(0);
-  await expect(first.locator('.work-card__title')).not.toBeEmpty();
-  await expect(first.locator('.work-card__arrow')).toHaveText('Ver caso →');
-});
-
-// ─── 6. Secondary (Antes de esto) ────────────────────────────────────────────
-test('secondary section lists earlier work as a scannable list', async ({ page }) => {
-  await expect(page.locator('.secondary .section-title')).toHaveText('Antes de esto');
-  const items = page.locator('.secondary .prose ul li');
-  await expect(items).toHaveCount(4);
+test('each home card has project, title and image, and no NDA label', async ({ page }) => {
+  for (const card of await page.locator('.work-preview .vcard:has(.vcard__project)').all()) {
+    await expect(card.locator('.vcard__project')).not.toBeEmpty();
+    await expect(card.locator('.vcard__title')).not.toBeEmpty();
+    await expect(card.locator('.vcard__img')).toHaveAttribute('src', /.+/);
+  }
+  await expect(page.locator('.work-preview')).not.toContainText(/NDA|confidencialidad/);
 });
 
 // ─── 7. Contact — real CTAs, no email ────────────────────────────────────────
@@ -139,23 +136,22 @@ test('sitemap.xml and robots.txt are served', async ({ request }) => {
   expect(await robots.text()).toContain('Sitemap:');
 });
 
-// ─── 10. Work index (/trabajo/) — one list, 18 cases ─────────────────────────
-test('work index lists all 18 cases in a single list, without NDA labels', async ({ page }) => {
+// ─── 10. Work index (/trabajo/) — one list, every case ─────────────────────────
+test('work index lists every case in a single list, without NDA labels', async ({ page }) => {
   await page.goto('/trabajo/', { waitUntil: 'domcontentloaded' });
-  await expect(page.locator('.work-index__list')).toHaveCount(1);
-  await expect(page.locator('.work-index__list .work-card')).toHaveCount(18);
-  await expect(page.locator('.work-card__title').first()).toHaveJSProperty('tagName', 'H2');
-  // Primero los tres destacados de la home; después, todo mezclado
-  const hrefs = await page.locator('.work-index__list .work-card__link').evaluateAll(as => as.map(a => a.getAttribute('href')));
-  expect(hrefs.slice(0, 3)).toEqual(['/trabajo/sgc/', '/trabajo/english/', '/trabajo/eco-loop/']);
+  await expect(page.locator('.work-index .vgrid')).toHaveCount(1);
+  await expect(page.locator('.vcard__title').first()).toHaveJSProperty('tagName', 'H2');
+  const hrefs = await page.locator('.work-index .vcard__link').evaluateAll(as => as.map(a => a.getAttribute('href')));
+  expect(hrefs).toEqual(CASES.map(c => `/trabajo/${c.slug}/`));
   await expect(page.locator('main')).not.toContainText(/NDA|confidencialidad/);
 });
 
-// ─── 11. Case pages — no NDA wording anywhere ────────────────────────────────
-test('case pages have no NDA note; open cases show their metrics', async ({ page }) => {
-  await page.goto('/trabajo/architecture-simplification/', { waitUntil: 'domcontentloaded' });
+// ─── 11. Case pages — no NDA label in the header ────────────────────────────────
+test('case headers have no NDA note; open cases show their metrics', async ({ page }) => {
+  await page.goto('/trabajo/plataforma/', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('.case__title')).not.toBeEmpty();
-  await expect(page.locator('main')).not.toContainText(/NDA|confidencialidad|non-disclosure/i);
+  // El texto del caso explica el acuerdo de confidencialidad; la ficha y el titular, no.
+  await expect(page.locator('.case__head')).not.toContainText(/\bNDA\b|confidencialidad|non-disclosure/i);
   await expect(page.locator('.link-back')).toHaveAttribute('href', '/trabajo/');
 
   await page.goto('/trabajo/sgc/', { waitUntil: 'domcontentloaded' });
@@ -165,14 +161,14 @@ test('case pages have no NDA note; open cases show their metrics', async ({ page
 // ─── 12. About page ───────────────────────────────────────────────────────────
 test('about page is reachable from nav and has bio content', async ({ page }) => {
   await page.goto('/sobre-mi/', { waitUntil: 'domcontentloaded' });
-  await expect(page.locator('.about__title')).not.toBeEmpty();
-  const text = (await page.locator('.about').textContent() || '').toLowerCase();
+  await expect(page.locator('main h1')).toHaveText('Iván Santander');
+  const text = (await page.locator('main').textContent() || '').toLowerCase();
   expect(text).toContain('tech lead');
   expect(text).toContain('medellín');
 });
 
 // ─── 13. EN parity — i18n regression coverage ────────────────────────────────
-test('EN home has translated nav, statement and arrow text', async ({ page }) => {
+test('EN home has translated nav, statement and cards', async ({ page }) => {
   await page.goto('/en/', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 
@@ -183,9 +179,10 @@ test('EN home has translated nav, statement and arrow text', async ({ page }) =>
 
   await expect(page.locator('.hero__statement')).toContainText('Tech Lead');
 
-  // Regression guard: the work-card arrow used to be hardcoded in Spanish
-  // even on English pages ("Ver caso" instead of "See case").
-  await expect(page.locator('.work-card__arrow').first()).toHaveText('See case →');
+  // Regression guard: English pages must not link to or show Spanish cases.
+  const hrefs = await page.locator('.vcard__link').evaluateAll(as => as.map(a => a.getAttribute('href')));
+  expect(hrefs.every(h => h.startsWith('/en/work/'))).toBe(true);
+  await expect(page.locator('main')).not.toContainText('Ver caso');
 });
 
 test('EN contact CTAs are translated', async ({ page }) => {
@@ -194,10 +191,10 @@ test('EN contact CTAs are translated', async ({ page }) => {
   await expect(page.locator('.contact__actions .btn:not(.btn--primary)')).toHaveText('View GitHub');
 });
 
-test('EN work index lists all 18 cases in a single list', async ({ page }) => {
+test('EN work index lists every case in a single list', async ({ page }) => {
   await page.goto('/en/work/', { waitUntil: 'domcontentloaded' });
-  await expect(page.locator('.work-index__list')).toHaveCount(1);
-  await expect(page.locator('.work-index__list .work-card')).toHaveCount(18);
+  await expect(page.locator('.work-index .vgrid')).toHaveCount(1);
+  await expect(page.locator('.work-index .vcard')).toHaveCount(CASES.length);
   await expect(page.locator('main')).not.toContainText(/NDA|non-disclosure/);
 });
 
@@ -244,24 +241,25 @@ test('header nav fits without wrapping on mobile', async ({ page, isMobile }) =>
 
 // ─── Keyboard navigation (public/js/keys.js) ─────────────────────────────────
 test('case pages link to the previous and next project in index order', async ({ page }) => {
-  await page.goto('/trabajo/english/', { waitUntil: 'domcontentloaded' });
-  await expect(page.locator('a.case__pager-link[rel="prev"]')).toHaveAttribute('href', '/trabajo/sgc/');
-  await expect(page.locator('a.case__pager-link[rel="next"]')).toHaveAttribute('href', '/trabajo/eco-loop/');
+  const url = i => `/trabajo/${CASES[i].slug}/`, last = CASES.length - 1;
+  await page.goto(url(1), { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('a.case__pager-link[rel="prev"]')).toHaveAttribute('href', url(0));
+  await expect(page.locator('a.case__pager-link[rel="next"]')).toHaveAttribute('href', url(2));
 
-  await page.goto('/trabajo/sgc/', { waitUntil: 'domcontentloaded' });
+  await page.goto(url(0), { waitUntil: 'domcontentloaded' });
   await expect(page.locator('a.case__pager-link[rel="prev"]')).toHaveCount(0);
 
-  await page.goto('/trabajo/dev-platform/', { waitUntil: 'domcontentloaded' });
+  await page.goto(url(last), { waitUntil: 'domcontentloaded' });
   await expect(page.locator('a.case__pager-link[rel="next"]')).toHaveCount(0);
 });
 
 test('← and → move between projects on a case page', async ({ page }) => {
-  await page.goto('/trabajo/english/', { waitUntil: 'load' });
+  await page.goto(`/trabajo/${CASES[1].slug}/`, { waitUntil: 'load' });
   await page.keyboard.press('ArrowRight');
-  await expect(page).toHaveURL(/\/trabajo\/eco-loop\/$/);
+  await expect(page).toHaveURL(new RegExp(`/trabajo/${CASES[2].slug}/$`));
   await page.waitForLoadState('load');
   await page.keyboard.press('ArrowLeft');
-  await expect(page).toHaveURL(/\/trabajo\/english\/$/);
+  await expect(page).toHaveURL(new RegExp(`/trabajo/${CASES[1].slug}/$`));
 });
 
 test('arrows with a modifier are left to the browser', async ({ page }) => {
@@ -273,7 +271,7 @@ test('arrows with a modifier are left to the browser', async ({ page }) => {
 
 test('on the work index, arrows move focus across projects and Enter opens one', async ({ page }) => {
   await page.goto('/trabajo/', { waitUntil: 'load' });
-  const links = page.locator('.work-index__list .work-card__link');
+  const links = page.locator('.work-index .vcard__link');
   await page.keyboard.press('ArrowRight');
   await expect(links.nth(0)).toBeFocused();
   await page.keyboard.press('ArrowDown');
@@ -282,25 +280,22 @@ test('on the work index, arrows move focus across projects and Enter opens one',
   await expect(links.nth(0)).toBeFocused();
   await page.keyboard.press('ArrowDown');
   await page.keyboard.press('Enter');
-  await expect(page).toHaveURL(/\/trabajo\/english\/$/);
+  await expect(page).toHaveURL(new RegExp(`/trabajo/${CASES[1].slug}/$`));
 });
 
 // ─── Two-column layout: case aside, TOC, header on scroll ────────────────────
-test('case pages have a TOC with one entry per section, beside the text on wide screens', async ({ page, isMobile }) => {
+test('case pages keep the detail folded and the fact sheet beside the intro on wide screens', async ({ page, isMobile }) => {
   await page.goto('/trabajo/mini-astro/', { waitUntil: 'load' });
-  const sections = page.locator('.case__body h2[id]');
-  const tocLinks = page.locator('.case__aside .toc__list a');
-  await expect(tocLinks).toHaveCount(await sections.count());
-  await expect(tocLinks.first()).toHaveAttribute('href', '#' + await sections.first().getAttribute('id'));
+  const more = page.locator('.case__more').first();
+  await expect(more.locator('.case__body')).toBeHidden();
+  await more.locator('summary').click();
+  await expect(more.locator('.case__body')).toBeVisible();
   // Las llaves del texto se ven literales, no como variables vacías
-  await expect(page.locator('.case__body')).toContainText('{{{ var }}}');
+  await expect(more.locator('.case__body')).toContainText('{{{ var }}}');
   if (!isMobile) {
-    const body = await page.locator('.case__body').boundingBox();
-    const aside = await page.locator('.case__aside').boundingBox();
-    expect(aside.x).toBeGreaterThan(body.x + body.width);
     const intro = await page.locator('.case__intro').boundingBox();
     const panel = await page.locator('.case__panel').boundingBox();
-    expect(panel.x).toBeGreaterThan(intro.x + intro.width);
+    expect(panel.x).toBeGreaterThanOrEqual(intro.x + intro.width);
   }
 });
 
@@ -311,27 +306,21 @@ test('the header gets a solid background once the page scrolls', async ({ page }
   await expect(page.locator('.site-header')).toHaveClass(/is-scrolled/);
 });
 
-test('about page has a section TOC and contact links', async ({ page }) => {
+test('about page has contact links and a downloadable CV', async ({ page, request }) => {
   await page.goto('/sobre-mi/', { waitUntil: 'load' });
-  await expect(page.locator('.about__aside .toc__list a')).toHaveCount(await page.locator('.about__main h2[id]').count());
-  await expect(page.locator('.about__contact a')).toHaveCount(2);
+  const links = page.locator('.case__links a');
+  await expect(links).toHaveCount(3);
+  await expect(links.nth(0)).toHaveAttribute('href', /linkedin\.com/);
+  await expect(links.nth(1)).toHaveAttribute('href', /github\.com/);
+  expect((await request.get(await links.nth(2).getAttribute('href'))).ok()).toBe(true);
 });
 
-// ─── Centered layout: hero centered, cases in a card grid ────────────────────
-test('hero is centered and cases form a grid with aligned card footers', async ({ page, isMobile }) => {
+// ─── Cases in a card grid ────────────────────
+test('cases form a grid with several cards per row', async ({ page, isMobile }) => {
   test.skip(isMobile, 'desktop layout');
   await page.goto('/trabajo/', { waitUntil: 'load' });
-  const cards = page.locator('.work-index__list .work-card');
-  const tops = await cards.evaluateAll(els => els.slice(0, 3).map(e => Math.round(e.getBoundingClientRect().top)));
-  expect(new Set(tops).size).toBe(1); // las 3 primeras en la misma fila
-  const gaps = await cards.evaluateAll(els => els.slice(0, 6).map(li =>
-    Math.round(li.getBoundingClientRect().bottom - li.querySelector('.work-card__arrow').getBoundingClientRect().bottom)));
-  expect(new Set(gaps).size).toBe(1); // "Ver caso" al pie en todas
-
-  await page.goto('/', { waitUntil: 'load' });
-  const vw = page.viewportSize().width;
-  const name = await page.locator('.hero__name').boundingBox();
-  expect(Math.abs(name.x + name.width / 2 - vw / 2)).toBeLessThan(24);
+  const tops = await page.locator('.work-index .vcard').evaluateAll(els => els.slice(0, 2).map(e => e.offsetTop));
+  expect(new Set(tops).size).toBe(1);
 });
 
 // ─── Keyboard shortcut hint (keys.js) ─────────────────────────────────────────

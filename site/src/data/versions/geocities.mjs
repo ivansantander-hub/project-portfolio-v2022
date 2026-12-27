@@ -13,8 +13,7 @@
  * Cameron's World.
  */
 
-const esc = (/** @type {string} */ s) =>
-  String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+import { esc } from './_shared.mjs';
 
 const spaced = (/** @type {string} */ s) => s.toUpperCase().split('').join(' ');
 

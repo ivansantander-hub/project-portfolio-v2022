@@ -17,8 +17,7 @@
  * «a place for friends»).
  */
 
-const esc = (/** @type {string} */ s) =>
-  String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+import { esc, shotImg } from './_shared.mjs';
 
 const BASE = '/versions/myspace-2005/';
 const url = (/** @type {string} */ path) => (path ? BASE + path + '/' : BASE);
@@ -33,15 +32,6 @@ const NAV = [
 
 /** Paleta fija para los avatares de amigos y comentarios (estilo MySpace). */
 const AV_COLORS = ['#336699', '#e07b00', '#5a8f2b', '#993366', '#2b8f8f', '#7a4fb3', '#b38f00', '#c0504d'];
-
-function shotImg(/** @type {import('../portfolio.types.d.ts').CaseMedia} */ m) {
-  if (m.kind === 'phones') {
-    return `<span class="phones">` + m.images.map(im =>
-      `<img class="shot phone" src="${esc(im.src)}" alt="${esc(im.alt)}" width="${im.w}" height="${im.h}" loading="lazy">`).join('') + `</span>`;
-  }
-  const im = m.images[0];
-  return `<img class="shot" src="${esc(im.src)}" alt="${esc(im.alt)}" width="${im.w}" height="${im.h}" loading="lazy">`;
-}
 
 /** Iniciales (1-2 letras) a partir de un nombre, para el avatar cuadrado. */
 function initials(/** @type {string} */ name) {

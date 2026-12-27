@@ -67,6 +67,10 @@ export interface StackGroup {
 }
 
 export interface Project {
+  /** Caso en el sitio principal: `/trabajo/<slug>/`. */
+  slug: string;
+  /** Nombre corto, para iconos de archivo y pestañas. */
+  short: string;
   title: string;
   note: string;
 }
@@ -150,4 +154,29 @@ export interface VersionRenderer {
   title: string;
   render?: (p: Portfolio) => string;
   pages?: (p: Portfolio) => VersionPage[];
+}
+
+/**
+ * Categoría de una versión en la portada `/versions/`:
+ *  - `web`:  una tendencia de diseño de interfaz (Flat, Glassmorphism…).
+ *  - `os`:   una versión calcada de un sistema operativo real (Windows, Mac…).
+ *  - `site`: el portafolio montado dentro de una web histórica (Google, MySpace…).
+ */
+export type VersionCategory = "web" | "os" | "site";
+
+/**
+ * Una entrada del catálogo de `/versions/` (ver `versions/index.mjs`): enlaza un
+ * renderizador con los metadatos que la portada necesita para listarlo.
+ */
+export interface VersionCatalogEntry {
+  renderer: VersionRenderer;
+  /** Igual al `slug` del renderizador (y al de la URL). */
+  slug: string;
+  /** Año de ORIGEN del estilo/versión, no su final. */
+  year: number;
+  category: VersionCategory;
+  /** Nombre visible en la portada; puede llevar un guiño tras un «·». */
+  name: string;
+  /** Qué vale la pena probar ahí dentro; puede ir vacío. */
+  hint: string;
 }

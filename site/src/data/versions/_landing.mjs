@@ -1,0 +1,67 @@
+// @ts-check
+/**
+ * Genera el cuerpo del catálogo de la portada `/versions/` desde la fuente única
+ * `index.mjs` (`versions`). La plantilla `src/pages/versions.html` aporta el
+ * estilo CRT, el sonido y la navegación con teclado; aquí solo se arman las
+ * filas, agrupadas por categoría y ordenadas por año. El build sustituye el
+ * marcador `<!--VERSIONS_CATALOG-->` por el resultado de `renderCatalog()` y
+ * `<!--VERSIONS_TOTAL-->` por `versions.length`, de modo que la lista nunca se
+ * desajusta del registro: añadir una versión en `index.mjs` la pinta aquí sola.
+ */
+
+import { esc } from './_shared.mjs';
+
+/**
+ * Metadatos de presentación de cada categoría, en el orden en que se muestran.
+ * `noun`/`nounPlural` alimentan el conteo (lo recalcula el JS de la plantilla a
+ * partir del DOM, pero también se escribe aquí como respaldo sin JS).
+ * @type {{ id: import('../portfolio.types.d.ts').VersionCategory, dir: string, aria: string, noun: string, nounPlural: string }[]}
+ */
+const CATEGORIES = [
+  { id: 'web', dir: '~/diseño-web', aria: 'Versiones de diseño web', noun: 'estilo', nounPlural: 'estilos' },
+  { id: 'os', dir: '~/sistemas-operativos', aria: 'Versiones inspiradas en sistemas operativos', noun: 'interfaz', nounPlural: 'interfaces' },
+  { id: 'site', dir: '~/sitios-iconicos', aria: 'Versiones inspiradas en sitios web icónicos', noun: 'sitio', nounPlural: 'sitios' },
+];
+
+/** Una fila: año + nombre + flecha. La miniatura solo se pide en la vista de galería. */
+function row(/** @type {import('../portfolio.types.d.ts').VersionCatalogEntry} */ v) {
+  return `      <a class="row" href="/versions/${esc(v.slug)}/" data-shot="/img/versions/${esc(v.slug)}.jpg" data-hint="${esc(v.hint)}"><img class="th" src="/img/versions/${esc(v.slug)}.jpg" alt="" width="640" height="400" loading="lazy"><span class="yr">${v.year}</span><span class="nm">${esc(v.name)}</span><span class="ar">→</span></a>`;
+}
+
+/** El rango de años «1991–2022» (o solo «1991» si todas son del mismo año). */
+function yearRange(/** @type {number[]} */ years) {
+  if (!years.length) return '';
+  const min = Math.min(...years), max = Math.max(...years);
+  return min + (max !== min ? '\u2013' + max : '');
+}
+
+/** Un grupo: cabecera `~/dir ── N nombre · rango` + su `<nav>` de filas. */
+function group(
+  /** @type {typeof CATEGORIES[number]} */ cat,
+  /** @type {import('../portfolio.types.d.ts').VersionCatalogEntry[]} */ items,
+) {
+  const sorted = [...items].sort((a, b) => a.year - b.year || a.name.localeCompare(b.name, 'es'));
+  const n = sorted.length;
+  const label = n === 1 ? cat.noun : cat.nounPlural;
+  const range = yearRange(sorted.map(v => v.year));
+  const count = `${n} ${label}${range ? ' \u00b7 ' + range : ''}`;
+  return `    <div class="grp">${cat.dir} <span class="c">\u2500\u2500 <span data-count data-noun="${cat.noun}" data-noun-plural="${cat.nounPlural}">${count}</span></span></div>
+    <nav aria-label="${esc(cat.aria)}">
+${sorted.map(row).join('\n')}
+    </nav>`;
+}
+
+/**
+ * El bloque completo del catálogo (los grupos de versiones + el grupo externo
+ * `~/videogames`, que no es un renderizador y por eso va aparte y sin contar en
+ * el total, con `data-no-total`).
+ * @param {import('../portfolio.types.d.ts').VersionCatalogEntry[]} versions
+ */
+export function renderCatalog(versions) {
+  const blocks = CATEGORIES.map(cat => group(cat, versions.filter(v => v.category === cat.id)));
+  const games = `    <div class="grp">~/videogames <span class="c">\u2500\u2500 <span data-count data-noun="juego">1 juego</span></span></div>
+    <nav aria-label="Juegos" data-no-total>
+      <a class="row" href="/videogames/"><span class="yr">\u25b6</span><span class="nm">L\u00ednea del tiempo \u2014 el portafolio jugable</span><span class="ar">\u2192</span></a>
+    </nav>`;
+  return blocks.concat(games).join('\n\n');
+}

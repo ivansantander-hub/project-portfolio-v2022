@@ -9,8 +9,7 @@
  * muestran `case.media`. GENERADA desde src/data/portfolio.mjs — no editar a mano.
  */
 
-const esc = (/** @type {string} */ s) =>
-  String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+import { esc } from './_shared.mjs';
 
 const NUM_ES = ['Cero', 'Una', 'Dos', 'Tres', 'Cuatro', 'Cinco', 'Seis', 'Siete', 'Ocho', 'Nueve'];
 const numEs = (/** @type {number} */ n) => NUM_ES[n] ?? String(n);

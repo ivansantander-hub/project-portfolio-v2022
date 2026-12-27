@@ -6,8 +6,7 @@
  * y una estela de destellos glitter tras el ratón. GENERADA desde
  * src/data/portfolio.mjs. */
 
-const esc = (/** @type {string} */ s) =>
-  String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+import { esc } from './_shared.mjs';
 
 function shots(/** @type {import('../portfolio.types.d.ts').CaseMedia} */ m) {
   if (m.kind === 'phones') {

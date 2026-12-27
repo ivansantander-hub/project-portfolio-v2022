@@ -24,8 +24,7 @@
  * los enlaces subrayados en un documento serif sobre fondo blanco.
  */
 
-const esc = (/** @type {string} */ s) =>
-  String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+import { esc } from './_shared.mjs';
 
 const BASE = '/versions/cern-1991/';
 const url = (/** @type {string} */ path) => (path ? BASE + path + '/' : BASE);

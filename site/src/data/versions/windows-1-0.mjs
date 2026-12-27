@@ -32,8 +32,7 @@
  * CGA/EGA. Tipografía de sistema bitmap (no libre) → fallback monoespaciado.
  */
 
-const esc = (/** @type {string} */ s) =>
-  String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+import { esc, shotImg } from './_shared.mjs';
 
 const BASE = '/versions/windows-1-0/';
 const url = (/** @type {string} */ path) => (path ? BASE + path + '/' : BASE);
@@ -44,15 +43,6 @@ const NAV = [
   { path: 'proyectos', label: 'Proyectos', file: 'PROYECTO.EXE', desc: 'Proyectos propios' },
   { path: 'contacto', label: 'Contacto', file: 'CONTACTO.EXE', desc: 'Contacto' },
 ];
-
-function shotImg(/** @type {import('../portfolio.types.d.ts').CaseMedia} */ m) {
-  if (m.kind === 'phones') {
-    return `<span class="phones">` + m.images.map(im =>
-      `<img class="shot phone" src="${esc(im.src)}" alt="${esc(im.alt)}" width="${im.w}" height="${im.h}" loading="lazy">`).join('') + `</span>`;
-  }
-  const im = m.images[0];
-  return `<img class="shot" src="${esc(im.src)}" alt="${esc(im.alt)}" width="${im.w}" height="${im.h}" loading="lazy">`;
-}
 
 /* ── Contenido por sección (va dentro de la ventana de aplicación) ───────────── */
 

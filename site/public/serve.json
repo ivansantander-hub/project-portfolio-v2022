@@ -210,6 +210,56 @@
       "source": "/en/work/workflow-engine/",
       "destination": "/en/work/plataforma/",
       "type": 301
+    },
+    {
+      "source": "/versions/altavista-1995",
+      "destination": "/versions/altavista-1999/",
+      "type": 301
+    },
+    {
+      "source": "/versions/altavista-1995/",
+      "destination": "/versions/altavista-1999/",
+      "type": 301
+    },
+    {
+      "source": "/versions/altavista-1995/trabajo",
+      "destination": "/versions/altavista-1999/trabajo/",
+      "type": 301
+    },
+    {
+      "source": "/versions/altavista-1995/trabajo/",
+      "destination": "/versions/altavista-1999/trabajo/",
+      "type": 301
+    },
+    {
+      "source": "/versions/altavista-1995/sobre",
+      "destination": "/versions/altavista-1999/sobre/",
+      "type": 301
+    },
+    {
+      "source": "/versions/altavista-1995/sobre/",
+      "destination": "/versions/altavista-1999/sobre/",
+      "type": 301
+    },
+    {
+      "source": "/versions/altavista-1995/proyectos",
+      "destination": "/versions/altavista-1999/proyectos/",
+      "type": 301
+    },
+    {
+      "source": "/versions/altavista-1995/proyectos/",
+      "destination": "/versions/altavista-1999/proyectos/",
+      "type": 301
+    },
+    {
+      "source": "/versions/altavista-1995/contacto",
+      "destination": "/versions/altavista-1999/contacto/",
+      "type": 301
+    },
+    {
+      "source": "/versions/altavista-1995/contacto/",
+      "destination": "/versions/altavista-1999/contacto/",
+      "type": 301
     }
   ]
 }

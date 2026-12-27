@@ -13,8 +13,8 @@ ivansantander.com.
 `docs/DESIGN-DIRECTION.md` for the full brief). The old 2022 design (3D models, GSAP/Lenis
 hero, `model-viewer`) is frozen and still served at `/v1/`; the new "v3" design
 ("Complejidad → Claridad") is what `site/site.config.mjs` and `site/scripts/build-content.mjs`
-actually build today. **The root `README.md` and `tests/e2e.spec.js` describe the old v1
-architecture and are out of sync with the current build** — don't treat them as ground truth;
+actually build today. **The root `README.md` describes the old v1
+architecture and is out of sync with the current build** — don't treat it as ground truth;
 verify current behavior against `site/site.config.mjs`, `site/scripts/build-content.mjs`, and
 `site/src/templates/Doc.html` instead.
 
@@ -117,6 +117,27 @@ no counts, metrics, names, or screenshots of employer systems.
 lang toggle, canvas-based background shader, JSON-LD slot, footer). `templates/Base.html` plus
 the `organisms/Project*.html`/`HeroSection.html`/etc. files are the old v1 template tree, still
 built for the frozen `/v1/` route via the hand-written `src/pages/v1.html`.
+
+### `/versions/` — the portfolio inside historical sites and OSes
+
+`src/data/versions/index.mjs` is the single source: one `entry(renderer, year, category, name, hint)`
+per version drives both the pages and the landing list (`_landing.mjs` injects it into
+`src/pages/versions.html`). Content comes from `src/data/portfolio.mjs`; never hardcode it in a renderer.
+Pages are `noindex`; `audit-semantics.mjs` skips the SEO-only checks for them but still requires `<main>` and one `<h1>`
+(`build-content.mjs` adds them, visually hidden, when a period layout has none).
+
+- `_shared.mjs`: `esc`, `shotImg`, `projectUrl`. Import them, don't redefine them.
+- `_desktop.mjs`: window manager + shared apps (folders, viewer, terminal, Minesweeper, chat) for the 14
+  desktop OSes. A renderer calls `makeDesktop({...})` with its own CSS, title bar, shell and signature
+  features. The build fails if a `data-open` points to a window that doesn't exist. The attribute vocabulary is
+  documented at the top of the file. Every desktop needs windows `visor` and `contacto`.
+- `_icons.mjs`: one SVG icon set, several period palettes (no emoji: they didn't exist). `_walls.mjs`: wallpapers.
+- `_win9x.mjs`, `_aero.mjs`, `_fluent.mjs`: what each Windows generation shares.
+
+After changing how a version looks: `pnpm build && pnpm --filter portfolio-site run thumbs -- <slug>` and commit the
+`.jpg` (Railway has no browser). `tests/versions.spec.js` covers every catalog entry on desktop and mobile automatically.
+If Playwright's browser isn't installed, set `CHROMIUM_PATH` to an existing Chromium for both.
+If a slug changes, add the old one to `public/serve.json` redirects.
 
 ### Design tokens & theming
 

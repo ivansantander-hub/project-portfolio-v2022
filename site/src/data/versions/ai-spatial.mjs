@@ -19,8 +19,7 @@
  * de 2023; interfaz de ventanas de vidrio en un entorno 3D, control por mirada y pinza,
  * «ornaments» para barras de herramientas, tipografía San Francisco. */
 
-const esc = (/** @type {string} */ s) =>
-  String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+import { esc } from './_shared.mjs';
 
 function shots(/** @type {import('../portfolio.types.d.ts').CaseMedia} */ m) {
   if (m.kind === 'phones') {

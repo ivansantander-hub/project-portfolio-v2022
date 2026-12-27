@@ -5,6 +5,7 @@ module.exports = defineConfig({
   testDir:   './tests',
   timeout:   30_000,
   retries:   1,
+  fullyParallel: true,
   reporter:  [['list'], ['html', { open: 'never' }]],
 
   use: {
@@ -12,6 +13,8 @@ module.exports = defineConfig({
     trace:            'on-first-retry',
     screenshot:       'only-on-failure',
     video:            'off',
+    // Usa un Chromium ya instalado en vez del que descarga Playwright.
+    launchOptions: process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {},
     // Disable JS animations to keep tests deterministic
     // (we still check DOM presence, not animation timing)
   },

@@ -5,8 +5,7 @@
  * toda la rejilla (spotlight border), count-up de las cifras al entrar en viewport
  * y un mosaico «Ahora» con reloj en vivo. GENERADA desde src/data/portfolio.mjs. */
 
-const esc = (/** @type {string} */ s) =>
-  String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+import { esc } from './_shared.mjs';
 
 function thumb(/** @type {import('../portfolio.types.d.ts').CaseMedia} */ m) {
   const im = m.kind === 'phones' ? m.images[1] : m.images[0];

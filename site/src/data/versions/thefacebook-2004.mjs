@@ -31,8 +31,7 @@
  * corchetes, azul y blanco, y el pie llevaba «a Mark Zuckerberg production».
  */
 
-const esc = (/** @type {string} */ s) =>
-  String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+import { esc, shotImg } from './_shared.mjs';
 
 const BASE = '/versions/thefacebook-2004/';
 const url = (/** @type {string} */ path) => (path ? BASE + path + '/' : BASE);
@@ -47,15 +46,6 @@ const NAV = [
 
 /** Paleta fija y sobria para las miniaturas de amigos (azules apagados). */
 const AV_COLORS = ['#3b5998', '#6d84b4', '#4e6a9e', '#8b9dc3', '#5a7ab0', '#3f5b8c', '#7089b8', '#2f4a79'];
-
-function shotImg(/** @type {import('../portfolio.types.d.ts').CaseMedia} */ m) {
-  if (m.kind === 'phones') {
-    return `<span class="phones">` + m.images.map(im =>
-      `<img class="shot phone" src="${esc(im.src)}" alt="${esc(im.alt)}" width="${im.w}" height="${im.h}" loading="lazy">`).join('') + `</span>`;
-  }
-  const im = m.images[0];
-  return `<img class="shot" src="${esc(im.src)}" alt="${esc(im.alt)}" width="${im.w}" height="${im.h}" loading="lazy">`;
-}
 
 /** Iniciales (1-2 letras) a partir de un nombre, para las miniaturas. */
 function initials(/** @type {string} */ name) {
