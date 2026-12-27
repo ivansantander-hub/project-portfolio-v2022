@@ -1,487 +1,59 @@
 // @ts-check
 /**
- * Renderizador de la versión «Sitio icónico: Thefacebook (2004)» — MULTIPÁGINA.
- *
- * Familia «sitios icónicos»: el portafolio de Iván montado DENTRO del diseño
- * original de un sitio histórico. Aquí es SU perfil del **Thefacebook** de 2004
- * (el Facebook universitario original): cabecera azul marino con el logotipo
- * «[ thefacebook ]» en minúsculas dentro de un recuadro, barra de navegación azul
- * (Inicio, Buscar, Global, Mi perfil, Mis amigos…), y un layout SOBRIO de dos
- * columnas sobre fondo blanco: a la izquierda la foto de perfil (placeholder) y
- * los botones de acción (Añadir a amigos / Toque / Mensaje); a la derecha fichas
- * de datos con cabecera azul clara — **Información** (cuenta/estado), **Datos de
- * contacto** (web, LinkedIn, GitHub), **Información personal** («Busco», «Intereses»
- * = hobbies, «Sobre mí» = bio), **Educación y trabajo** (trayectoria) y una lista
- * sencilla de **Amigos** (miniaturas = stack). Tipografía Verdana/Lucida pequeña,
- * enlaces azules, líneas finas y el guiño «a Mark Zuckerberg production» en el pie.
- * GENERADA desde src/data/portfolio.mjs — no editar a mano.
- *
- * ── Qué lo distingue de la versión MySpace (misma familia «perfil de red social»)
- * MySpace 2005 es CAÓTICO y COLORIDO: fondo con patrón, barras naranja, el «Top 8»
- * ruidoso, reproductor de música, estado de ánimo y aire de HTML personalizado por
- * cada usuario. Thefacebook 2004 es lo contrario: MINIMALISTA, AZUL Y BLANCO,
- * SOBRIO — sin música, sin fondos chillones, sin personalización; solo fichas de
- * datos ordenadas con cabecera azul clara, mucho texto y poco adorno. La paleta es
- * el azul Facebook de la época (#3b5998 / #6d84b4) sobre blanco, nunca el naranja
- * de MySpace.
- *
- * Fuentes: «History of Facebook» y «Facebook» (Wikipedia). Thefacebook se lanzó el
- * 4 de febrero de 2004 en Harvard, con el nombre «Thefacebook» hasta 2005; el
- * logotipo era el wordmark en minúsculas «thefacebook» (Tahoma Bold) entre
- * corchetes, azul y blanco, y el pie llevaba «a Mark Zuckerberg production».
+ * «Thefacebook» (4 de febrero de 2004). Perfil de directorio universitario con lo
+ * que lo hizo adictivo: los toques, el muro que CUALQUIERA podía editar entero,
+ * los grupos absurdos y «visualizar a mis amigos».
+ * Fuentes: Wikipedia, «Facebook» e «History of Facebook» (nombre TheFacebook,
+ * lanzado el 4 de febrero de 2004 en Harvard; el muro llegó en septiembre de 2004).
  */
+import { esc, shotImg, projectUrl } from './_shared.mjs';
+import { kit } from './_kit.mjs';
 
-import { esc, shotImg } from './_shared.mjs';
-
+/** @typedef {import('../portfolio.types.d.ts').Portfolio} P */
 const BASE = '/versions/thefacebook-2004/';
-const url = (/** @type {string} */ path) => (path ? BASE + path + '/' : BASE);
+const url = (/** @type {string} */ x) => (x ? `${BASE}${x}/` : BASE);
 
-const NAV = [
-  { path: '', label: 'Inicio' },
-  { path: 'trabajo', label: 'Trabajo' },
-  { path: 'sobre', label: 'Sobre mí' },
-  { path: 'proyectos', label: 'Proyectos' },
-  { path: 'contacto', label: 'Contacto' },
-];
+const STYLE = `<style>*{box-sizing:border-box}body{margin:0;background:#fff;font:11px/1.45 Tahoma,Verdana,Arial,sans-serif;color:#000}a{color:#3b5998;text-decoration:none}a:hover{text-decoration:underline}
+.pg{max-width:760px;margin:0 auto;border:1px solid #b7b7b7;border-top:0}.hd{background:#3b5998;color:#fff;display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 14px;padding:0 10px}.lg{font:700 24px/1 "Lucida Grande",Tahoma,sans-serif;color:#fff!important;padding:15px 0 13px}.hd nav{display:flex;flex-wrap:wrap;margin-left:auto}.hd nav a{color:#fff;padding:6px 7px}.hd nav a[aria-current]{font-weight:700;text-decoration:underline}
+.by{background:#6d84b4;color:#fff;text-align:right;padding:2px 10px;font-size:10px}.bd{display:grid;grid-template-columns:150px 1fr}.sd{padding:9px;border-right:1px solid #ddd}.sd form,.sd>div{border:1px solid #b7b7b7;padding:6px;margin-bottom:9px}.sd input{width:100%;border:1px solid #bdc7d8;font:11px Tahoma;padding:3px}.sd ul{list-style:none;margin:0;padding:0}.sd li{padding:3px 0}
+main{padding:0 10px 14px;min-width:0}h1{font-size:12px;background:#6d84b4;color:#fff;margin:9px 0;padding:4px 8px}h2{font-size:11px;background:#d8dfea;color:#3b5998;border-top:1px solid #3b5998;margin:0 0 6px;padding:3px 7px}.two{display:grid;grid-template-columns:206px 1fr;gap:12px}.two>*{min-width:0}
+.pic{height:206px;background:linear-gradient(#8b9dc3,#3b5998);color:#fff;font:700 74px/206px Georgia,serif;text-align:center;border:1px solid #b7b7b7}.ac{border:1px solid #b7b7b7;border-top:0;margin-bottom:10px}.ac>*{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #d8dfea;background:#fff;color:#3b5998;font:11px Tahoma;padding:4px 7px;cursor:pointer}.ac>*:hover{background:#3b5998;color:#fff;text-decoration:none}
+table{border-collapse:collapse;width:100%;margin-bottom:10px}td{padding:2px 6px;vertical-align:top}td:first-child{color:#777;width:104px}button{font:11px Tahoma;background:#3b5998;color:#fff;border:1px solid;border-color:#d8dfea #0e1f5b #0e1f5b #d8dfea;padding:2px 9px;cursor:pointer}
+.wl{border:1px solid #d8dfea;padding:7px;white-space:pre-wrap;overflow-wrap:anywhere;min-height:90px;background:#fff}textarea{width:100%;height:150px;font:11px Tahoma;border:1px solid #bdc7d8}canvas{width:100%;border:1px solid #d8dfea;display:block;cursor:pointer;touch-action:manipulation}.gp{list-style:none;margin:0;padding:0}.gp li{display:flex;gap:8px;align-items:center;justify-content:space-between;border-bottom:1px solid #eee;padding:5px 2px}
+.co{display:grid;grid-template-columns:190px 1fr;gap:12px;border-bottom:1px solid #d8dfea;padding:9px 0}.shot{max-width:100%;height:auto;border:1px solid #b7b7b7}.phones{display:flex;gap:3px}.phones .shot{max-width:32%}.ft{border-top:1px solid #b7b7b7;padding:9px;text-align:center;color:#666}
+@media (max-width:640px){.bd,.two,.co{grid-template-columns:1fr}.sd{border:0;padding-bottom:0}.sd>div{display:none}.pic{height:120px;line-height:120px}.hd nav{margin:0}}</style>`;
+const page = (/** @type {P} */ p, /** @type {string} */ at, /** @type {string} */ body) => `${STYLE}<div class="pg"><header class="hd"><a class="lg" href="${BASE}">[ thefacebook ]</a><nav aria-label="Principal">${[['', 'perfil'], ['trabajo', 'cursos'], ['proyectos', 'grupos'], ['sobre', 'más info'], ['contacto', 'mensajes']].map(([k, l]) => `<a href="${url(k)}"${k === at ? ' aria-current="page"' : ''}>${l}</a>`).join('')}<a href="/versions/">salir</a></nav></header><div class="by">una producción de Iván Santander</div>
+<div class="bd"><div class="sd"><form data-q><label for="q">búsqueda rápida</label><input id="q"><button style="margin-top:4px">ir</button></form><div><ul>${[['', 'Mi perfil'], ['proyectos', 'Mis grupos'], ['contacto', 'Mis mensajes'], ['trabajo', 'Mis cursos']].map(([k, l]) => `<li><a href="${url(k)}">${l}</a></li>`).join('')}</ul></div><div data-pk hidden></div></div><main>${body}</main></div>
+<footer class="ft"><a href="/versions/">todas las versiones</a> · <a href="/">ivansantander.com</a><br>Recreación de Thefacebook (2004), sin relación con la marca. Abrió el 4 de febrero de 2004 solo para Harvard. Lo que escribas se queda en tu navegador.</footer></div>${kit('thefacebook')}<script type="application/json" id="ix">${JSON.stringify([...p.cases.map(c => [c.name + ' ' + c.meta + ' ' + c.stack.join(' '), url('trabajo') + '#' + c.slug]), ...p.projects.map(x => [x.short + ' ' + x.title, url('proyectos') + '#' + x.slug]), ...p.experience.map(j => [j.org + ' ' + j.roles.map(r => r.title).join(' '), url('sobre')]), ...p.stackGroups.map(g => [g.items.join(' '), url('sobre')])]).replace(/</g, '\\u003c')}</script>
+<script>(function(){var I=JSON.parse(K.$('#ix').textContent);K.$('[data-q]').addEventListener('submit',function(e){e.preventDefault();var v=K.norm(K.$('#q').value.trim());if(!v){K.toast('Escribe un nombre');K.$('#q').focus();return}var r=I.filter(function(x){return K.norm(x[0]).indexOf(v)>=0})[0];if(r)location.href=r[1];else K.toast('No hay nadie así en tu universidad')});
+var k=K.$('[data-pk]'),n=K.mem('toques',0);window.PK=function(){k.hidden=n<1;k.textContent='';if(n<1)return;k.appendChild(K.el('b','','Tienes un toque'));k.appendChild(document.createElement('br'));k.appendChild(document.createTextNode('Iván te dio un toque ('+n+'). '));var b=K.el('button','','devolver');b.type='button';b.dataset.rep='1';k.appendChild(b);k.style.display='block'};PK();
+K.on('rep',function(){n++;K.mem('toques',0,n);PK();K.toast(n>=6?'Van '+n+' toques. Alguien tiene que ceder.':'Toque devuelto. Y te lo devolvió.')});K.on('poke',function(){n++;K.mem('toques',0,n);PK();K.toast('Le diste un toque a Iván. Te lo devolvió.')})})();</script>`;
 
-/** Paleta fija y sobria para las miniaturas de amigos (azules apagados). */
-const AV_COLORS = ['#3b5998', '#6d84b4', '#4e6a9e', '#8b9dc3', '#5a7ab0', '#3f5b8c', '#7089b8', '#2f4a79'];
-
-/** Iniciales (1-2 letras) a partir de un nombre, para las miniaturas. */
-function initials(/** @type {string} */ name) {
-  return name.trim().split(/\s+/).slice(0, 2).map(w => w.charAt(0).toUpperCase()).join('');
-}
-
-/** Un «amigo»: miniatura cuadrada azul apagado + nombre, sobria (sin adornos). */
-function friend(/** @type {string} */ name, /** @type {number} */ i) {
-  const color = AV_COLORS[i % AV_COLORS.length];
-  return `        <li class="friend">
-          <span class="fav" style="background:${color}">${esc(initials(name))}</span>
-          <a class="fname" href="${url('sobre')}">${esc(name)}</a>
-        </li>`;
-}
-
-/** Ficha con cabecera azul clara: el patrón visual de cada módulo de datos. */
-function box(/** @type {string} */ title, /** @type {string} */ inner, /** @type {string} */ cls) {
-  return `    <div class="fbox${cls ? ' ' + cls : ''}">
-      <div class="fhead">${title}</div>
-      <div class="fbody">
-${inner}
-      </div>
-    </div>`;
-}
-
-/** Tabla de ficha (etiqueta a la izquierda, valor a la derecha). */
-function dataRows(/** @type {{k:string,v:string}[]} */ rows) {
-  return `        <table class="dtable">
-${rows.map(r => `          <tr><th>${esc(r.k)}</th><td>${r.v}</td></tr>`).join('\n')}
-        </table>`;
-}
-
-/* ── Columna izquierda: foto de perfil + acciones (igual en todas las páginas) ── */
-
-function leftColumn(/** @type {import('../portfolio.types.d.ts').Portfolio} */ p) {
-  return `  <div class="col left">
-
-    <div class="photo">
-      <div class="avatar">${esc(initials(p.profile.name))}</div>
-    </div>
-
-    <div class="actions">
-      <a href="#" data-add="1" class="act">Añadir a amigos</a>
-      <a href="#" data-poke="1" class="act">Dar un toque</a>
-      <a href="${url('contacto')}" class="act">Enviar mensaje</a>
-    </div>
-
-    <div class="fbox">
-      <div class="fhead">Enlaces</div>
-      <div class="fbody">
-        <ul class="links">
-          <li><a href="${url('trabajo')}">Ver su trabajo</a></li>
-          <li><a href="${url('proyectos')}">Ver sus proyectos</a></li>
-          <li><a href="${esc(p.links.linkedin)}" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-          <li><a href="${esc(p.links.github)}" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-        </ul>
-      </div>
-    </div>
-
-  </div>`;
-}
-
-/* ── Columna ancha: contenido de la portada (fichas de datos) ─────────────────── */
-
-function homeWide(/** @type {import('../portfolio.types.d.ts').Portfolio} */ p) {
-  const info = dataRows([
-    { k: 'Cuenta', v: esc(p.profile.name) },
-    { k: 'Estado', v: 'Activo' },
-    { k: 'Cargo', v: esc(p.profile.roleFull) },
-    { k: 'Ubicación', v: esc(p.profile.locationShort) },
-    { k: 'Redes', v: esc(p.facts[2].v) },
-    { k: 'Ahora', v: esc(p.facts[0].v) },
-  ]);
-
-  const contact = dataRows([
-    { k: 'Sitio web', v: `<a href="${esc(p.links.site)}">ivansantander.com</a>` },
-    { k: 'LinkedIn', v: `<a href="${esc(p.links.linkedin)}" target="_blank" rel="noopener noreferrer">in/ivan-santander</a>` },
-    { k: 'GitHub', v: `<a href="${esc(p.links.github)}" target="_blank" rel="noopener noreferrer">ivansantander-hub</a>` },
-  ]);
-
-  const personal = dataRows([
-    { k: 'Busco', v: esc(p.copy.contactBody) },
-    { k: 'Intereses', v: esc(p.hobbies.map(h => h.title).join(', ')) },
-    { k: 'Sobre mí', v: esc(p.profile.lead) },
-  ]);
-
-  const work = `        <ul class="plain">
-${p.experience.map(j => `          <li><b>${esc(j.org)}</b> <span class="t">(${esc(j.period)})</span>` +
-    j.roles.map(r => `<br><span class="r">${esc(r.title)}</span> ${esc(r.desc)}`).join('') + `</li>`).join('\n')}
-        </ul>`;
-
-  // Amigos: los ítems del stack como una lista sencilla de miniaturas.
-  const allFriends = p.stackGroups.flatMap(g => g.items);
-  const friends = allFriends.map((it, i) => friend(it, i)).join('\n');
-
-  return `  <div class="col right">
-
-    <h1 class="pname">${esc(p.profile.name)}</h1>
-    <p class="psub">${esc(p.profile.roleShort)}</p>
-
-${box('Información', info)}
-
-${box('Datos de contacto', contact)}
-
-${box('Información personal', personal)}
-
-${box('Educación y trabajo', work)}
-
-${box(`Amigos <span class="count">${esc(String(allFriends.length))}</span>`, `        <p class="hint" id="fhint">Herramientas y tecnologías con las que trabaja a diario.</p>
-        <ul class="friends" id="friends">
-${friends}
-        </ul>`, 'friends')}
-
-  </div>`;
-}
-
-/* ── Contenido de las secciones (mismo chrome, columna derecha) ───────────────── */
-
-function trabajoMain(/** @type {import('../portfolio.types.d.ts').Portfolio} */ p) {
-  const cases = p.cases.map(c => `        <div class="wcase">
-          <div class="shotcell">${shotImg(c.media)}</div>
-          <div class="wbody">
-            <p class="cname">${esc(c.name)}</p>
-            <p class="cmeta">${esc(c.meta)}</p>
-            <p>${esc(c.description)}</p>
-            <p class="tags">${c.stack.map(s => `<span class="tag">${esc(s)}</span>`).join(' ')}</p>${c.link ? `
-            <p><a href="${esc(c.link.href)}" target="_blank" rel="noopener noreferrer">Visitar ${esc(c.link.label)} &raquo;</a></p>` : ''}
-          </div>
-        </div>`).join('\n');
-  return box(esc(p.copy.casesTitle), `        <p class="lead">${esc(p.copy.casesIntro)}</p>
-${cases}`, 'section');
-}
-
-function sobreMain(/** @type {import('../portfolio.types.d.ts').Portfolio} */ p) {
-  const numbers = p.numbers.map(n =>
-    `          <li><b>${esc(n.value)}</b> &mdash; ${esc(n.label)}</li>`).join('\n');
-  const experience = p.experience.map(j => `          <li><b>${esc(j.org)}</b> <span class="t">(${esc(j.period)})</span>` +
-    j.roles.map(r => `<br><span class="r">${esc(r.title)}</span> ${esc(r.desc)}`).join('') + `</li>`).join('\n');
-  const ways = p.waysOfWorking.map(w => `          <li><b>${esc(w.title)}</b> ${esc(w.desc)}</li>`).join('\n');
-  const lead = p.leadership.map(w => `          <li><b>${esc(w.title)}</b> ${esc(w.desc)}</li>`).join('\n');
-  const stack = p.stackGroups.map(g =>
-    `        <p class="stackrow"><b>${esc(g.label)}:</b> ${g.items.map(x => `<span class="tag">${esc(x)}</span>`).join(' ')}</p>`).join('\n');
-  const hobbies = p.hobbies.map(h => `          <li><b>${esc(h.title)}:</b> ${esc(h.desc)}</li>`).join('\n');
-
-  return `${box(esc(p.copy.aboutTitle), `        <p class="lead">${esc(p.copy.aboutLead)}</p>`, 'section')}
-
-${box(esc(p.copy.numbersTitle), `        <ul class="plain">
-${numbers}
-        </ul>`, 'section')}
-
-${box(esc(p.copy.experienceTitle), `        <ul class="plain">
-${experience}
-        </ul>`, 'section')}
-
-${box(esc(p.copy.waysTitle), `        <ul class="plain">
-${ways}
-        </ul>`, 'section')}
-
-${box(esc(p.copy.leadershipTitle), `        <ul class="plain">
-${lead}
-        </ul>`, 'section')}
-
-${box(esc(p.copy.stackTitle), stack, 'section')}
-
-${box(esc(p.copy.hobbiesTitle), `        <ul class="plain">
-${hobbies}
-        </ul>`, 'section')}`;
-}
-
-function proyectosMain(/** @type {import('../portfolio.types.d.ts').Portfolio} */ p) {
-  const items = p.projects.map(pr =>
-    `          <li><b>${esc(pr.title)}</b><br><span class="t">${esc(pr.note)}</span></li>`).join('\n');
-  return box(esc(p.copy.projectsTitle), `        <p class="lead">${esc(p.copy.projectsIntro)}</p>
-        <ul class="plain">
-${items}
-        </ul>`, 'section');
-}
-
-function contactoMain(/** @type {import('../portfolio.types.d.ts').Portfolio} */ p) {
-  return box(esc(p.copy.contactTitle), `        <p class="lead">${esc(p.copy.contactBody)}</p>
-        <div class="actions wide">
-          <a href="${esc(p.links.linkedin)}" target="_blank" rel="noopener noreferrer" class="act">Escríbeme en LinkedIn</a>
-          <a href="${esc(p.links.github)}" target="_blank" rel="noopener noreferrer" class="act">Mira mi GitHub</a>
-          <a href="#" data-add="1" class="act">Añadir a amigos</a>
-          <a href="#" data-poke="1" class="act">Dar un toque</a>
-        </div>
-        <p class="loc">${esc(p.profile.location)}</p>`, 'section');
-}
-
-/* ── Chrome (cabecera + navegación + columnas + pie) ──────────────────────────── */
-
-function chrome(/** @type {import('../portfolio.types.d.ts').Portfolio} */ p, /** @type {string} */ active, /** @type {string} */ wide) {
-  const menu = NAV.map(n =>
-    `      <a href="${url(n.path)}"${n.path === active ? ' class="on"' : ''}>${n.label}</a>`).join('\n');
-  return STYLE +
-`<div class="skin">
-
-  <div class="topbar">
-    <a class="logo" href="${url('')}">[ thefacebook ]</a>
-    <form class="search" role="search" onsubmit="return false">
-      <input type="text" placeholder="Buscar" aria-label="Buscar en Thefacebook">
-      <button type="submit">Buscar</button>
-    </form>
-  </div>
-
-  <div class="navbar">
-${menu}
-    <span class="navextra"><a href="${url('')}">Global</a> | <a href="${url('')}">Mi perfil</a> | <a href="${url('sobre')}">Mis amigos</a> | <a href="${url('sobre')}">Cuenta</a> | <a href="/">Salir</a></span>
-  </div>
-
-  <div class="page">
-${leftColumn(p)}
-${wide}
-  </div>
-
-  <div class="foot">
-    <p class="prod">a Mark Zuckerberg production</p>
-    <p><b>Versión «sitio icónico: Thefacebook (2004)».</b> Thefacebook se lanzó el 4 de febrero
-    de 2004 en Harvard y llevó ese nombre &mdash;con el wordmark en minúsculas «thefacebook» entre
-    corchetes&mdash; hasta 2005. Era azul y blanco, minimalista y sobrio: fichas de datos ordenadas,
-    mucho texto y poco adorno, al revés del MySpace de la época. Aquí el contenido es el portafolio
-    de ${esc(p.profile.name)}, montado dentro de ese diseño. Fuente: «History of Facebook» (Wikipedia).</p>
-    <p>Todas las versiones: <a href="/versions/">/versions/</a> &middot; Sitio actual:
-    <a href="/">ivansantander.com</a> &middot; <a href="${esc(p.links.linkedin)}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-    &middot; <a href="${esc(p.links.github)}" target="_blank" rel="noopener noreferrer">GitHub</a></p>
-  </div>
-
-</div>
-${SCRIPT}`;
-}
-
-/** @type {import('../portfolio.types.d.ts').VersionRenderer} */
 export default {
   slug: 'thefacebook-2004',
-  title: 'Thefacebook 2004 — Iván Santander',
-  pages(p) {
-    const name = esc(p.profile.name);
-    const section = (/** @type {string} */ inner) => `  <div class="col right">
-    <h1 class="pname">${name}</h1>
-    <p class="psub">${esc(p.profile.roleShort)}</p>
-${inner}
-  </div>`;
-    return [
-      { path: '', title: `${name} — Thefacebook (2004)`, body: chrome(p, '', homeWide(p)) },
-      { path: 'trabajo', title: `Trabajo — ${name} (Thefacebook 2004)`, body: chrome(p, 'trabajo', section(trabajoMain(p))) },
-      { path: 'sobre', title: `Sobre mí — ${name} (Thefacebook 2004)`, body: chrome(p, 'sobre', section(sobreMain(p))) },
-      { path: 'proyectos', title: `Proyectos — ${name} (Thefacebook 2004)`, body: chrome(p, 'proyectos', section(proyectosMain(p))) },
-      { path: 'contacto', title: `Contacto — ${name} (Thefacebook 2004)`, body: chrome(p, 'contacto', section(contactoMain(p))) },
-    ];
+  title: 'Thefacebook (2004) — Iván Santander',
+  pages(/** @type {P} */ p) {
+    const n = p.profile.name;
+    const G = [...p.cases.map(c => ({ n: c.name, l: c.stack, u: url('trabajo') + '#' + c.slug })), ...p.projects.map(x => ({ n: x.short, l: [], u: projectUrl(x) }))];
+    const home = `<h1>Perfil de ${esc(n)}</h1><div class="two"><div><h2>Foto</h2><div class="pic">IS</div><div class="ac"><a href="${url('contacto')}">Enviarle un mensaje a Iván</a><button type="button" data-poke>¡Darle un toque!</button><button type="button" data-fr>Agregar a mis amigos</button><button type="button" data-viz>Visualizar a mis amigos</button></div><h2>Conexión</h2><p>Estás viendo un perfil público. ${esc(n)} no fue a Harvard y no le hizo falta.</p></div>
+<div><h2>Información</h2><table><tr><td>Nombre:</td><td>${esc(n)}</td></tr><tr><td>Estado:</td><td>${esc(p.profile.roleFull)}</td></tr><tr><td>Lugar:</td><td>${esc(p.profile.location)}</td></tr>${p.facts.map(f => `<tr><td>${esc(f.k)}:</td><td>${esc(f.v)}</td></tr>`).join('')}<tr><td>Buscando:</td><td>${esc(p.copy.contactBody)}</td></tr><tr><td>Intereses:</td><td>${esc(p.hobbies.map(h => h.title).join(', '))}</td></tr><tr><td>Cita favorita:</td><td>"${esc(p.waysOfWorking[0].title)} ${esc(p.waysOfWorking[0].desc)}"</td></tr><tr><td>Sitios:</td><td><a href="${esc(p.links.linkedin)}" target="_blank" rel="noopener noreferrer">LinkedIn</a>, <a href="${esc(p.links.github)}" target="_blank" rel="noopener noreferrer">GitHub</a></td></tr></table>
+<section data-vz hidden><h2>Mis amigos, visualizados</h2><canvas width="860" height="520" aria-label="Red de casos, proyectos y tecnologías. Haz clic en un punto."></canvas><p data-vt aria-live="polite">Toca un punto.</p></section>
+<section><h2>El muro de Iván <button type="button" data-we>editar</button></h2><p>Cualquiera puede editar todo el muro, incluso lo de los demás. Así era en 2004.</p><div data-w><div class="wl" data-wt></div></div></section></div></div><script type="application/json" id="g">${JSON.stringify(G).replace(/</g, '\\u003c')}</script>`;
+    const homeJs = `<script>(function(){var D='primero!!\\n\\nbonito perfil, pero falta la foto en el río\\n\\n(alguien borró lo que estaba aquí)\\n',w=K.$('[data-w]'),t=K.mem('muro',D),ed=false;function dr(){w.textContent='';if(ed){var a=K.el('textarea');a.value=t;a.setAttribute('aria-label','Muro');a.maxLength=3000;var s=K.el('button','','guardar');s.type='button';s.dataset.ws='1';var r=K.el('button','','muro original');r.type='button';r.dataset.wr='1';w.appendChild(a);w.appendChild(s);w.appendChild(document.createTextNode(' '));w.appendChild(r);a.focus()}else w.appendChild(K.el('div','wl',t||'(vacío: alguien lo borró todo)'));K.$('[data-we]').textContent=ed?'cancelar':'editar'}dr();
+K.on('we',function(){ed=!ed;dr()});K.on('ws',function(){t=K.$('textarea',w).value;K.mem('muro',0,t);ed=false;dr();K.toast('Muro actualizado. Solo lo ves tú.')});K.on('wr',function(){t=D;K.mem('muro',0,t);ed=false;dr()});
+K.on('fr',function(b){var y=b.textContent[0]==='A';b.textContent=y?'Solicitud enviada (cancelar)':'Agregar a mis amigos';K.toast(y?'Iván confirmó que son amigos':'Ya no son amigos. Sin rencores.')});
+var G=JSON.parse(K.$('#g').textContent),c=K.$('canvas'),x=c.getContext('2d'),P=[{x:430,y:260,n:'Iván',r:13}],E=[],T={};G.forEach(function(g,i){var a=i/G.length*6.283,o={x:430+Math.cos(a)*165,y:260+Math.sin(a)*165,n:g.n,u:g.u,r:7};P.push(o);E.push([P[0],o]);g.l.forEach(function(s){if(!T[s]){var b=a+.18*(Object.keys(T).length%3-1);T[s]={x:430+Math.cos(b)*350,y:260+Math.sin(b)*228,n:s,r:4};P.push(T[s])}E.push([o,T[s]])})});
+function draw(h){x.fillStyle='#fff';x.fillRect(0,0,860,520);E.forEach(function(e){x.strokeStyle=h&&(e[0]===h||e[1]===h)?'#c33':'#b9c5dd';x.lineWidth=h&&(e[0]===h||e[1]===h)?2.500:1;x.beginPath();x.moveTo(e[0].x,e[0].y);x.lineTo(e[1].x,e[1].y);x.stroke()});P.forEach(function(p){x.fillStyle=p===h?'#c33':p.u?'#3b5998':p.r>10?'#0e1f5b':'#8b9dc3';x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();x.fillStyle='#222';x.font=(p.r>10?'bold 17px':'14px')+' Tahoma';x.textAlign='center';x.fillText(p.n,p.x,p.y-p.r-5)})}draw();
+K.on('viz',function(){var s=K.$('[data-vz]');s.hidden=!s.hidden;if(!s.hidden)s.scrollIntoView({block:'nearest'})});
+c.addEventListener('click',function(e){var r=c.getBoundingClientRect(),X=(e.clientX-r.left)*860/r.width,Y=(e.clientY-r.top)*520/r.height,b=P.slice().sort(function(m,n){return Math.hypot(m.x-X,m.y-Y)-Math.hypot(n.x-X,n.y-Y)})[0],v=K.$('[data-vt]');draw(b);v.textContent=b.n+': '+E.filter(function(q){return q[0]===b||q[1]===b}).length+' conexiones. ';if(b.u){var l=K.el('a','','Ver');l.href=b.u;v.appendChild(l)}})})();</script>`;
+    const cur = `<h1>Cursos que está tomando: ${esc(p.copy.casesTitle)}</h1><p>${esc(p.copy.casesIntro)}</p>${p.cases.map((c, i) => `<section class="co" id="${c.slug}"><div>${shotImg(c.media)}</div><div><h2>IS ${101 + i * 10}: ${esc(c.name)}</h2><p><b>${esc(c.meta)}</b></p><p>${esc(c.description)}</p><p>Requisitos: ${esc(c.stack.join(', '))}</p>${c.link ? `<p><a href="${esc(c.link.href)}" target="_blank" rel="noopener noreferrer">${esc(c.link.label)}</a></p>` : ''}<button type="button" data-in="${c.slug}">inscribir</button> <span></span></div></section>`).join('')}`;
+    const curJs = `<script>(function(){var m=K.mem('cursos',[]);function dr(){K.$$('[data-in]').forEach(function(b){var y=m.indexOf(b.dataset.in)>=0;b.textContent=y?'retirar':'inscribir';b.nextElementSibling.textContent=y?'Estás en esta clase. No hay examen final.':''})}K.on('in',function(b,s){var i=m.indexOf(s);i<0?m.push(s):m.splice(i,1);K.mem('cursos',0,m);dr()});dr()})();</script>`;
+    const gr = `<h1>Grupos</h1><p>${esc(p.copy.projectsIntro)}</p><h2>Grupos reales</h2><ul class="gp">${p.projects.map(x => `<li id="${x.slug}"><span><a href="${projectUrl(x)}"><b>${esc(x.short)}</b></a>: ${esc(x.title)}<br>${esc(x.note)}</span><button type="button" data-jo="${x.slug}">unirme</button></li>`).join('')}</ul><h2 style="margin-top:12px">Grupos que alguien creó a las 3 a. m.</h2><ul class="gp">${['Yo también leo los logs por diversión', 'Si este grupo llega a 1.000 personas, refactorizo', 'Gente que dice «es un cambio pequeño»', 'Señoras que hacen deploy los viernes'].map((g, i) => `<li><span>${g}</span><button type="button" data-jo="x${i}">unirme</button></li>`).join('')}</ul><form class="gp" data-ng style="margin-top:10px"><label>Crear grupo: <input name="g" maxlength="60" style="font:11px Tahoma;width:60%"></label> <button>crear</button></form>`;
+    const grJs = `<script>(function(){var m=K.mem('grupos',[]);function dr(){K.$$('[data-jo]').forEach(function(b){b.textContent=m.indexOf(b.dataset.jo)>=0?'salir':'unirme'})}K.on('jo',function(b,s){var i=m.indexOf(s);i<0?m.push(s):m.splice(i,1);K.mem('grupos',0,m);dr();K.toast(i<0?'Entraste. Nunca más volverás a abrir el grupo.':'Saliste del grupo')});dr();
+K.$('[data-ng]').addEventListener('submit',function(e){e.preventDefault();var v=this.g.value.trim();if(!v){K.toast('Ponle nombre al grupo');this.g.focus();return}var li=K.el('li');li.appendChild(K.el('span','',v+' (1 miembro: tú)'));var b=K.el('button','','unirme');b.type='button';b.dataset.jo='u'+Date.now();li.appendChild(b);K.$$('ul.gp')[1].appendChild(li);this.g.value='';li.scrollIntoView({block:'nearest'})})})();</script>`;
+    const info = `<h1>Más información</h1>${[[p.copy.experienceTitle, `<table>${p.experience.map(j => `<tr><td>${esc(j.period)}</td><td><b>${esc(j.org)}</b><br>${j.roles.map(r => `<b>${esc(r.title)}</b> ${esc(r.desc)}`).join('<br>')}</td></tr>`).join('')}</table>`], [p.copy.numbersTitle, `<table>${p.numbers.map(x => `<tr><td>${esc(x.value)}</td><td>${esc(x.label)}</td></tr>`).join('')}</table>`], [p.copy.stackTitle, `<table>${p.stackGroups.map(g => `<tr><td>${esc(g.label)}</td><td>${esc(g.items.join(', '))}</td></tr>`).join('')}</table>`], [p.copy.waysTitle, `<table>${p.waysOfWorking.map(w => `<tr><td>${esc(w.title)}</td><td>${esc(w.desc)}</td></tr>`).join('')}</table>`], [p.copy.leadershipTitle, `<table>${p.leadership.map(w => `<tr><td>${esc(w.title)}</td><td>${esc(w.desc)}</td></tr>`).join('')}</table>`], [p.copy.hobbiesTitle, `<table>${p.hobbies.map(w => `<tr><td>${esc(w.title)}</td><td>${esc(w.desc)}</td></tr>`).join('')}</table>`]].map(([t, h]) => `<section><h2>${esc(t)}</h2>${h}</section>`).join('')}`;
+    const ms = `<h1>Mensaje para ${esc(n)}</h1><p>${esc(p.copy.contactHeading)} ${esc(p.copy.contactBody)}</p><form data-ms><table><tr><td>Para:</td><td>${esc(n)}</td></tr><tr><td>Mensaje:</td><td><textarea name="t" aria-label="Mensaje"></textarea></td></tr></table><button>copiar y abrir LinkedIn</button></form><p><a href="${esc(p.links.linkedin)}" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="${esc(p.links.github)}" target="_blank" rel="noopener noreferrer">GitHub</a></p>`;
+    const msJs = `<script>K.$('[data-ms]').addEventListener('submit',function(e){e.preventDefault();var t=this.t.value.trim();if(!t){K.toast('Escribe el mensaje primero');this.t.focus();return}if(navigator.clipboard)navigator.clipboard.writeText(t);K.toast('Mensaje copiado. Pégalo en LinkedIn.');window.open(${JSON.stringify(p.links.linkedin)},'_blank','noopener')});</script>`;
+    return [{ path: '', title: `Thefacebook | ${n}`, body: page(p, '', home) + homeJs }, { path: 'trabajo', title: 'Thefacebook | Cursos', body: page(p, 'trabajo', cur) + curJs }, { path: 'proyectos', title: 'Thefacebook | Grupos', body: page(p, 'proyectos', gr) + grJs }, { path: 'sobre', title: 'Thefacebook | Más info', body: page(p, 'sobre', info) }, { path: 'contacto', title: 'Thefacebook | Mensaje', body: page(p, 'contacto', ms) + msJs }];
   },
 };
-
-/* ── Estilo (igual en todas las páginas) ───────────────────────────────────────
-   Azul Facebook de 2004 (#3b5998 / #6d84b4) sobre blanco. Sobrio y minimalista:
-   fichas con cabecera azul clara, líneas finas, Verdana/Lucida pequeña. */
-
-const STYLE = `<style>
-/* ── /versions/thefacebook-2004/ — perfil de Thefacebook (2004), multipágina ────
-   GENERADA desde src/data/portfolio.mjs — no editar a mano. */
-:root{
-  --fbblue:#3b5998; --fbmed:#6d84b4; --fblight:#d8dfea; --fbpale:#eceff5;
-  --fbline:#b7c0d4; --fbtext:#333333; --fbgray:#f7f7f7;
-}
-*{box-sizing:border-box}
-body{margin:0;color:var(--fbtext);line-height:1.45;font-size:11px;
-  font-family:"Lucida Grande",Verdana,Tahoma,Geneva,Arial,sans-serif;
-  background:var(--fbgray)}
-a{color:var(--fbblue);text-decoration:none}
-a:hover{text-decoration:underline}
-.skin{max-width:760px;margin:0 auto;background:#ffffff;border:1px solid var(--fbline);border-top:0}
-
-/* ── cabecera azul marino con el logotipo entre corchetes ─────────────────────── */
-.topbar{background:var(--fbblue);padding:7px 12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.logo{font-family:Tahoma,Verdana,Arial,sans-serif;font-weight:700;font-size:18px;color:#ffffff;
-  letter-spacing:-.3px;text-decoration:none}
-.logo:hover{text-decoration:none}
-.search{margin-left:auto;display:flex;align-items:center;gap:0}
-.search input{font:inherit;font-size:11px;border:1px solid #2b4474;padding:3px 6px;width:130px;background:#fff;color:#333}
-.search button{font:inherit;font-size:11px;font-weight:700;color:#fff;background:var(--fbmed);
-  border:1px solid #2b4474;border-left:0;padding:3px 9px;cursor:pointer}
-.search button:hover{background:#5a7099}
-
-/* ── barra de navegación azul media ───────────────────────────────────────────── */
-.navbar{background:var(--fbmed);border-top:1px solid #8ea0c6;border-bottom:1px solid #2b4474;
-  padding:0 8px;display:flex;align-items:center;gap:0;flex-wrap:wrap}
-.navbar a{color:#fff;font-weight:700;padding:5px 11px;border-right:1px solid rgba(255,255,255,.18)}
-.navbar a:hover{background:rgba(255,255,255,.18);text-decoration:none}
-.navbar a.on{background:#fff;color:var(--fbblue)}
-.navextra{margin-left:auto;color:#dde3f0;font-size:10px;padding:5px 6px}
-.navextra a{color:inherit;text-decoration:none}
-.navextra a:hover{color:#fff;text-decoration:underline}
-
-/* ── dos columnas sobre fondo blanco ──────────────────────────────────────────── */
-.page{display:flex;gap:14px;padding:14px;align-items:flex-start;background:#fff}
-.col.left{flex:0 0 150px;max-width:150px}
-.col.right{flex:1 1 auto;min-width:0}
-
-/* ── foto de perfil (placeholder sobrio) ─────────────────────────────────────── */
-.photo{border:1px solid var(--fbline);padding:4px;background:#fff;margin-bottom:8px}
-.avatar{width:100%;aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;
-  font-size:46px;font-weight:700;color:#fff;background:linear-gradient(160deg,#6d84b4,#3b5998);
-  font-family:Tahoma,Verdana,Arial,sans-serif;letter-spacing:2px}
-
-/* ── botones de acción (sobrios, tipo enlace) ─────────────────────────────────── */
-.actions{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
-.act{display:block;background:var(--fbpale);border:1px solid var(--fbline);color:var(--fbblue);
-  font-weight:700;padding:4px 8px;text-align:center}
-.act:hover{background:var(--fblight);text-decoration:none}
-.actions.wide{flex-direction:row;flex-wrap:wrap}
-.actions.wide .act{flex:1 1 auto;min-width:160px}
-
-/* ── fichas de datos con cabecera azul clara ──────────────────────────────────── */
-.fbox{border:1px solid var(--fbline);margin-bottom:12px;background:#fff}
-.fhead{background:var(--fblight);color:var(--fbblue);font-weight:700;font-size:11px;
-  padding:4px 8px;border-bottom:1px solid var(--fbline)}
-.fhead .count{float:right;font-weight:400;color:#56699a}
-.fbody{padding:8px 9px}
-.fbody p{margin:0 0 7px}
-.fbody p:last-child{margin-bottom:0}
-.col.left .fbody{padding:7px 8px}
-
-/* nombre y cargo del perfil */
-.pname{font-family:Tahoma,Verdana,Arial,sans-serif;font-size:18px;color:var(--fbblue);
-  font-weight:700;margin:0 0 1px;line-height:1.2}
-.psub{color:#777;margin:0 0 12px;font-size:11px}
-
-/* tabla de ficha (etiqueta | valor) */
-.dtable{width:100%;border-collapse:collapse}
-.dtable th{color:var(--fbblue);text-align:left;vertical-align:top;font-weight:700;
-  white-space:nowrap;width:1%;padding:3px 10px 3px 0}
-.dtable td{vertical-align:top;padding:3px 0;border-bottom:1px solid var(--fbpale);color:#444}
-.dtable tr:last-child td,.dtable tr:last-child th{border-bottom:0}
-.dtable a{text-decoration:underline}
-
-/* enlaces de la columna izquierda */
-.links{list-style:none;margin:0;padding:0}
-.links li{padding:3px 0;border-bottom:1px solid var(--fbpale)}
-.links li:last-child{border-bottom:0}
-
-/* amigos: lista sencilla de miniaturas (mucho más sobria que el Top 8 de MySpace) */
-.hint{color:#777;font-size:10px;margin:0 0 9px}
-.friends{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
-.friend{text-align:center}
-.fav{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:1/1;
-  font-size:15px;font-weight:700;color:#fff;border:1px solid var(--fbline);
-  font-family:Tahoma,Verdana,Arial,sans-serif}
-.fname{display:block;margin-top:3px;font-size:10px;line-height:1.2;color:var(--fbblue)}
-
-/* ── secciones (trabajo / sobre / proyectos / contacto) ───────────────────────── */
-.lead{color:#555;margin:0 0 10px}
-.wcase{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--fbpale)}
-.wcase:first-of-type{border-top:0}
-.shotcell{flex:0 0 160px;text-align:center}
-.shot{width:150px;height:112px;object-fit:cover;object-position:top center;border:1px solid var(--fbline)}
-.phones{display:inline-flex;gap:3px;justify-content:center;flex-wrap:wrap}
-.shot.phone{width:42px;height:88px}
-.wbody{flex:1 1 auto;min-width:0}
-.cname{font-size:13px;font-weight:700;color:var(--fbblue);margin:0 0 1px}
-.cmeta{color:#888;font-size:10px;text-transform:uppercase;letter-spacing:.04em;margin:0 0 6px}
-.tags{margin-top:6px}
-.tag{display:inline-block;font-size:10px;font-weight:700;color:var(--fbblue);background:var(--fbpale);
-  border:1px solid var(--fbline);padding:0 7px;margin:1px}
-ul.plain{list-style:none;padding:0;margin:0}
-ul.plain li{padding:5px 0;border-bottom:1px solid var(--fbpale)}
-ul.plain li:last-child{border-bottom:0}
-ul.plain li b{color:var(--fbblue)}
-ul.plain .r{font-weight:700;color:#333}
-ul.plain .t{color:#888}
-.stackrow{margin:0 0 7px}
-.stackrow b{color:var(--fbblue)}
-.loc{color:#777;margin-top:10px}
-
-/* ── pie ──────────────────────────────────────────────────────────────────────── */
-.foot{background:var(--fbpale);border-top:1px solid var(--fbline);padding:12px 14px;color:#667;
-  font-size:10px;line-height:1.6}
-.foot .prod{font-family:Tahoma,Verdana,Arial,sans-serif;font-style:italic;color:#56699a;
-  margin:0 0 8px;font-size:11px}
-.foot b{color:#334}
-.foot a{text-decoration:underline}
-
-@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
-@media (max-width:640px){
-  .page{flex-direction:column}
-  .col.left{flex:none;max-width:none;width:100%}
-  .photo{max-width:170px}
-  .friends{grid-template-columns:repeat(4,1fr)}
-  .wcase{flex-direction:column}
-  .shotcell{flex:none}
-  .search{margin-left:0;width:100%}
-  .search input{flex:1 1 auto;width:auto}
-  .navextra{margin-left:0;width:100%}
-}
-</style>
-
-`;
-
-const SCRIPT = `<script>
-(function(){
-  // «Añadir a amigos»: gesto funcional sin navegar.
-  document.querySelectorAll('a[data-add]').forEach(function(a){
-    a.addEventListener('click',function(ev){
-      ev.preventDefault();
-      if(a.dataset.sent) return;
-      a.dataset.sent='1';
-      a.textContent='Solicitud enviada \\u2713';
-    });
-  });
-
-  // «Dar un toque» (poke): guiño clásico de Thefacebook.
-  document.querySelectorAll('a[data-poke]').forEach(function(a){
-    a.addEventListener('click',function(ev){
-      ev.preventDefault();
-      if(a.dataset.poked) return;
-      a.dataset.poked='1';
-      a.textContent='Le has dado un toque \\u270b';
-    });
-  });
-
-  // Búsqueda: filtra en vivo el contenido de la página (amigos en la portada;
-  // casos, trayectoria, stack y listas en las secciones), no solo la portada.
-  var search=document.querySelector('.search input');
-  if(search){
-    var hint=document.getElementById('fhint');
-    var hintDefault=hint?hint.textContent:'';
-    var sitems=[].slice.call(document.querySelectorAll('.friend,.wcase,ul.plain > li,.stackrow'));
-    function snorm(s){ return (s||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,''); }
-    search.addEventListener('input',function(){
-      var q=snorm(search.value.trim()), shown=0;
-      sitems.forEach(function(el){
-        var ok=!q || snorm(el.textContent).indexOf(q)>=0;
-        el.style.display=ok?'':'none'; if(ok) shown++;
-      });
-      if(hint) hint.textContent = q
-        ? (shown+' resultado'+(shown===1?'':'s')+' para \\u00ab'+search.value.trim()+'\\u00bb.')
-        : hintDefault;
-    });
-  }
-})();
-</script>`;

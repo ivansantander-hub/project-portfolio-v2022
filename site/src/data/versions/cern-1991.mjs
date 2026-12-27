@@ -236,7 +236,8 @@ function chrome(/** @type {string} */ active, /** @type {string} */ inner) {
   </div>
 
   <div class="doc">
-${nav}${inner}
+${nav}${inner}${isHome ? '' : `
+  <p><a href="/versions/">Todas las versiones</a> de este portafolio.</p>`}
 
   <hr>
 

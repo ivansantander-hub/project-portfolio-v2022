@@ -78,8 +78,8 @@ for (const slug of DESKTOPS) {
   test(`${slug}: abre todas sus ventanas, enfoca, cierra y actualiza la URL`, async ({ page }) => {
     const errors = watch(page);
     await page.goto(`/versions/${slug}/trabajo/`);
-    await expect(page.locator('#w-visor')).toBeVisible();
-    await expect(page.locator('#w-visor')).toContainText('LearUp');
+    // La ventana de entrada cambia según el sistema; los casos tienen que estar a la vista.
+    await expect(page.locator('.w:visible', { hasText: 'LearUp' }).first()).toBeVisible();
     const bad = await page.evaluate(() => {
       const O = window['OS'], out = [];
       for (const w of O.wins) {
@@ -91,13 +91,17 @@ for (const slug of DESKTOPS) {
         if (r.left < -1 || r.right > innerWidth + 1 || r.top < -1 || r.bottom > innerHeight + 1) out.push(id + ' fuera de pantalla');
         if (O.cur() !== w) out.push(id + ' no toma el foco');
         const c = w.querySelector('[data-do=close]');
+        // En Chrome OS de 2011 el navegador era todo el sistema: se cierran pestañas, no la ventana.
+        if (!c && location.pathname.includes('/chromeos-2011/') && id === 'nav') continue;
         if (!c) out.push(id + ' no se puede cerrar'); else { c.click(); if (!w.hidden) out.push(id + ' no cierra'); }
       }
       return out;
     });
     expect(bad).toEqual([]);
-    await page.evaluate(() => window['OS'].open('visor', 'trayectoria'));
-    await expect(page.locator('#w-visor')).toContainText('CogenTech');
+    // Chrome OS no tiene visor: cada documento es una pestaña del navegador.
+    if (slug === 'chromeos-2011') await page.goto(`/versions/${slug}/sobre/`).then(() => page.locator('.w.act [data-go="ivan/trayectoria"]').first().click());
+    else await page.evaluate(() => window['OS'].open('visor', 'trayectoria'));
+    await expect(page.locator(slug === 'chromeos-2011' ? '.w.act' : '#w-visor')).toContainText('CogenTech');
     expect(errors).toEqual([]);
   });
 
@@ -229,4 +233,50 @@ test('Vista falla en escalera y siempre se recupera', async ({ page, isMobile })
   await expect(page.locator('#w-pc')).toBeVisible({ timeout: 5000 });
   await expect(page.locator('#bsod')).toBeHidden();
   expect(errors).toEqual([]);
+});
+
+/* ── Lo que se puede tocar en los perfiles ─────────────────────────────── */
+const MALO = `<script>parent.__malo=1</script><img src=x onerror="parent.__malo=1"><svg onload="parent.__malo=1"></svg>
+<iframe src="javascript:parent.parent.__malo=1"></iframe><details open ontoggle="parent.__malo=1"><summary>x</summary></details>
+<meta http-equiv="refresh" content="0;url=/"><form action="/" target="_top"><button id="f">Enviar</button></form><h2>Sigo aquí</h2>`;
+
+for (const slug of ['hi5-2006', 'myspace-2005']) {
+  test(`${slug}: el HTML del visitante se ve, se guarda y no puede hacer daño`, async ({ page }) => {
+    const url = `/versions/${slug}/`;
+    await page.goto(url);
+    await page.locator('[data-ed=open]').first().click();
+    const code = page.locator('[data-code]');
+    await code.fill(MALO);
+    const f = page.frameLocator('[data-frame]');
+    await expect(f.getByText('Sigo aquí')).toBeVisible();
+    await f.locator('#f').click();
+    await page.waitForTimeout(300);
+    expect(await page.evaluate(() => /** @type {any} */ (window).__malo)).toBeUndefined();
+    await expect(page).toHaveURL(new RegExp(`${url}$`));
+    expect(await page.locator('[data-frame]').getAttribute('sandbox')).not.toMatch(/scripts|forms|top-navigation/);
+
+    await code.fill('<h2>Mi perfil</h2>');
+    await page.locator('[data-ed=save]').click();
+    await page.reload();
+    await expect(f.getByText('Mi perfil')).toBeVisible();
+    await page.locator('[data-ed=open]').first().click();
+    await page.locator('[data-ed=reset]').click();
+    await expect(f.locator('body')).not.toContainText('Mi perfil');
+  });
+}
+
+test('MySpace: rap, corridos tumbados y rancheras, y acepta un enlace de YouTube', async ({ page }) => {
+  await page.goto('/versions/myspace-2005/');
+  const genres = await page.locator('[data-g]').evaluateAll(b => b.map(x => x.getAttribute('data-g') || ''));
+  for (const g of [/rap/i, /tumbado/i, /ranchera/i]) expect(genres.some(x => g.test(x)), String(g)).toBe(true);
+  const form = page.locator('[data-yt]');
+  await form.locator('input[name=u]').fill('https://youtu.be/dQw4w9WgXcQ');
+  await form.locator('button').first().click();
+  await expect(page.locator('iframe[src*="youtube-nocookie.com/embed/dQw4w9WgXcQ"]')).toHaveCount(1);
+});
+
+test('ninguna versión pide una contraseña', () => {
+  for (const slug of slugs) for (const url of pagesOf(slug)) {
+    expect(readFileSync(join(DIST, url, 'index.html'), 'utf8'), url).not.toMatch(/type=["']?password/i);
+  }
 });

@@ -106,8 +106,8 @@ function desk(/** @type {import('../portfolio.types.d.ts').Portfolio} */ p) {
         <span class="gl">&#128100;</span><span class="lb">Sobre m&iacute;</span></a>
       <a class="obj obj-phone" href="${url('contacto')}">
         <span class="gl">&#9742;&#65039;</span><span class="lb">Contacto</span></a>
-      <div class="obj obj-mail"><span class="gl">&#128236;</span><span class="lb">Correo</span></div>
-      <div class="obj obj-bin"><span class="gl">&#128465;&#65039;</span><span class="lb">Papelera</span></div>
+      <button type="button" class="obj obj-mail" data-mc="mail"><span class="gl">&#128236;</span><span class="lb">Correo</span></button>
+      <button type="button" class="obj obj-bin" data-mc="bin"><span class="gl">&#128465;&#65039;</span><span class="lb">Papelera</span></button>
       <div class="welcome">
         <h1>Hola, soy ${esc(p.profile.name)}</h1>
         <p class="role">${esc(p.profile.roleFull)}</p>
@@ -262,6 +262,7 @@ a{color:#9a3b1e}
 }
 @media (max-width:460px){.desk{grid-template-columns:repeat(2,1fr)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+button.obj{font:inherit;color:inherit;cursor:pointer}#mccard{background:#fffdf0;border:2px dashed #8a5a2b;border-radius:10px;padding:12px 16px;margin:12px;color:#5a3a1c;font-weight:700}
 </style>
 
 `;
@@ -270,5 +271,8 @@ const SCRIPT = `<script>
 (function(){
   function tick(){var d=new Date(),h=d.getHours(),m=d.getMinutes();var hh=((h+11)%12)+1;var t=hh+':'+(m<10?'0':'')+m+(h<12?' AM':' PM');var el=document.getElementById('mcclock');if(el)el.textContent=t;}
   tick();setInterval(tick,20000);
+  /* El buzón y la papelera contestan con una tarjeta postal. */
+  var N={mail:['Llegó una postal: «El futuro va a caber en el bolsillo». Matasellos de 1994.','Llegó otra: «¿Ya revisaste el teléfono del escritorio?»','No hay más cartas. El cartero volvió al pueblo.'],bin:['La papelera está vacía. Haz clic otra vez para sacudirla.','Cayó un clip.','Ahora sí: vacía.']},I={mail:0,bin:0},card;
+  document.querySelectorAll('[data-mc]').forEach(function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-mc');if(!card){card=document.createElement('p');card.id='mccard';card.setAttribute('role','status');b.parentNode.parentNode.insertBefore(card,b.parentNode.nextSibling);}card.textContent=N[k][I[k]++%N[k].length];});});
 })();
 </script>`;

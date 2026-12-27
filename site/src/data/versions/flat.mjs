@@ -141,9 +141,9 @@ export default {
     <div class="cc-row slider"><span class="s-ic">&#9728;</span><input type="range" id="bright" min="20" max="100" value="100"><span class="s-ic big">&#9728;</span></div>
     <div class="cc-row bottom">
       <button class="ccb" id="torchBtn" title="Linterna">&#128161;</button>
-      <button class="ccb" title="Reloj">&#8986;</button>
-      <button class="ccb" title="Calculadora">&#8862;</button>
-      <button class="ccb" title="Cámara">&#128247;</button>
+      <button class="ccb" id="ccClock" title="Reloj" aria-label="Cronómetro">&#8986;</button>
+      <button class="ccb" id="ccCalc" title="Calculadora" aria-label="Calculadora">&#8862;</button>
+      <button class="ccb" id="ccCam" title="Cámara" aria-label="Cámara">&#128247;</button>
     </div>
     <div class="cc-note">Centro de Control — desliza el brillo o enciende la linterna.</div>
   </div>
@@ -184,6 +184,17 @@ export default {
 
   // Linterna real (destello blanco).
   var torch=document.getElementById('torch'),torchBtn=document.getElementById('torchBtn');
+  /* Cronómetro, calculadora y cámara del Centro de control. */
+  var ph=torchBtn&&(torch&&torch.offsetParent||torchBtn.closest('[class*=phone],[class*=screen]')||document.body),cx=null,ti=0;
+  function panel(h){shut();cx=document.createElement('div');cx.id='ccx';cx.innerHTML=h+'<button type="button" class="x">Listo</button>';ph.appendChild(cx);cx.querySelector('.x').addEventListener('click',shut);return cx;}
+  function shut(){clearInterval(ti);if(cx){cx.remove();cx=null;}}
+  function by(i,f){var b=document.getElementById(i);if(b)b.addEventListener('click',f);}
+  by('ccClock',function(){var p=panel('<output>00:00,0</output><button type="button" data-g>Iniciar</button>'),o=p.querySelector('output'),b=p.querySelector('[data-g]'),n=0,on=false;b.addEventListener('click',function(){on=!on;b.textContent=on?'Detener':'Seguir';clearInterval(ti);if(on)ti=setInterval(function(){n++;o.textContent=('0'+Math.floor(n/600)).slice(-2)+':'+('0'+Math.floor(n/10)%60).slice(-2)+','+n%10;},100);});});
+  by('ccCalc',function(){var p=panel('<output>0</output><div class="k">'+['C','%','±','÷','7','8','9','×','4','5','6','-','1','2','3','+','0',',','⌫','='].map(function(k){return '<button type="button"'+('÷×-+='.indexOf(k)>=0?' class="op"':'')+' data-k="'+k+'">'+k+'</button>';}).join('')+'</div>'),o=p.querySelector('output'),a=null,op='',c='0',nu=true;
+    function n(){return parseFloat(c.replace(',','.'))||0;}function sh(v){c=String(Math.round(v*1e8)/1e8).replace('.',',').slice(0,12);}
+    function eq(){if(op&&a!=null){var b=n();sh(op==='+'?a+b:op==='-'?a-b:op==='×'?a*b:b?a/b:0);a=null;op='';}nu=true;}
+    p.addEventListener('click',function(e){var k=e.target.getAttribute('data-k');if(!k)return;if(/[0-9]/.test(k)){c=nu||c==='0'?k:(c+k).slice(0,12);nu=false;}else if(k===','){if(nu){c='0,';nu=false;}else if(c.indexOf(',')<0)c+=',';}else if(k==='C'){c='0';a=null;op='';nu=true;}else if(k==='⌫'){c=c.length>1?c.slice(0,-1):'0';}else if(k==='±')sh(-n());else if(k==='%')sh(n()/100);else if(k==='=')eq();else{eq();a=n();op=k;}o.textContent=c+(op&&nu?' '+op:'');});});
+  by('ccCam',function(){var f=document.createElement('div');f.className='ccflash';ph.appendChild(f);setTimeout(function(){f.remove();},600);var c=+(ph.dataset.fotos||0)+1;ph.dataset.fotos=c;panel('<p style="font-size:17px;margin:6px 0 12px">Foto '+c+' tomada. Salió movida, como todas en 2013.</p>');});
   if(torchBtn&&torch) torchBtn.addEventListener('click',function(){var on=torch.classList.toggle('on');torchBtn.classList.toggle('on',on);});
 
   // Switch de modo nocturno.
@@ -305,6 +316,9 @@ a.cell.tint .c-title{color:var(--tint)}
 .cc-row.bottom{justify-content:space-around;margin-bottom:8px}
 .ccb{width:48px;height:48px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font-size:20px;cursor:pointer}
 .ccb.on{background:#fff;color:#111}
+#ccx{position:absolute;left:0;right:0;bottom:0;z-index:80;background:rgba(250,250,252,.97);color:#111;padding:16px 16px 26px;border-top:1px solid #ccc;text-align:center;font-weight:300}
+#ccx output{display:block;font-size:42px;font-weight:200;text-align:right;overflow:hidden;min-height:54px}#ccx .k{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#c8c8cc}#ccx button{border:0;background:#f4f4f6;font:300 21px inherit;font-family:inherit;padding:12px 0;cursor:pointer;color:#111}#ccx .op{background:#ff9500;color:#fff}#ccx .x{background:none;color:#007aff;font-size:15px;padding:10px 20px}
+@keyframes ccf{from{opacity:1}to{opacity:0}}.ccflash{position:absolute;inset:0;z-index:90;background:#fff;animation:ccf .5s forwards;pointer-events:none}
 .cc-note{font-size:11px;color:rgba(255,255,255,.7);text-align:center}
 
 .appfoot{flex:0 0 auto;display:none}

@@ -21,11 +21,13 @@ const CATEGORIES = [
   { id: 'web', dir: '~/diseño-web', aria: 'Versiones de diseño web', noun: 'estilo', nounPlural: 'estilos' },
   { id: 'os', dir: '~/sistemas-operativos', aria: 'Versiones inspiradas en sistemas operativos', noun: 'interfaz', nounPlural: 'interfaces' },
   { id: 'site', dir: '~/sitios-iconicos', aria: 'Versiones inspiradas en sitios web icónicos', noun: 'sitio', nounPlural: 'sitios' },
+  { id: 'app', dir: '~/aplicaciones-iconicas', aria: 'Versiones inspiradas en programas icónicos', noun: 'programa', nounPlural: 'programas' },
+  { id: 'device', dir: '~/aparatos', aria: 'Versiones inspiradas en teléfonos, consolas y terminales', noun: 'aparato', nounPlural: 'aparatos' },
 ];
 
 /** Una fila: año + nombre + flecha. La miniatura solo se pide en la vista de galería. */
 function row(/** @type {import('../portfolio.types.d.ts').VersionCatalogEntry} */ v) {
-  return `      <a class="row" href="/versions/${esc(v.slug)}/" data-shot="/img/versions/${esc(v.slug)}.jpg" data-hint="${esc(v.hint)}"><img class="th" src="/img/versions/${esc(v.slug)}.jpg" alt="" width="640" height="400" loading="lazy"><span class="yr">${v.year}</span><span class="nm">${esc(v.name)}</span><span class="ar">→</span></a>`;
+  return `      <a class="row" href="/versions/${esc(v.slug)}/" data-shot="/img/versions/${esc(v.slug)}.jpg" data-hint="${esc(v.hint)}" data-y="${v.year}"><img class="th" src="/img/versions/${esc(v.slug)}.jpg" alt="" width="640" height="400" loading="lazy"><span class="yr">${v.year}</span><span class="nm">${esc(v.name)}</span><span class="ar">→</span></a>`;
 }
 
 /** El rango de años «1991–2022» (o solo «1991» si todas son del mismo año). */
@@ -50,6 +52,9 @@ function group(
 ${sorted.map(row).join('\n')}
     </nav>`;
 }
+
+/** Botones para saltar a una sección; «tiempo» mezcla todas en una sola línea. */
+export const renderFilters = () => `<div class="jump" role="group" aria-label="Secciones">${[['', 'todo'], ...CATEGORIES.map(c => [c.dir, c.dir.slice(2)]), ['tiempo', 'línea del tiempo']].map(([k, l], i) => `<button type="button" data-jump="${esc(k)}" aria-pressed="${!i}">${esc(l)}</button>`).join('')}<button type="button" id="azar">sorpréndeme</button></div>`;
 
 /**
  * El bloque completo del catálogo (los grupos de versiones + el grupo externo

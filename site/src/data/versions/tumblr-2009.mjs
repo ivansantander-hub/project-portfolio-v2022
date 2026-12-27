@@ -1,0 +1,127 @@
+// @ts-check
+/**
+ * Tumblr en 2009 (abrió el 19 feb 2007): el tablero azul de publicaciones cortas de siete tipos (aquí
+ * seis: texto, foto, cita, enlace, charla y audio) que se recorre con J y K, se guarda con un corazón y
+ * se rebloguea con un comentario. Tu tumblelog cambia de tema. Dibujos y sonidos hechos aquí.
+ * Fuente de fechas: en.wikipedia.org/wiki/Tumblr.
+ */
+import { esc, shotImg, projectUrl } from './_shared.mjs';
+
+/** @typedef {import('../portfolio.types.d.ts').Portfolio} Portfolio */
+/** @typedef {{k:string,by:string,h:string,tags:string[],n:number,plain:string}} Post */
+
+const ext = (/** @type {string} */ h, /** @type {string} */ l) => `<a href="${esc(h)}" target="_blank" rel="noopener noreferrer">${esc(l)}</a>`;
+
+function posts(/** @type {Portfolio} */ p) {
+  /** @type {Record<string,Post[]>} */
+  const g = { a: [], b: [], c: [], d: [] };
+  const mk = (/** @type {string} */ k, /** @type {string} */ by, /** @type {string} */ h, /** @type {string[]} */ tags, /** @type {string} */ plain) => ({ k, by, h, tags, n: 0, plain });
+  g.a.push(mk('texto', 'ivan', `<h2>${esc(p.profile.name)}</h2><p><b>${esc(p.profile.roleFull)}.</b> ${esc(p.profile.lead)}</p><ul>${p.facts.map(f => `<li><b>${esc(f.k)}:</b> ${esc(f.v)}</li>`).join('')}</ul>`, ['hola', 'quién soy'], p.profile.name));
+  for (const c of p.cases) g.a.push(mk('foto', 'casos', `${shotImg(c.media)}<p><b>${esc(c.name)}.</b> ${esc(c.description)}</p><p>${esc(c.stack.join(', '))}${c.link ? `. ${ext(c.link.href, c.link.label)}` : ''}</p>`, ['casos', ...c.stack.slice(0, 2).map(s => s.toLowerCase())], c.name));
+  for (const w of [...p.waysOfWorking, ...p.leadership]) g.b.push(mk('cita', 'metodo', `<blockquote>${esc(w.desc)}</blockquote><p class="fu">${esc(p.profile.name)}, «${esc(w.title.replace(/\.$/, ''))}»</p>`, ['método'], w.title));
+  for (const r of p.projects) g.c.push(mk('enlace', 'proyectos', `<h2><a href="${projectUrl(r)}">${esc(r.short)}</a></h2><p>${esc(r.title)}.</p><p class="fu">${esc(r.note)}</p>`, ['proyectos propios'], r.short));
+  const chat = (/** @type {[string,string][]} */ xs) => `<dl>${xs.map(x => `<div><dt>${esc(x[0])}:</dt><dd>${esc(x[1])}</dd></div>`).join('')}</dl>`;
+  for (const j of p.experience) g.d.push(mk('charla', 'trayectoria', `<h2>${esc(j.org)}, ${esc(j.period)}</h2>${chat(j.roles.flatMap((r, i) => /** @type {[string,string][]} */ ([['Alguien', i ? '¿Y además?' : `¿Qué hacías en ${j.org}?`], ['Iván', `${r.title} ${r.desc}`]])))}`, ['trayectoria'], j.org));
+  p.hobbies.forEach((h, i) => g.d.push(mk('audio', 'tardes', `<div class="au"><button type="button" data-au="${i}" aria-label="Reproducir ${esc(h.title)}"></button><div><b>${esc(h.title)}</b><i><u></u></i></div></div><p>${esc(h.desc)}</p>`, ['fuera del trabajo'], h.title)));
+  g.d.push(mk('texto', 'ivan', `<h2>${esc(p.copy.stackTitle)}</h2>${p.stackGroups.map(s => `<p><b>${esc(s.label)}:</b> ${esc(s.items.join(', '))}</p>`).join('')}`, ['stack'], p.copy.stackTitle));
+  g.d.push(mk('cita', 'ivan', `<blockquote>${p.numbers.map(n => `<b>${esc(n.value)}</b> ${esc(n.label)}`).join('<br>')}</blockquote>`, ['en números'], p.copy.numbersTitle));
+  g.d.push(mk('texto', 'ivan', `<h2>${esc(p.copy.contactHeading)}</h2><p>${esc(p.copy.contactBody)}</p><p>${ext(p.links.linkedin, 'LinkedIn')} o ${ext(p.links.github, 'GitHub')}</p>`, ['contacto'], p.copy.contactTitle));
+  /** Se barajan los tipos para que el tablero no parezca un índice. @type {Post[]} */
+  const out = [];
+  while (Object.values(g).some(x => x.length)) for (const k of ['a', 'b', 'c', 'd', 'c']) { const x = g[k].shift(); if (x) out.push(x); }
+  out.forEach((x, i) => { x.n = 3 + (i * 37) % 58; });
+  return out;
+}
+
+const BLOG = { ivan: ['ivan', '#b5432e', '#f2c14e'], casos: ['pantallas-de-verdad', '#2a6f6b', '#f7e3b0'], metodo: ['por-escrito', '#3d3a6b', '#e8a0b4'], proyectos: ['taller-de-noche', '#7a5a1e', '#9ed0c0'], trayectoria: ['pregunta-y-respuesta', '#8a3560', '#f2c14e'], tardes: ['tardes-libres', '#4d7a32', '#fbe6c8'], tu: ['tu-tumblr', '#d9742a', '#fff3d6'] };
+/** Avatar: un bloque de colcha distinto por blog. */
+const quilt = (/** @type {string} */ k, /** @type {number} */ i) => { const [, a, b] = /** @type {any} */ (BLOG)[k]; const d = ['M0 0h32v32zM32 32h32v32z', 'M32 0L64 32 32 64 0 32z', 'M0 0h22v22H0zM42 0h22v22H42zM21 21h22v22H21zM0 42h22v22H0zM42 42h22v22H42z', 'M0 0l32 32L0 64zM64 0L32 32l32 32z', 'M0 0h64L32 32zM0 64h64L32 32z', 'M32 6l8 18 18 8-18 8-8 18-8-18-18-8 18-8z', 'M0 16h64v12H0zM0 40h64v12H0z'][i]; return `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M0 0h64v64H0z" fill="${b}"/><path d="${d}" fill="${a}"/><path d="M4 4h56v56H4z" fill="none" stroke="#fff" stroke-width="1.500" stroke-dasharray="4 3" opacity=".85"/></svg>`; };
+const IC = { texto: '<path d="M8 8h24v6h-9v18h-6V14H8z"/>', foto: '<path d="M5 11h7l3-4h10l3 4h7v21H5z"/><circle cx="20" cy="21" r="6.500" fill="#fff8e6"/>', cita: '<path d="M7 9h11v11c0 6-4 10-9 11v-5c3-1 4-3 4-6H7zM22 9h11v11c0 6-4 10-9 11v-5c3-1 4-3 4-6h-6z"/>', enlace: '<path d="M17 23l-3-3 8-8c5-5 13 3 8 8l-5 5-3-3 5-5c1-2-1-4-3-3zM23 17l3 3-8 8c-5 5-13-3-8-8l5-5 3 3-5 5c-1 2 1 4 3 3z"/>', charla: '<path d="M5 7h20v14H14l-6 6v-6H5z"/><path d="M28 14h7v14h-3v5l-5-5H16v-4h12z"/>', audio: '<path d="M14 10l18-4v20a5 5 0 1 1-4-5V13l-10 2v15a5 5 0 1 1-4-5z"/>' };
+const ico = (/** @type {string} */ k) => `<svg viewBox="0 0 40 40" aria-hidden="true" fill="currentColor">${/** @type {any} */ (IC)[k]}</svg>`;
+
+const STYLE = `<style>
+/* GENERADA desde src/data/portfolio.mjs. */
+*,:before,:after{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;color:#33261c;font:14px/1.55 "Hoefler Text","Palatino Linotype",Palatino,Georgia,serif;background:#b5432e;background-image:repeating-linear-gradient(0deg,#ffffff12 0 2px,#0000 2px 26px),repeating-linear-gradient(90deg,#00000014 0 2px,#0000 2px 26px)}
+a{color:#a3331f}button,input,textarea{font:inherit;color:inherit}
+.w{max-width:900px;margin:0 auto;padding:0 14px}
+header{padding:16px 0 12px;color:#fff3d6}header .w{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.lg{font:italic 700 40px/1 Georgia,serif;color:inherit;text-decoration:none;text-shadow:2px 2px 0 #5e1c10}.lg:before{content:"";display:inline-block;width:32px;height:32px;margin-right:10px;vertical-align:-3px;background:conic-gradient(#f2c14e 25%,#2a6f6b 0 50%,#f7e3b0 0 75%,#3d3a6b 0);outline:2px dashed #fff3d6;outline-offset:-5px}
+header nav{margin-left:auto;display:flex;gap:6px}header nav button{background:#5e1c10;color:#fff3d6;border:1px dashed #f2c14e;padding:7px 15px;cursor:pointer}header nav button.on{background:#f2c14e;color:#33261c;border-color:#5e1c10}
+.g{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:20px}
+.cr{display:grid;grid-template-columns:repeat(6,1fr);background:#fff8e6;margin:0 0 18px 78px;outline:2px dashed #d9b98a;outline-offset:-6px;padding:8px}.cr button{border:0;background:none;padding:8px 2px;cursor:pointer;color:var(--c);font-size:13px}.cr svg{width:32px;height:32px;display:block;margin:0 auto 2px}.cr button:hover{background:#f7e3b0}
+.po{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;margin-bottom:18px}.po>button{border:0;padding:0;background:none;width:64px;height:64px;cursor:pointer;transform:rotate(-2deg);box-shadow:2px 3px 0 #0003}.po>button svg{width:64px;height:64px;display:block}
+.ta{background:#fff8e6;padding:14px 18px 10px;position:relative;box-shadow:3px 4px 0 #0003}.ta:before{content:"";position:absolute;inset:5px;border:1.500px dashed #d9b98a;pointer-events:none}.po:nth-child(even) .ta{background:#fdf1dc}.po.cur .ta{box-shadow:0 0 0 4px #f2c14e,3px 6px 0 #0004}
+.to{display:flex;align-items:center;gap:7px;font-size:12px;color:#8a745a;flex-wrap:wrap;margin-bottom:4px}.to b{color:#33261c}.to span{margin-left:auto}.to button{border:0;background:none;cursor:pointer;padding:5px;color:#8a745a;font-size:13px;position:relative}.to button:hover{color:#a3331f}.he svg{width:21px;height:21px;display:block;fill:none;stroke:currentColor;stroke-width:2.200}.he.on{color:#d3263a}.he.on svg{fill:currentColor;animation:la .35s}@keyframes la{50%{transform:scale(1.500)}}
+.ta h2{font:700 21px/1.25 Georgia,serif;margin:4px 0 6px}.ta p{margin:0 0 9px}.ta ul{margin:0 0 9px;padding-left:20px}.ta img{max-width:100%;height:auto;display:block;margin:0 auto 9px;border:6px solid #fff;box-shadow:0 1px 4px #0004}.ta .phones{display:flex;gap:6px}.ta .phones img{width:31%}blockquote{margin:6px 0 8px;font:italic 21px/1.4 Georgia,serif}blockquote:before{content:"«"}blockquote:after{content:"»"}.fu{color:#8a745a;font-size:13px}
+dl{margin:0 0 9px}dl div{padding:6px 9px}dl div:nth-child(odd){background:#f2c14e40}dt{display:inline;font-weight:700}dd{display:inline;margin:0 0 0 6px}
+.au{display:flex;align-items:center;gap:12px;background:#4d7a32;color:#fff;padding:9px 12px;margin-bottom:9px}.au button{width:40px;height:40px;border-radius:50%;border:2px solid #fff;background:#fff3 linear-gradient(#fff,#fff) no-repeat 0/0;cursor:pointer;position:relative;flex:none}.au button:after{content:"";position:absolute;left:14px;top:9px;border:9px solid transparent;border-left:14px solid #fff;border-right:0}.au button.on:after{left:11px;top:10px;width:14px;height:16px;border:solid #fff;border-width:0 5px}.au div{flex:1}.au i{display:block;height:5px;background:#0004;margin-top:5px}.au u{display:block;height:100%;width:0;background:#f2c14e}
+.tg button{border:0;background:none;color:#a3331f;padding:2px 9px 2px 0;cursor:pointer;font-size:13px}.nt{border-top:1px dashed #d9b98a;margin-top:6px;padding-top:6px;font-size:13px}.nt p{margin:0 0 3px}
+.fm{background:#fff8e6;padding:14px 18px;margin:0 0 18px 78px;box-shadow:0 0 0 4px #f2c14e}.po .fm{margin:9px 0 6px;box-shadow:none;background:#f7e3b0}.fm input,.fm textarea{width:100%;border:1px solid #b99a6a;background:#fff;padding:7px;margin:0 0 8px}.bt{background:#2a6f6b;color:#fff;border:1px dashed #f7e3b0;padding:6px 16px;cursor:pointer}.bt.x{background:#8a745a}
+aside{color:#fff3d6;font-size:13px}aside section{background:#5e1c10;outline:1px dashed #f2c14e;outline-offset:-5px;padding:14px;margin-bottom:14px}aside h1,aside h2{font:700 17px Georgia,serif;margin:0 0 6px}aside p{margin:0 0 7px}aside a{color:#f2c14e}kbd{background:#fff3d6;color:#33261c;padding:1px 7px;border-radius:3px;font:700 12px Georgia,serif}
+.th{display:flex;gap:6px;flex-wrap:wrap}.th button{width:52px;height:38px;border:2px solid #fff3d6;cursor:pointer;font-size:11px;padding:0}.th button.on{outline:3px solid #f2c14e}
+/* El blog propio y sus temas */
+#mi{padding:26px 20px;min-height:60vh}#mi .hh{text-align:center;margin-bottom:20px}#mi .hh input{font:700 32px Georgia,serif;text-align:center;border:0;border-bottom:1px dashed currentColor;background:none;color:inherit;width:100%;max-width:460px}#mi article{margin:0 auto 18px;max-width:540px;padding:16px 20px;position:relative}#mi article img{max-width:100%;height:auto}#mi .phones{display:flex;gap:6px}#mi .phones img{width:31%}#mi .co{border-left:3px solid;padding-left:10px;margin-top:9px;font-style:italic}#mi article>button{border:0;background:none;text-decoration:underline;cursor:pointer;font-size:12px;padding:5px 0;color:inherit;opacity:.75}
+.t0{background:#f7e3b0}.t0 article{background:#fffdf5;box-shadow:2px 3px 0 #0002}.t1{background:#16181d;color:#e8e6df;font-family:Helvetica,Arial,sans-serif}.t1 a{color:#ffb35c}.t1 article{border-bottom:1px solid #444}.t2{background:repeating-linear-gradient(90deg,#f6b8c8 0 26px,#fbd6df 26px 52px);font-family:"Comic Sans MS","Chalkboard SE",cursive}.t2 article{background:#fff;border-radius:22px;border:3px dotted #d9507a}.t3{background:#fff;font-family:Helvetica,Arial,sans-serif}.t3 article{border-top:8px solid #111;padding-left:0}.t3 .hh input{font-family:Helvetica,Arial,sans-serif;font-size:42px;letter-spacing:-2px}.t4{background:#cfe3d4 repeating-linear-gradient(0deg,#0000 0 25px,#7fb0a055 25px 26px);font-family:"Courier New",monospace}.t4 article{background:#fffef2;transform:rotate(-.6deg)}
+#av{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);background:#f2c14e;color:#33261c;padding:9px 18px;border:1px dashed #5e1c10;z-index:50;max-width:74vw}
+footer{color:#fbd9c4;font-size:12px;padding:8px 0 70px}footer a{color:#f2c14e}
+@media (max-width:760px){.g{grid-template-columns:minmax(0,1fr)}aside{order:2}.po{grid-template-columns:40px minmax(0,1fr);gap:9px}.po>button,.po>button svg{width:40px;height:40px}.cr,.fm{margin-left:0}.cr button{font-size:11px}.ta{padding:12px 14px 8px}blockquote{font-size:18px}.lg{font-size:33px}header nav{margin-left:0}.to button{padding:8px}#mi{padding:20px 12px}}
+@media (prefers-reduced-motion:reduce){.he.on svg{animation:none}}
+/* El tablero de 2009: azul #2c4762, tarjetas blancas redondeadas y barra lateral sin cajas. */
+body{background:#2c4762;color:#444;font:13px/1.5 "Lucida Grande",Verdana,Arial,sans-serif}a{color:#3b627e}
+header{color:#fff;padding:20px 0 14px}.lg{font:700 42px/1 "Bookman Old Style","Bookman",Georgia,serif;letter-spacing:-2px;text-shadow:0 2px 2px #0006}.lg:before{display:none}
+header nav button{background:none;border:0;color:#a8b8c8;border-radius:5px;font-weight:700}header nav button.on{background:#1f3550;color:#fff}
+.cr{background:#fff;outline:0;border-radius:9px}.cr button{color:#666}.cr svg{color:var(--c)}.cr button:hover{background:#eef2f6;border-radius:6px}
+.po>button{transform:none;box-shadow:none;border-radius:5px;overflow:hidden}.ta,.po:nth-child(even) .ta{background:#fff;border-radius:9px;box-shadow:none}.ta:before{inset:18px auto auto -8px;border:8px solid transparent;border-left:0;border-right-color:#fff}.po.cur .ta{box-shadow:0 0 0 4px #7fa6c9}
+.to,.to button,.fu{color:#a1a1a1}.to b{color:#3b627e}.to button:hover,.tg button{color:#3b627e}.ta h2{font:700 20px/1.25 "Lucida Grande",Verdana,Arial,sans-serif}.ta img{border:0;box-shadow:none}dl div:nth-child(odd){background:#eef2f6}.au{background:#e8e8e8;color:#444}.au button{border-color:#666;background-color:#888}.au u{background:#3b627e}.nt{border-top:1px solid #eee}
+.fm{background:#fff;border-radius:9px;box-shadow:0 0 0 4px #7fa6c9}.po .fm{background:#eef2f6}.fm input,.fm textarea{border-color:#bbb}.bt{background:#3b627e;border:0;border-radius:5px;font-weight:700}.bt.x{background:#999}
+aside{color:#c4cfda}aside section{background:none;outline:0;padding:4px 0 14px;border-bottom:1px solid #3f5b76}aside h1,aside h2{font:700 14px "Lucida Grande",Verdana,sans-serif;color:#fff}aside a{color:#fff}kbd{background:#1f3550;color:#fff}.th button{border-color:#ffffff88}.th button.on{outline-color:#7fa6c9}
+#av{background:#000c;color:#fff;border:0;border-radius:6px}footer{color:#8fa3b7}footer a{color:#c4d3e2}
+</style>`;
+
+function render(/** @type {Portfolio} */ p) {
+  const P = posts(p);
+  const av = Object.fromEntries(Object.keys(BLOG).map((k, i) => [k, quilt(k, i)]));
+  const col = ['#444', '#d95e40', '#e8a33d', '#56bc8a', '#529ecc', '#a77dc2'];
+  return `${STYLE}
+<header><div class="w"><a class="lg" href="#tablero">tumblr.</a><nav aria-label="Secciones"><button type="button" data-v="tablero">Tablero</button><button type="button" data-v="mi">Mi Tumblr</button><button type="button" data-v="gusta">Me gusta</button></nav></div></header>
+<div class="w g"><main><div class="cr" id="cr">${Object.keys(IC).map((k, i) => `<button type="button" data-n="${k}" style="--c:${col[i]}">${ico(k)}${k[0].toUpperCase() + k.slice(1)}</button>`).join('')}</div><div id="v"></div></main>
+<aside><section><h1>${esc(p.profile.name)}</h1><p>${esc(p.profile.roleShort)}</p><p>${esc(p.profile.locationShort)}</p><p>${ext(p.links.linkedin, 'LinkedIn')} | ${ext(p.links.github, 'GitHub')}</p></section><section><h2>Con el teclado</h2><p><kbd>J</kbd> baja, <kbd>K</kbd> sube, <kbd>L</kbd> guarda con corazón y <kbd>R</kbd> rebloguea.</p></section><section><h2>Tema de tu Tumblr</h2><div class="th" id="th">${[['Tela', '#f7e3b0'], ['Noche', '#16181d'], ['Dulce', '#f6b8c8'], ['Gris', '#fff'], ['Libreta', '#cfe3d4']].map(([n, c], i) => `<button type="button" data-th="${i}" style="background:${c};color:${i === 1 ? '#fff' : '#222'}">${n}</button>`).join('')}</div></section></aside></div>
+<div id="av" role="status" hidden></div>
+<footer><div class="w">Recreación del tablero de Tumblr hacia 2009. <a href="https://en.wikipedia.org/wiki/Tumblr" target="_blank" rel="noopener noreferrer">Tumblr</a> abrió el 19 de febrero de 2007; no hay relación con la marca. Los blogs y las notas son de mentiras; lo que cuentan de ${esc(p.profile.name)} es real. Lo que escribes queda solo en tu navegador. <a href="/versions/">Todas las versiones</a> | <a href="/">ivansantander.com</a></div></footer>
+<script>(function(){
+var P=${JSON.stringify(P).replace(/</g, '\\u003c')},BL=${JSON.stringify(Object.fromEntries(Object.entries(BLOG).map(([k, v]) => [k, v[0]])))},AV=${JSON.stringify(av).replace(/</g, '\\u003c')},GE=['aguja-e-hilo','botones-sueltos','la-colcha-de-la-abuela','tijeras-zurdas','dobladillo','hilo-rojo'],D=document,$=function(i){return D.getElementById(i)},V=$('v');P.forEach(function(x,i){x.i=i});
+var S={l:{},m:[],t:0,n:'mi tumblr'};try{Object.assign(S,JSON.parse(localStorage.getItem('tumblr-2009-s'))||{})}catch(e){}function save(){try{localStorage.setItem('tumblr-2009-s',JSON.stringify(S))}catch(e){}}
+var view='tablero',flt=null,cur=-1,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function el(t,c,x){var e=D.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}function btn(c,t,f){var b=el('button',c,t);b.type='button';b.addEventListener('click',f);return b}
+var at;function say(t){$('av').textContent=t;$('av').hidden=false;clearTimeout(at);at=setTimeout(function(){$('av').hidden=true},2800)}
+function reb(i){return S.m.filter(function(x){return x.i===i}).length}function notes(x){return x.n+(S.l[x.i]?1:0)+reb(x.i)}
+var HE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C-3 11 4 1 12 7c8-6 15 4 0 14z"/></svg>';
+function card(x){var a=el('article','po');a.dataset.i=x.i;var u=btn('','',function(){filt({by:x.by},'Solo '+BL[x.by])});u.innerHTML=AV[x.by];u.setAttribute('aria-label','Ver solo '+BL[x.by]);var t=el('div','ta'),o=el('div','to'),s=el('span');o.append(el('b','',BL[x.by]),x.k,s);
+s.append(btn('no',notes(x)+' notas',function(){var n=t.querySelector('.nt');if(n){n.remove();return}n=el('div','nt');if(S.l[x.i])n.appendChild(el('p','','A '+S.n+' le gusta esto'));S.m.forEach(function(m){if(m.i===x.i)n.appendChild(el('p','',S.n+' lo reblogueó'+(m.c?': '+m.c:'')))});for(var k=0;k<4;k++)n.appendChild(el('p','',GE[(x.i+k*2)%6]+[' lo reblogueó',': esto merece marco',' le puso corazón',' lo reblogueó: +1'][(x.i+k)%4]));n.appendChild(el('p','fu','y '+Math.max(0,x.n-4)+' más'));t.appendChild(n)}),btn('rb','rebloguear',function(){form(x,t)}));var h=btn('he'+(S.l[x.i]?' on':''),'',function(){like(x.i)});h.innerHTML=HE;h.setAttribute('aria-label','Me gusta');h.setAttribute('aria-pressed',!!S.l[x.i]);s.appendChild(h);
+var b=el('div');b.innerHTML=x.h;var g=el('div','tg');x.tags.forEach(function(q){g.appendChild(btn('','#'+q,function(){filt({tag:q},'#'+q)}))});t.append(o,b,g);a.append(u,t);return a}
+function like(i){if(S.l[i])delete S.l[i];else S.l[i]=1;save();if(view==='gusta'){draw();say('Listo');return}var a=V.querySelector('[data-i="'+i+'"]'),h=a.querySelector('.he');h.classList.toggle('on',!!S.l[i]);h.setAttribute('aria-pressed',!!S.l[i]);a.querySelector('.no').textContent=notes(P[i])+' notas'}
+function form(x,t){var o=t.querySelector('.fm');if(o){o.remove();return}var f=el('form','fm'),c=el('textarea'),b=el('button','bt','Rebloguear en '+S.n);c.rows=2;c.maxLength=280;c.placeholder='Agrega algo, o déjalo hablar solo';c.setAttribute('aria-label','Comentario');f.append(c,b);t.querySelector('.to').after(f);c.focus();f.addEventListener('submit',function(e){e.preventDefault();S.m.unshift({i:x.i,c:c.value.trim()});S.m=S.m.slice(0,60);save();f.remove();t.querySelector('.no').textContent=notes(x)+' notas';say('Quedó cosido en '+S.n)})}
+function filt(f,t){flt=f;view='tablero';draw();say(t);scrollTo(0,0)}
+function draw(){cur=-1;hush();V.textContent='';$('cr').hidden=view!=='tablero';D.querySelectorAll('[data-v]').forEach(function(b){b.classList.toggle('on',b.dataset.v===view)});if(view==='mi'){mine();return}var L=P;if(view==='gusta')L=P.filter(function(x){return S.l[x.i]});else if(flt){L=P.filter(function(x){return flt.by?x.by===flt.by:x.tags.indexOf(flt.tag)>=0});var q=el('p');q.appendChild(btn('bt','Volver a ver todo ('+P.length+')',function(){flt=null;draw()}));V.appendChild(q)}
+if(!L.length){var e=el('div','ta');e.append(el('h2','','Aquí no hay nada cosido todavía'),el('p','','Vuelve al tablero y ponle corazón a algo. O pulsa L.'));V.appendChild(e)}
+L.forEach(function(x){V.appendChild(card(x))})}
+function mine(){var m=el('div','t'+S.t);m.id='mi';var h=el('div','hh'),n=el('input');n.value=S.n;n.maxLength=26;n.setAttribute('aria-label','Nombre de tu tumblr');n.addEventListener('input',function(){S.n=n.value.trim()||'tu-tumblr';save();say('Se llama '+S.n)});h.append(n,el('p','',S.m.length+(S.m.length===1?' publicación':' publicaciones')));m.appendChild(h);if(!S.m.length){var e=el('article');e.append(el('h2','','Está en blanco'),el('p','','Repite algo del tablero o escribe una publicación. Mientras tanto puedes cambiarle el tema.'));m.appendChild(e)}
+S.m.forEach(function(x,k){var a=el('article');if(x.i>=0){var b=el('div');b.innerHTML=P[x.i].h;a.append(b,el('p','fu','vía '+BL[P[x.i].by]))}else{if(x.k==='cita')a.appendChild(el('blockquote','',x.x));else{if(x.x)a.appendChild(el('h2','',x.x))}if(x.y)a.appendChild(el('p','',x.y))}if(x.c)a.appendChild(el('p','co',x.c));a.appendChild(btn('','descoser',function(){S.m.splice(k,1);save();draw();say('Descosido')}));m.appendChild(a)});V.appendChild(m)}
+/* Publicar: cada tipo pide lo suyo */
+var FO={texto:['Título','Cuéntalo'],foto:['¿Qué se ve en la foto?','Descríbela: aquí se sube con palabras'],cita:['La frase','¿Quién la dijo?'],enlace:['Título del enlace','Dirección'],charla:['Tema','Tú: ...'],audio:['Nombre de la canción','¿A qué suena?']};
+D.querySelectorAll('[data-n]').forEach(function(b){b.addEventListener('click',function(){var o=$('nf'),k=b.dataset.n;if(o){var same=o.dataset.k===k;o.remove();if(same)return}var f=el('form','fm');f.id='nf';f.dataset.k=k;var a=el('input'),c=el('textarea');a.maxLength=140;c.maxLength=600;c.rows=3;a.placeholder=FO[k][0];c.placeholder=FO[k][1];a.setAttribute('aria-label',FO[k][0]);c.setAttribute('aria-label',FO[k][1]);f.append(a,c,el('button','bt','Publicar en '+S.n),' ',btn('bt x','Mejor no',function(){f.remove()}));$('cr').after(f);a.focus();f.addEventListener('submit',function(e){e.preventDefault();if(!a.value.trim()){a.placeholder='Falta esto: '+FO[k][0].toLowerCase();a.focus();return}S.m.unshift({i:-1,k:k,x:a.value.trim(),y:c.value.trim()});save();f.remove();view='mi';draw();say('Publicado. Solo tú lo ves.')})})});
+/* Audio: tres tonadas cortas, una por afición */
+var AC,tm,os=[],pb;function hush(){clearInterval(tm);os.forEach(function(o){try{o.stop()}catch(e){}});os=[];if(pb){pb.classList.remove('on');pb.parentNode.querySelector('u').style.width=0}pb=null}
+var TU=[[[0,4,7,11,12,11,7,4],262,'sine',.3],[[0,0,7,0,5,0,3,7],196,'square',.17],[[0,3,7,10,14,10,7,3],330,'triangle',.21]];
+function play(b){var on=pb===b;hush();if(on)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){return}pb=b;b.classList.add('on');var t=TU[b.dataset.au],n=AC.currentTime+.05,N=40,s=Date.now();for(var i=0;i<N;i++){var o=AC.createOscillator(),g=AC.createGain(),q=n+i*t[3],f=t[1]*Math.pow(2,(t[0][i%8]+[0,0,5,-2,0][Math.floor(i/8)])/12);o.type=t[2];o.frequency.value=f;g.gain.setValueAtTime(t[2]==='square'?.035:.1,q);g.gain.exponentialRampToValueAtTime(.001,q+t[3]*1.800);o.connect(g);g.connect(AC.destination);o.start(q);o.stop(q+t[3]*1.900);os.push(o)}var u=b.parentNode.querySelector('u');tm=setInterval(function(){var k=(Date.now()-s)/1000/(N*t[3]);u.style.width=Math.min(100,k*100)+'%';if(k>=1)hush()},120)}
+D.addEventListener('click',function(e){var b=e.target.closest('[data-au]');if(b)play(b)});
+/* J, K, L, R */
+function go(d){var L=[].slice.call(V.querySelectorAll('.po'));if(!L.length)return;cur=Math.max(0,Math.min(L.length-1,cur+d));L.forEach(function(x,i){x.classList.toggle('cur',i===cur)});L[cur].scrollIntoView({block:'center',behavior:calm?'auto':'smooth'})}
+addEventListener('keydown',function(e){if(/INPUT|TEXTAREA/.test(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;var k=e.key.toLowerCase(),c=V.querySelector('.po.cur');if(k==='j')go(1);if(k==='k')go(-1);if(k==='l'&&c)like(+c.dataset.i);if(k==='r'&&c){e.preventDefault();form(P[c.dataset.i],c.querySelector('.ta'))}});
+D.querySelectorAll('[data-v]').forEach(function(b){b.addEventListener('click',function(){view=b.dataset.v;flt=null;draw();scrollTo(0,0)})});D.querySelector('.lg').addEventListener('click',function(e){e.preventDefault();view='tablero';flt=null;draw();scrollTo(0,0)});
+function th(){D.querySelectorAll('[data-th]').forEach(function(b){b.classList.toggle('on',+b.dataset.th===S.t)})}D.querySelectorAll('[data-th]').forEach(function(b){b.addEventListener('click',function(){S.t=+b.dataset.th;save();th();view='mi';draw();scrollTo(0,0)})});th();draw();
+})();</script>`;
+}
+
+/** @type {import('../portfolio.types.d.ts').VersionRenderer} */
+export default { slug: 'tumblr-2009', title: 'Tumblr (2009) — Iván Santander', render };

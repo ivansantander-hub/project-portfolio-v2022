@@ -433,3 +433,23 @@ vida los muestra como "Intereses" y sigue cabiendo en una página.
 - **Pruebas:** `tests/versions.spec.js` recorre todo el catálogo en escritorio y móvil;
   `e2e.spec.js` se puso al día y lee los casos del contenido. `audit:seo` pasa: las
   páginas `noindex` ya no se miden con reglas de SEO.
+
+---
+
+## 2026-12-27 — /versions/ pasa de 49 a 119
+
+- **Alcance:** 28 estilos de diseño (desde un periódico de 1896), 32 sistemas, 33 sitios,
+  17 aplicaciones (`app`: Winamp, Encarta, Photoshop…) y 9 aparatos (`device`: Commodore 64,
+  Nokia 3310…). La portada gana saltos por sección, línea del tiempo y «sorpréndeme».
+- **Regla nueva: nada decorativo.** `npm run check:version -- <slug>` (o `--all`) pulsa cada
+  control visible y falla si no cambia nada. No cubre lo que aparece dentro de otra pantalla.
+- **MySpace y Hi5:** el visitante edita el HTML del perfil. Se pinta en un marco `sandbox` sin
+  scripts ni formularios, con CSP, y se guarda solo en su navegador (`_kit.mjs`).
+- **Música:** `_songs.mjs` (rap, corridos tumbados y rancheras) con el reproductor de YouTube.
+  No se descarga ni se aloja ninguna canción.
+- **ConnectU:** el año correcto es 2004 y el negro con siluetas azules es el diseño real. La
+  dirección vieja (`connectu-2003`) redirige.
+- **Marcas:** se usa el nombre y el aspecto reales, redibujados en CSS y SVG, con la nota «sin
+  relación con la marca». Hotmail no lleva campo de clave y una prueba lo exige en todas.
+- **Sin confirmar:** varias interfaces salen de memoria por falta de capturas (Fotolog, orkut,
+  Metroflog, Megaupload, StarMedia, Ares, Nero, Skype). Lo dudoso está anotado en cada archivo o nota.

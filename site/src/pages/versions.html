@@ -67,6 +67,7 @@ title: Versions
   .tools input:focus{border-color:var(--grn)}
   .tools button{background:none;border:1px solid var(--dim);color:var(--grn);font:inherit;line-height:1.2;padding:2px 12px;cursor:pointer}
   .tools button[aria-pressed=true],.tools button:hover{background:var(--grn);color:#041006;text-shadow:none}
+  .jump{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.jump button{background:none;border:0;color:var(--dim);font:inherit;padding:0 6px;cursor:pointer;text-shadow:inherit}.jump button::before{content:'['}.jump button::after{content:']'}.jump button:hover,.jump button[aria-pressed=true]{color:#041006;background:var(--grn);text-shadow:none}
   [hidden]{display:none!important}
   .th{display:none}
   .gal nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
@@ -101,6 +102,7 @@ title: Versions
     <p class="sub">Navega con <span style="color:var(--grn)">↑ ↓</span> y <span style="color:var(--grn)">Enter</span>, o haz clic en una línea.</p>
 
     <div class="tools"><label>grep <input id="grep" type="search" placeholder="windows, 2004, sitios…" aria-label="Filtrar versiones" autocomplete="off"></label><button type="button" id="vista" aria-pressed="false">Ver galería</button></div>
+    <!--VERSIONS_FILTERS-->
     <p class="sub" id="nada" hidden>grep: sin coincidencias.</p>
 
     <!-- La lista se GENERA desde src/data/versions/index.mjs (ver _landing.mjs).
@@ -108,7 +110,7 @@ title: Versions
          no editar la lista a mano. -->
     <!--VERSIONS_CATALOG-->
 
-    <p class="foot">El año marca el origen del estilo, no su final. <span style="color:var(--grn)">diseño-web</span> reúne las tendencias de interfaz; <span style="color:var(--grn)">sistemas-operativos</span>, las versiones calcadas de un SO real (Mac OS X, Windows, Linux, visionOS); <span style="color:var(--grn)">sitios-iconicos</span>, el portafolio montado dentro de webs históricas (buscadores y redes sociales de la época); <span style="color:var(--grn)">videogames</span>, el portafolio jugable como un plataformas retro.</p>
+    <p class="foot">El año marca el origen del estilo, no su final. <span style="color:var(--grn)">diseño-web</span> reúne las tendencias de interfaz; <span style="color:var(--grn)">sistemas-operativos</span>, las versiones calcadas de un SO real (Mac OS X, Windows, Linux, visionOS); <span style="color:var(--grn)">sitios-iconicos</span>, el portafolio montado dentro de webs históricas (buscadores y redes sociales de la época); <span style="color:var(--grn)">aplicaciones-iconicas</span>, los programas que todos tuvimos; <span style="color:var(--grn)">aparatos</span>, teléfonos, consolas y terminales; <span style="color:var(--grn)">videogames</span>, el portafolio jugable como un plataformas retro.</p>
     <p class="prompt" style="margin-top:14px">visitante@ivansantander:<b>~/versions</b>$ <a class="back" href="/">cd ..</a><span class="cursor"></span></p>
   </div>
   <aside class="pre" aria-hidden="true"><div class="mon"><img id="shot" alt=""></div><p><b id="pnm"></b><br><span id="phint"></span></p></aside>
@@ -183,14 +185,24 @@ title: Versions
     vista.addEventListener('click',function(){var g=!term.classList.contains('gal');setView(g);localStorage.setItem('v-vista',g?'g':'l');});
     /* grep: filtra por nombre, año o categoría. */
     function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
-    grep.addEventListener('input',function(){
+    var home=all.map(function(r){return r.parentNode;}),jump='',tl=null;
+    function filter(){
       var q=norm(grep.value.trim());setSel(-1);rows=[];
+      if(jump==='tiempo'){
+        if(!tl){tl=document.createElement('nav');tl.setAttribute('aria-label','Línea del tiempo');navs[0].parentNode.insertBefore(tl,navs[0].previousElementSibling);}
+        all.filter(function(r){return r.dataset.y;}).sort(function(a,b){return a.dataset.y-b.dataset.y;}).forEach(function(r){tl.appendChild(r);});
+      }else if(tl){all.forEach(function(r,i){if(r.parentNode===tl)home[i].appendChild(r);});tl.remove();tl=null;}
       navs.forEach(function(nav){var n=0,h=nav.previousElementSibling,cat=norm(h.firstChild.textContent);
-        nav.querySelectorAll('.row').forEach(function(r){var ok=!q||norm(r.textContent+' '+(r.dataset.hint||'')+' '+cat).indexOf(q)>=0;r.hidden=!ok;if(ok){n++;rows.push(r);}});
+        if(tl&&nav.dataset.noTotal==null){nav.hidden=h.hidden=true;return;}
+        nav.querySelectorAll('.row').forEach(function(r){var ok=(!jump||jump==='tiempo'||h.firstChild.textContent.trim()===jump)&&(!q||norm(r.textContent+' '+(r.dataset.hint||'')+' '+cat).indexOf(q)>=0);r.hidden=!ok;if(ok){n++;rows.push(r);}});
         nav.hidden=h.hidden=!n;});
+      if(tl){var t=[];tl.querySelectorAll('.row').forEach(function(r){var ok=!q||norm(r.textContent+' '+(r.dataset.hint||'')).indexOf(q)>=0;r.hidden=!ok;if(ok)t.push(r);});rows=t.concat(rows);}
       document.getElementById('nada').hidden=rows.length>0;
       if(q&&rows.length)setSel(0,false);
-    });
+    }
+    grep.addEventListener('input',filter);
+    document.querySelectorAll('[data-jump]').forEach(function(b){b.addEventListener('click',function(){jump=b.dataset.jump;document.querySelectorAll('[data-jump]').forEach(function(x){x.setAttribute('aria-pressed',x===b);});filter();sfx.move();});});
+    document.getElementById('azar').addEventListener('click',function(){var v=all.filter(function(r){return r.dataset.y;}),r=v[Math.floor(Math.random()*v.length)];preview(r);sfx.enter();setTimeout(function(){location.href=r.href;},muted?0:350);});
     function setSel(i,scroll){
       all.forEach(function(r){r.classList.remove('sel');});
       if(i===-1||!rows.length){sel=-1;return;}

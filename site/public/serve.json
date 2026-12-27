@@ -260,6 +260,56 @@
       "source": "/versions/altavista-1995/contacto/",
       "destination": "/versions/altavista-1999/contacto/",
       "type": 301
+    },
+    {
+      "source": "/versions/connectu-2003",
+      "destination": "/versions/connectu-2004/",
+      "type": 301
+    },
+    {
+      "source": "/versions/connectu-2003/",
+      "destination": "/versions/connectu-2004/",
+      "type": 301
+    },
+    {
+      "source": "/versions/connectu-2003/trabajo",
+      "destination": "/versions/connectu-2004/trabajo/",
+      "type": 301
+    },
+    {
+      "source": "/versions/connectu-2003/trabajo/",
+      "destination": "/versions/connectu-2004/trabajo/",
+      "type": 301
+    },
+    {
+      "source": "/versions/connectu-2003/sobre",
+      "destination": "/versions/connectu-2004/sobre/",
+      "type": 301
+    },
+    {
+      "source": "/versions/connectu-2003/sobre/",
+      "destination": "/versions/connectu-2004/sobre/",
+      "type": 301
+    },
+    {
+      "source": "/versions/connectu-2003/proyectos",
+      "destination": "/versions/connectu-2004/proyectos/",
+      "type": 301
+    },
+    {
+      "source": "/versions/connectu-2003/proyectos/",
+      "destination": "/versions/connectu-2004/proyectos/",
+      "type": 301
+    },
+    {
+      "source": "/versions/connectu-2003/contacto",
+      "destination": "/versions/connectu-2004/contacto/",
+      "type": 301
+    },
+    {
+      "source": "/versions/connectu-2003/contacto/",
+      "destination": "/versions/connectu-2004/contacto/",
+      "type": 301
     }
   ]
 }

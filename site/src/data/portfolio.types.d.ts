@@ -161,8 +161,10 @@ export interface VersionRenderer {
  *  - `web`:  una tendencia de diseño de interfaz (Flat, Glassmorphism…).
  *  - `os`:   una versión calcada de un sistema operativo real (Windows, Mac…).
  *  - `site`: el portafolio montado dentro de una web histórica (Google, MySpace…).
+ *  - `app`:  un programa que marcó época (Winamp, Encarta…).
+ *  - `device`: un aparato o terminal (Nokia 3310, Wii, Minitel…).
  */
-export type VersionCategory = "web" | "os" | "site";
+export type VersionCategory = "web" | "os" | "site" | "app" | "device";
 
 /**
  * Una entrada del catálogo de `/versions/` (ver `versions/index.mjs`): enlaza un

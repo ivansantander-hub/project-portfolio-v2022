@@ -1,683 +1,109 @@
 // @ts-check
 /**
- * Renderizador de la versión «Sitio icónico: Taringa! (~2010)» — MULTIPÁGINA.
- *
- * Familia «sitios icónicos»: el portafolio de Iván montado DENTRO del diseño
- * original de un sitio histórico. Aquí es un **post de Taringa!** de ~2010 —en su
- * época dorada, la enorme comunidad hispanoamericana de «posts» y puntos—: cabecera
- * AZUL ROYAL con el logotipo «Taringa!» blanco (la «T» y el signo «!»), buscador y menú de
- * portal (Inicio, Posts, Comunidades, Quiero, Perfil), y una página de post de dos
- * columnas: el post a la izquierda, un sidebar de portal a la derecha.
- *
- * ── Por qué Taringa NO es «otro perfil de red social»
- * Taringa no es un muro al estilo Facebook ni un perfil con «Top 8» como MySpace o
- * un libro de visitas como hi5. Es un **portal de posts de una comunidad**: lo que
- * manda es EL POST (título en grande, autor con avatar, «hace 3 años»), el cuerpo,
- * las **etiquetas**, y sobre todo el sistema de **PUNTOS** —el alma de Taringa—: el
- * botón «+ Puntos» / «Dar puntos» con su contador, «A favoritos», «Seguir»,
- * «Compartir», y los **comentarios** de otros taringueros, cada uno con «+N puntos»,
- * avatar y «Responder». Aquí:
- *   · el post = el portafolio (quién soy, el trabajo, los proyectos),
- *   · las etiquetas = el stack de herramientas,
- *   · los comentarios = la trayectoria (cada empresa deja su comentario con puntos),
- *   · el sidebar = usuario con nivel «+10 Taringuero», «Top posts» (los casos) y
- *     «Posts relacionados» (las secciones).
- * Tono de comunidad hispana ligero («taringuero», «+10», «dame puntos»), sin excederse.
- *
- * Fuentes: «Taringa!» (Wikipedia; nació en Argentina en junio de 2004 de la mano de
- * Fernando Sanz; a fines de 2006 la compraron los hermanos Hernán y Matías Botbol
- * con Alberto Nakayama por unos USD 5.000; su máximo esplendor fue ~2007-2013 —hacia
- * 2010 superaba los 4,5 millones de miembros y en 2011 llegó a decenas de millones de
- * usuarios únicos al mes—; todo el contenido lo generaban los usuarios con sus posts,
- * y los puntos diarios decidían qué subía a la portada). GENERADA desde portfolio.mjs.
+ * «Taringa!» (~2010), «inteligencia colectiva». No es un perfil: es un PORTAL de
+ * posts donde una comunidad entera reparte puntos. Aquí se usa como tal: portada
+ * con los últimos posts y los TOPs, categorías, dar de 1 a 10 puntos (con tope
+ * diario), comentar y que te contesten, crear posts con BBCode y subir de rango.
+ * Fuentes: Wikipedia, «Taringa!» (creada en 2004 por Fernando Sanz; los hermanos
+ * Botbol y Alberto Nakayama la compraron en 2006; cerró en marzo de 2024). Rangos
+ * (Novato, New Full User, Full User, Great User, Silver, Gold, Diamond): citados por
+ * estudyando.com; los puntos que pide cada uno AQUÍ son inventados.
  */
+import { esc, shotImg, projectUrl } from './_shared.mjs';
+import { kit } from './_kit.mjs';
 
-import { esc, shotImg } from './_shared.mjs';
-
+/** @typedef {import('../portfolio.types.d.ts').Portfolio} P */
 const BASE = '/versions/taringa-2010/';
-const url = (/** @type {string} */ path) => (path ? BASE + path + '/' : BASE);
+const url = (/** @type {string} */ x) => (x ? `${BASE}${x}/` : BASE);
+const RANKS = [['Novato', 0], ['New Full User', 15], ['Full User', 40], ['Great User', 80], ['Silver User', 140], ['Gold User', 220], ['Diamond User', 350]];
 
-const NAV = [
-  { path: '', label: 'Inicio' },
-  { path: 'trabajo', label: 'Trabajo' },
-  { path: 'sobre', label: 'Sobre mí' },
-  { path: 'proyectos', label: 'Proyectos' },
-  { path: 'contacto', label: 'Contacto' },
-];
-
-/** Paleta fija de colores variados para los avatares de taringueros (no es la marca). */
-const AV_COLORS = ['#6aa121', '#2f7fb8', '#d8792a', '#7a4fb3', '#2b8f6b', '#b3415a', '#8a7a1f', '#4a79c7'];
-
-/** Punto base de cada post (contador de puntos semilla por sección). */
-const POST_POINTS = { '': 342, trabajo: 198, sobre: 156, proyectos: 231, contacto: 88 };
-
-/** «Comunidad» en la que se publicó cada post (guiño de portal). */
-const POST_COMMUNITY = {
-  '': 'Info', trabajo: 'Programación', sobre: 'Vida cotidiana',
-  proyectos: 'Hazlo tú mismo', contacto: 'Off-topic',
-};
-
-/** Iniciales (1-2 letras) de un nombre, para el avatar cuadrado. */
-function initials(/** @type {string} */ name) {
-  return name.trim().split(/\s+/).slice(0, 2).map(w => w.charAt(0).toUpperCase()).join('');
-}
-
-/** Avatar cuadrado de color con iniciales. */
-function avatar(/** @type {string} */ name, /** @type {number} */ i, /** @type {string} */ cls) {
-  return `<span class="tgav${cls ? ' ' + cls : ''}" style="background:${AV_COLORS[i % AV_COLORS.length]}">${esc(initials(name))}</span>`;
-}
-
-/** Módulo del sidebar: cabecera azul + cuerpo blanco. El patrón de cada bloque. */
-function module(/** @type {string} */ title, /** @type {string} */ inner, /** @type {string} */ cls) {
-  return `    <div class="mod${cls ? ' ' + cls : ''}">
-      <div class="modhead">${title}</div>
-      <div class="modbody">
-${inner}
-      </div>
-    </div>`;
-}
-
-/* ── El post: cabecera (título + autor), barra de puntos, etiquetas ───────────── */
-
-/** Cabecera del post: título grande + fila de autor (avatar, puntos, «hace…»). */
-function postHead(/** @type {import('../portfolio.types.d.ts').Portfolio} */ p, /** @type {string} */ title, /** @type {string} */ community) {
-  return `      <p class="postcom">en <a href="${url('')}">Comunidad ${esc(community)}</a></p>
-      <h1 class="posttitle">${title}</h1>
-      <div class="postby">
-        ${avatar(p.profile.name, 0, 'sm')}
-        <div class="postbyinfo">
-          <p class="byline">por <a class="user" href="${url('')}">${esc(p.profile.name)}</a> <span class="lvl">+10</span></p>
-          <p class="bymeta">hace 3 años &middot; ${esc(p.profile.locationShort)} &middot; a favoritos de muchos</p>
-        </div>
-      </div>`;
-}
-
-/** Barra de acciones del post: + Puntos (con contador), A favoritos, Seguir, Compartir. */
-function postTools(/** @type {string} */ path) {
-  const base = POST_POINTS[path] ?? 100;
-  const key = `taringa-2010-pts-${path || 'home'}`;
-  return `      <div class="posttools">
-        <button type="button" class="pt pts" data-points data-key="${esc(key)}" data-base="${base}" aria-live="polite">
-          <span class="arrow">&#9650;</span> Dar puntos <b class="ptnum">${base}</b>
-        </button>
-        <a href="#" class="pt" data-fav>&#9734; A favoritos</a>
-        <a href="#" class="pt" data-follow>&#43; Seguir</a>
-        <a href="#" class="pt" data-share>&#8599; Compartir</a>
-      </div>`;
-}
-
-/** Fila de etiquetas del post (Taringa pone tags abajo del cuerpo). */
-function tagsRow(/** @type {string[]} */ tags) {
-  return `      <div class="tags">
-        <span class="tagslabel">Etiquetas:</span>
-${tags.map(t => `        <a href="#" class="tag" data-tag>${esc(t)}</a>`).join('\n')}
-      </div>`;
-}
-
-/* ── Sidebar del portal (igual en todas las páginas) ──────────────────────────── */
-
-function sidebar(/** @type {import('../portfolio.types.d.ts').Portfolio} */ p) {
-  // Tarjeta del usuario (taringuero) con nivel y puntos acumulados.
-  const userCard = `        <div class="usercard">
-          ${avatar(p.profile.name, 0, 'big')}
-          <p class="username"><a class="user" href="${url('')}">${esc(p.profile.name)}</a></p>
-          <p class="userrole">${esc(p.profile.roleShort)}</p>
-          <p class="userbadge"><span class="lvl">+10</span> Taringuero GOLD</p>
-          <ul class="userstats">
-            <li><b>12.480</b><span>puntos</span></li>
-            <li><b>${esc(String(p.cases.length + p.projects.length))}</b><span>posts</span></li>
-            <li><b>2007</b><span>desde</span></li>
-          </ul>
-          <a href="#" class="followbtn" data-follow>&#43; Seguir</a>
-        </div>
-        <ul class="userlinks">
-          <li><a href="${url('trabajo')}">Ver sus posts de Trabajo</a></li>
-          <li><a href="${url('proyectos')}">Ver sus Proyectos</a></li>
-          <li><a href="${esc(p.links.linkedin)}" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-          <li><a href="${esc(p.links.github)}" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-        </ul>`;
-
-  // Posts relacionados: las secciones del portafolio.
-  const related = NAV.filter(n => n.path !== '').map(n =>
-    `        <li><a href="${url(n.path)}">${esc(n.label)}</a></li>`).join('\n');
-
-  // Top posts: los casos de trabajo, con sus puntos (como ranking de portada).
-  const topPosts = p.cases.map((c, i) => `        <li class="toppost">
-          <span class="rank">${i + 1}</span>
-          <a class="tplink" href="${url('trabajo')}">${esc(c.name)}</a>
-          <span class="tppts">+${(p.cases.length - i) * 97 + 213}</span>
-        </li>`).join('\n');
-
-  return `  <aside class="col side">
-${module('Usuario', userCard, 'user')}
-${module('Posts relacionados', `        <ul class="rellist">
-${related}
-        </ul>`)}
-${module('Top posts del mes', `        <ul class="toplist">
-${topPosts}
-        </ul>`, 'top')}
-    <p class="sidenote">Los puntos deciden qué sube a la portada. Si te sirvió, dale puntos :)</p>
-  </aside>`;
-}
-
-/* ── Comentarios / «shouts»: la trayectoria como taringueros que comentan ─────── */
-
-function commentsBlock(/** @type {import('../portfolio.types.d.ts').Portfolio} */ p) {
-  const items = p.experience.map((j, i) => {
-    const pts = (p.experience.length - i) * 13 + 9;
-    return `        <li class="tgcomment">
-          ${avatar(j.org, i + 1)}
-          <div class="cbody">
-            <p class="chead"><a class="user" href="${url('sobre')}">${esc(j.org)}</a>
-              <span class="cmeta">hace un tiempo &middot; ${esc(j.period)}</span>
-              <span class="cpts">+${pts} puntos</span></p>
-            <p class="ctext">${esc(j.roles[0].desc)}</p>
-            <p class="cactions"><a href="#" data-reply>Responder</a> &middot; <a href="#" data-cpoint>Dar puntos</a></p>
-          </div>
-        </li>`;
-  }).join('\n');
-
-  return `      <div class="comments" id="comments">
-        <h2 class="commentstitle">${esc(String(p.experience.length))} comentarios</h2>
-        <p class="hint" id="chint">Firmas de los equipos con los que ha trabajado. Cada uno dejó sus puntos.</p>
-        <ul class="commentlist">
-${items}
-        </ul>
-      </div>`;
-}
-
-/* ── Cuerpo del post por página ───────────────────────────────────────────────── */
-
-/** Un bloque con subtítulo azul (dentro del cuerpo del post). */
-function sub(/** @type {string} */ title, /** @type {string} */ inner) {
-  return `      <h2 class="psub">${title}</h2>
-${inner}`;
-}
-
-function homeBody(/** @type {import('../portfolio.types.d.ts').Portfolio} */ p) {
-  const interests = [
-    { k: 'En general', v: p.copy.aboutLead },
-    { k: 'Herramientas', v: p.stackGroups[0].items.join(', ') },
-    { k: 'Me entretiene', v: p.hobbies.map(h => h.title).join(', ') },
-    { k: 'Busco', v: 'Equipos que miman su producto y gente que construye cosas que funcionan.' },
+/** Todos los posts salen del contenido: [id, categoría, título, cuerpo HTML, etiquetas]. */
+function posts(/** @type {P} */ p) {
+  const ul = (/** @type {{title:string,desc:string}[]} */ x) => `<ul>${x.map(w => `<li><b>${esc(w.title)}</b> ${esc(w.desc)}</li>`).join('')}</ul>`;
+  const out = [
+    ['presentacion', 'Info', `¿Quién es ${p.profile.name}? [Megapost]`, `<p>Buenas, taringueros. Antes que nada, <b>no es repost</b>.</p><p>${esc(p.profile.lead)}</p><p>${esc(p.copy.aboutLead)}</p><ul>${p.facts.map(f => `<li><b>${esc(f.k)}:</b> ${esc(f.v)}</li>`).join('')}</ul><p class="big">Los números</p><ul>${p.numbers.map(n => `<li><b>${esc(n.value)}</b> ${esc(n.label)}</li>`).join('')}</ul><p>Si te sirvió, comenta. Agradecer es gratis.</p>`, ['presentación', 'megapost', p.profile.locationShort.split(',')[0]]],
+    ...p.cases.map(c => ['caso-' + c.slug, 'Apuntes y monografías', `${c.name}: ${c.meta} [con imágenes]`, `<p>${esc(c.description)}</p><p class="shots">${shotImg(c.media)}</p><p><b>Hecho con:</b> ${esc(c.stack.join(', '))}</p>${c.link ? `<p>Fuente: <a href="${esc(c.link.href)}" target="_blank" rel="noopener noreferrer">${esc(c.link.label)}</a></p>` : '<p>Fuente: propia</p>'}`, c.stack]),
+    ...p.projects.map((x, i) => ['proy-' + x.slug, ['Hazlo tú mismo', 'Linux y GNU', 'Animaciones', 'Juegos'][i % 4], `${x.title} [aporte propio]`, `<p>Les dejo este aporte: <b>${esc(x.short)}</b>.</p><p>${esc(x.note)}.</p><p><a class="dl" href="${projectUrl(x)}">DESCARGAR el caso completo</a></p><p><small>No está en Megaupload, así que no se va a caer.</small></p>`, [x.short, 'aporte', 'propio']]),
+    ['trayectoria', 'Economía y negocios', 'Todos los trabajos que ha tenido, ordenados', p.experience.map(j => `<p class="big">${esc(j.org)} <small>(${esc(j.period)})</small></p><ul>${j.roles.map(r => `<li><b>${esc(r.title)}</b> ${esc(r.desc)}</li>`).join('')}</ul>`).join(''), p.experience.map(j => j.org)],
+    ['como-trabajo', 'Apuntes y monografías', '4 trucos para arreglar un sistema que nadie quiere tocar', ul(p.waysOfWorking), ['arquitectura', 'trucos', 'decisiones']],
+    ['como-lidero', 'Offtopic', 'Cómo liderar un equipo sin que te odien [serio]', ul(p.leadership), ['liderazgo', 'equipo', 'serio']],
+    ['stack', 'Info', 'Lista completa de herramientas [actualizada]', p.stackGroups.map(g => `<p class="big">${esc(g.label)}</p><p>${esc(g.items.join(' - '))}</p>`).join(''), p.stackGroups[0].items],
+    ['fuera', 'Arte', 'Lo que hago cuando cierro el portátil', ul(p.hobbies), ['blender', '3D', 'electrónica']],
+    ['contacto', 'Solidaridad', `${p.copy.contactHeading} [entren y lean]`, `<p>${esc(p.copy.contactBody)}</p><p><a class="dl" href="${esc(p.links.linkedin)}" target="_blank" rel="noopener noreferrer">LinkedIn</a> <a class="dl" href="${esc(p.links.github)}" target="_blank" rel="noopener noreferrer">GitHub</a></p><p>${esc(p.profile.location)}</p>`, ['contacto', 'linkedin', 'github']],
   ];
-  const rows = interests.map(d =>
-    `          <tr><th>${esc(d.k)}</th><td>${esc(d.v)}</td></tr>`).join('\n');
-  const tags = p.stackGroups.flatMap(g => g.items);
-
-  return `      <div class="postbody">
-        <p class="lead">${esc(p.profile.lead)}</p>
-        <p>${esc(p.copy.aboutLead)}</p>
-${sub('A qué le presto atención', `        <table class="itable">
-${rows}
-        </table>`)}
-      </div>
-${tagsRow(tags)}
-${commentsBlock(p)}`;
+  return out.map(([id, cat, t, h, tags], i) => ({ id, cat, t, h, tags, pts: 40 + ((i * 137) % 460), n: i }));
 }
 
-function trabajoBody(/** @type {import('../portfolio.types.d.ts').Portfolio} */ p) {
-  const cases = p.cases.map(c => `        <div class="wcase">
-          <div class="shotcell">${shotImg(c.media)}</div>
-          <div class="wbody">
-            <p class="cname">${esc(c.name)}</p>
-            <p class="cmeta">${esc(c.meta)}</p>
-            <p>${esc(c.description)}</p>
-            <p class="tags inline">${c.stack.map(s => `<a href="#" class="tag" data-tag>${esc(s)}</a>`).join(' ')}</p>${c.link ? `
-            <p><a href="${esc(c.link.href)}" target="_blank" rel="noopener noreferrer">Visitar ${esc(c.link.label)} &raquo;</a></p>` : ''}
-          </div>
-        </div>`).join('\n');
-  return `      <div class="postbody">
-        <p class="lead">${esc(p.copy.casesIntro)}</p>
-${cases}
-      </div>
-${tagsRow(p.stackGroups[0].items)}`;
-}
+const STYLE = `<style>*{box-sizing:border-box}body{margin:0;background:#e9ecef;font:12px/1.5 Arial,Helvetica,sans-serif;color:#333}a{color:#1a4d8f;text-decoration:none}a:hover{text-decoration:underline}
+.wr{max-width:940px;margin:0 auto}.hd{background:linear-gradient(#1f6fc4,#0b4a94)}.hd .wr{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px 10px}.lg{font:700 36px/1 "Trebuchet MS",Arial,sans-serif;color:#fff!important;letter-spacing:-2px;text-shadow:0 2px 0 #06305f;text-decoration:none!important}.hd p{margin:0;color:#cfe3f8;font-style:italic}.hd form{margin-left:auto;display:flex}.hd input{border:0;padding:7px 9px;border-radius:4px 0 0 4px;width:210px;min-width:0;font:12px Arial}
+button,.dl{font:700 12px Arial;cursor:pointer;border:1px solid #0b4a94;background:linear-gradient(#3f8be0,#1a5fae);color:#fff;border-radius:4px;padding:6px 12px;display:inline-block}.hd form button{border-radius:0 4px 4px 0;background:linear-gradient(#ffd35a,#f0a800);border-color:#b87f00;color:#4a3300}
+.nv{background:#06305f}.nv .wr{display:flex;flex-wrap:wrap;padding:0 10px}.nv a{color:#fff;font-weight:700;padding:8px 13px}.nv a[aria-current],.nv a:hover{background:#e9ecef;color:#06305f;text-decoration:none}.nv select{margin:5px 0 5px auto;font:12px Arial;max-width:190px}
+.gd{display:grid;grid-template-columns:1fr 280px;gap:12px;padding:12px 10px}.gd>*{min-width:0}.bx{background:#fff;border:1px solid #cdd3da;border-radius:5px;margin-bottom:12px;overflow:hidden}.bx>h2{margin:0;font-size:12px;padding:7px 10px;background:linear-gradient(#f7f9fb,#dde3ea);border-bottom:1px solid #cdd3da;color:#33506f;display:flex;justify-content:space-between;align-items:center;gap:8px}.bx>div{padding:10px}
+.ps{list-style:none;margin:0;padding:0}.ps li{display:flex;gap:9px;align-items:center;padding:7px 10px;border-bottom:1px dotted #cdd3da}.ps li:hover{background:#fffbe3}.ps a{flex:1;font-weight:700;min-width:0;overflow-wrap:anywhere}.ps small{color:#888;white-space:nowrap}.ic{width:18px;height:18px;border-radius:3px;color:#fff;font:700 11px/18px Arial;text-align:center;flex:none}.top{list-style:none;margin:0;padding:0;counter-reset:t}.top li{counter-increment:t;display:flex;gap:7px;padding:4px 0}.top li::before{content:counter(t) ".";color:#999}.top a{flex:1}.top b{color:#2a8a2a}.tb{display:flex;gap:4px}.tb button{padding:2px 8px;font-size:11px;background:#fff;color:#33506f;border-color:#aeb8c4}.tb button[aria-pressed=true]{background:#1a5fae;color:#fff}
+h1{font:700 21px/1.25 Arial;margin:0 0 6px;color:#222}.po{padding:14px!important}.po .big{font-size:18px;font-weight:700;color:#1a4d8f;margin:14px 0 4px}.po p,.po ul{font-size:13px}.shot{max-width:100%;height:auto;max-height:380px}.phones{display:flex;gap:6px}.phones .shot{max-width:31%}.pt{display:flex;flex-wrap:wrap;gap:4px;align-items:center;background:#f4f7fa;border:1px solid #dde3ea;border-radius:4px;padding:8px}.pt button{padding:4px 9px;background:linear-gradient(#6cc04a,#3a8f1e);border-color:#2d6f17}.pt button:disabled{opacity:.4;cursor:default}
+.tg a{display:inline-block;background:#e6eef7;border-radius:3px;padding:2px 7px;margin:2px}.cm{list-style:none;margin:0;padding:0}.cm li{display:grid;grid-template-columns:42px 1fr;gap:9px;padding:9px 0;border-bottom:1px solid #e6eaee}.av{width:42px;height:42px;display:grid;place-items:center;color:#fff;font:700 17px Arial;border-radius:3px}.cm p{margin:2px 0;overflow-wrap:anywhere}.cm button{padding:1px 7px;font-size:11px;background:#fff;color:#1a5fae;border-color:#c4d3e3}
+textarea,.f input[type=text],.f select{width:100%;font:13px Arial;padding:7px;border:1px solid #b5bec9;border-radius:3px}.f label{display:block;margin:7px 0 3px;font-weight:700}.bb{display:flex;flex-wrap:wrap;gap:4px;margin:5px 0}.bb button{background:#fff;color:#333;border-color:#b5bec9;padding:3px 9px}.rk{height:10px;background:#e6eaee;border-radius:5px;overflow:hidden;margin:5px 0}.rk i{display:block;height:100%;background:#f0a800;transition:width .3s}.ft{padding:14px 10px 40px;text-align:center;color:#777}
+@media (max-width:760px){.gd{grid-template-columns:1fr}.hd form{margin:0;width:100%}.hd input{flex:1}.hd p{display:none}.ps small{display:none}.nv a{padding:8px 9px}}</style>`;
 
-function sobreBody(/** @type {import('../portfolio.types.d.ts').Portfolio} */ p) {
-  const numbers = p.numbers.map(n =>
-    `          <li><b>${esc(n.value)}</b> &mdash; ${esc(n.label)}</li>`).join('\n');
-  const experience = p.experience.map(j => `          <li><b>${esc(j.org)}</b> <span class="t">(${esc(j.period)})</span>` +
-    j.roles.map(r => `<br><span class="r">${esc(r.title)}</span> ${esc(r.desc)}`).join('') + `</li>`).join('\n');
-  const ways = p.waysOfWorking.map(w => `          <li><b>${esc(w.title)}</b> ${esc(w.desc)}</li>`).join('\n');
-  const lead = p.leadership.map(w => `          <li><b>${esc(w.title)}</b> ${esc(w.desc)}</li>`).join('\n');
-  const stack = p.stackGroups.map(g =>
-    `        <p class="stackrow"><b>${esc(g.label)}:</b> ${g.items.map(x => `<a href="#" class="tag" data-tag>${esc(x)}</a>`).join(' ')}</p>`).join('\n');
-  const hobbies = p.hobbies.map(h => `          <li><b>${esc(h.title)}:</b> ${esc(h.desc)}</li>`).join('\n');
+/** Lógica común: puntos del día, rango del visitante y buscador. */
+const CORE = `<script>var T=(function(){var P=JSON.parse(K.$('#ps').textContent),R=${JSON.stringify(RANKS)},day=new Date().toDateString(),u=K.mem('user',{xp:0,day:day,left:10,given:{},fav:[]});if(u.day!==day){u.day=day;u.left=10}
+var C=['#c0392b','#1a5fae','#2a8a2a','#8e44ad','#d97706','#0f766e'];function col(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%997;return C[h%C.length]}
+function rank(){var r=R[0],nx=null;R.forEach(function(x,i){if(u.xp>=x[1]){r=x;nx=R[i+1]||null}});return [r,nx]}
+function save(){K.mem('user',0,u)}function side(){var r=rank(),e=K.$('[data-me]');if(!e)return;e.textContent='';e.appendChild(K.el('b','',r[0][0]));e.appendChild(K.el('div','','Tu experiencia: '+u.xp+(r[1]?' (faltan '+(r[1][1]-u.xp)+' para '+r[1][0]+')':'. Llegaste al tope.')));var b=K.el('div','rk'),i=K.el('i');i.style.width=(r[1]?Math.round((u.xp-r[0][1])/(r[1][1]-r[0][1])*100):100)+'%';b.appendChild(i);e.appendChild(b);e.appendChild(K.el('div','','Puntos para dar hoy: '+u.left))}
+function xp(n){var a=rank()[0][0];u.xp+=n;save();side();var b=rank()[0][0];if(a!==b)K.toast('¡Subiste a '+b+'!')}
+function pts(p){return p.pts+(u.given[p.id]||0)}function mine(){return K.mem('mios',[])}function all(){return mine().concat(P)}
+function go(p){return '${BASE}post/?p='+encodeURIComponent(p.id)}
+function row(p){var li=K.el('li'),i=K.el('span','ic',p.cat[0]);i.style.background=col(p.cat);i.title=p.cat;var a=K.el('a','',p.t);a.href=go(p);li.appendChild(i);li.appendChild(a);li.appendChild(K.el('small','',p.cat+' · '+pts(p)+' pts'));return li}
+return {P:P,u:u,save:save,side:side,xp:xp,pts:pts,all:all,mine:mine,go:go,row:row,col:col,rank:rank}})();T.side();
+K.$('[data-s]').addEventListener('submit',function(e){e.preventDefault();var q=this.q.value.trim();if(!q){K.toast('Escribe algo. Ej.: React, Blender, LearUp');this.q.focus();return}location.href='${BASE}?q='+encodeURIComponent(q)});
+K.$('[data-cat]').addEventListener('change',function(){location.href='${BASE}?c='+encodeURIComponent(this.value)});</script>`;
 
-  return `      <div class="postbody">
-        <p class="lead">${esc(p.copy.aboutLead)}</p>
-${sub(esc(p.copy.numbersTitle), `        <ul class="plain">
-${numbers}
-        </ul>`)}
-${sub(esc(p.copy.experienceTitle), `        <ul class="plain">
-${experience}
-        </ul>`)}
-${sub(esc(p.copy.waysTitle), `        <ul class="plain">
-${ways}
-        </ul>`)}
-${sub(esc(p.copy.leadershipTitle), `        <ul class="plain">
-${lead}
-        </ul>`)}
-${sub(esc(p.copy.stackTitle), stack)}
-${sub(esc(p.copy.hobbiesTitle), `        <ul class="plain">
-${hobbies}
-        </ul>`)}
-      </div>
-${tagsRow(p.stackGroups.flatMap(g => g.items))}`;
-}
+const page = (/** @type {ReturnType<typeof posts>} */ ps, /** @type {string} */ at, /** @type {string} */ body) => `${STYLE}<header class="hd"><div class="wr"><a class="lg" href="${BASE}">Taringa!</a><p>Inteligencia colectiva</p><form data-s role="search"><input name="q" aria-label="Buscar en Taringa!" placeholder="Buscar posts"><button>Buscar</button></form></div></header>
+<nav class="nv" aria-label="Secciones"><div class="wr">${[['', 'Posts'], ['trabajo', 'Trabajo'], ['proyectos', 'Aportes'], ['sobre', 'Perfil'], ['contacto', 'Contacto'], ['crear', 'Crear post']].map(([k, l]) => `<a href="${url(k)}"${k === at ? ' aria-current="page"' : ''}>${l}</a>`).join('')}<a href="/versions/">Salir</a><select data-cat aria-label="Ir a una categoría"><option value="">Ir a categoría</option>${[...new Set(ps.map(x => x.cat))].sort().map(c => `<option>${esc(c)}</option>`).join('')}</select></div></nav>
+<div class="wr gd"><main>${body}</main><aside><section class="bx"><h2>Tu cuenta</h2><div data-me></div></section><section class="bx"><h2>TOPs posts <span class="tb"><button type="button" data-tp="p" aria-pressed="true">Puntos</button><button type="button" data-tp="n" aria-pressed="false">Nuevos</button></span></h2><div><ol class="top" data-top></ol></div></section><section class="bx"><h2>Estadísticas</h2><div data-est></div></section></aside></div>
+<footer class="wr ft">Recreación de Taringa! (~2010), sin relación con la marca. Nació en Argentina en 2004 y cerró en 2024. Los usuarios que comentan son inventados y lo tuyo se queda en tu navegador. <a href="/versions/">Todas las versiones</a> | <a href="/">ivansantander.com</a></footer>
+${kit('taringa')}<script type="application/json" id="ps">${JSON.stringify(ps).replace(/</g, '\\u003c')}</script>${CORE}<script>(function(){function top(m){var l=K.$('[data-top]');l.textContent='';T.all().slice().sort(function(a,b){return m==='p'?T.pts(b)-T.pts(a):(b.n||0)-(a.n||0)}).slice(0,8).forEach(function(p){var li=K.el('li'),a=K.el('a','',p.t);a.href=T.go(p);li.appendChild(a);li.appendChild(K.el('b','',T.pts(p)));l.appendChild(li)});K.$$('[data-tp]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.tp===m)})}K.on('tp',function(b,m){top(m)});top('p');K.$('[data-est]').textContent=T.all().length+' posts · 1 usuario en línea: tú';window.TOP=top})();</script>`;
 
-function proyectosBody(/** @type {import('../portfolio.types.d.ts').Portfolio} */ p) {
-  const items = p.projects.map(pr =>
-    `          <li><b>${esc(pr.title)}</b><br><span class="t">${esc(pr.note)}</span></li>`).join('\n');
-  return `      <div class="postbody">
-        <p class="lead">${esc(p.copy.projectsIntro)}</p>
-        <ul class="plain">
-${items}
-        </ul>
-      </div>
-${tagsRow(['proyectos', 'IA', '3D', 'web', 'hazlo-tú-mismo'])}`;
-}
-
-function contactoBody(/** @type {import('../portfolio.types.d.ts').Portfolio} */ p) {
-  return `      <div class="postbody">
-        <p class="lead">${esc(p.copy.contactBody)}</p>
-        <div class="posttools wide">
-          <a href="${esc(p.links.linkedin)}" target="_blank" rel="noopener noreferrer" class="pt">Escríbeme en LinkedIn</a>
-          <a href="${esc(p.links.github)}" target="_blank" rel="noopener noreferrer" class="pt">Mira mi GitHub</a>
-          <a href="#" class="pt" data-follow>&#43; Seguir</a>
-        </div>
-        <p class="loc">${esc(p.profile.location)}</p>
-      </div>
-${tagsRow(['contacto', 'arquitectura', 'liderazgo-técnico']).replace(/href="#" class="tag" data-tag/g, `href="${url('sobre')}" class="tag"`)}`;
-}
-
-/* ── Chrome (cabecera + navegación + post + sidebar + pie) ─────────────────────── */
-
-/** Arma la columna del post completa (cabecera + puntos + cuerpo). */
-function postColumn(/** @type {string} */ path, /** @type {string} */ head, /** @type {string} */ body) {
-  return `  <div class="col main">
-    <article class="post">
-${head}
-${postTools(path)}
-${body}
-    </article>
-  </div>`;
-}
-
-function chrome(/** @type {import('../portfolio.types.d.ts').Portfolio} */ p, /** @type {string} */ active, /** @type {string} */ mainCol) {
-  const menu = NAV.map(n =>
-    `      <a href="${url(n.path)}"${n.path === active ? ' class="on"' : ''}>${n.label}</a>`).join('\n');
-  return STYLE +
-`<div class="skin">
-
-  <div class="topbar">
-    <a class="logo" href="${url('')}">Taringa<span class="bang">!</span></a>
-    <form class="search" role="search" onsubmit="return false">
-      <input type="text" placeholder="Buscar en Taringa!" aria-label="Buscar en Taringa">
-      <button type="submit">Buscar</button>
-    </form>
-    <a class="newpost" href="${url('trabajo')}">+ Nuevo post</a>
-  </div>
-
-  <div class="navbar">
-${menu}
-    <span class="navextra"><a href="${url('trabajo')}">Posts</a> | <a href="${url('proyectos')}">Comunidades</a> | <a href="${url('sobre')}">Quiero</a> | <a href="${url('')}">Perfil</a></span>
-  </div>
-
-  <div class="page">
-${mainCol}
-${sidebar(p)}
-  </div>
-
-  <div class="foot">
-    <p class="net">Taringa<span class="bang">!</span> <span class="slogan">Inteligencia colectiva</span></p>
-    <p><b>Versión «sitio icónico: Taringa! (~2010)».</b> Taringa! nació en Argentina en junio de 2004
-    (Fernando Sanz) y a fines de 2006 la compraron los hermanos Hernán y Matías Botbol con Alberto
-    Nakayama por unos USD&nbsp;5.000. Su máximo esplendor fue hacia <b>2007&ndash;2013</b>: un portal de
-    <b>posts</b> hechos por los propios usuarios, donde los <b>puntos</b> diarios decidían qué subía a la
-    portada; hacia 2010 superaba los 4,5&nbsp;millones de miembros y fue <b>gigante en Argentina y
-    Latinoamérica</b>. Aquí el contenido es el portafolio de ${esc(p.profile.name)}, publicado como un post.
-    Fuente: «Taringa!» (Wikipedia).</p>
-    <p>Todas las versiones: <a href="/versions/">/versions/</a> &middot; Sitio actual:
-    <a href="/">ivansantander.com</a> &middot; <a href="${esc(p.links.linkedin)}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-    &middot; <a href="${esc(p.links.github)}" target="_blank" rel="noopener noreferrer">GitHub</a></p>
-  </div>
-
-</div>
-${SCRIPT}`;
-}
-
-/** @type {import('../portfolio.types.d.ts').VersionRenderer} */
 export default {
   slug: 'taringa-2010',
-  title: 'Taringa! 2010 — Iván Santander',
-  pages(p) {
-    const name = esc(p.profile.name);
-    const page = (/** @type {string} */ path, /** @type {string} */ title, /** @type {string} */ body) =>
-      postColumn(path, postHead(p, title, POST_COMMUNITY[path] ?? 'Info'), body);
+  title: 'Taringa! (~2010) — Iván Santander',
+  pages(/** @type {P} */ p) {
+    const ps = posts(p), n = p.profile.name;
+    const list = (/** @type {string} */ t) => `<h1 data-h>${t}</h1><section class="bx"><h2><span data-lt>Últimos posts</span><span class="tb"><button type="button" data-or="n" aria-pressed="true">Recientes</button><button type="button" data-or="p" aria-pressed="false">Más puntos</button><button type="button" data-or="r" aria-pressed="false">Sorpréndeme</button></span></h2><ul class="ps" data-l></ul></section>`;
+    const listJs = (/** @type {string} */ f) => `<script>(function(){var Q=new URLSearchParams(location.search),q=Q.get('q')||'',c=Q.get('c')||'',f=${JSON.stringify(f)},l=K.$('[data-l]'),or='n';if(q)K.$('[data-lt]').textContent='Resultados para «'+q+'»';else if(c)K.$('[data-lt]').textContent='Categoría: '+c;function dr(){var a=T.all().filter(function(p){return (!f||p.id.indexOf(f)===0)&&(!c||p.cat===c)&&(!q||K.norm(p.t+' '+p.cat+' '+p.tags.join(' ')+' '+p.h.replace(/<[^>]+>/g,' ')).indexOf(K.norm(q))>=0)}).map(function(p,i){return [or==='n'?i:or==='p'?-T.pts(p):Math.random(),p]}).sort(function(x,y){return x[0]-y[0]});l.textContent='';a.forEach(function(x){l.appendChild(T.row(x[1]))});if(!a.length)l.appendChild(K.el('li','','No hay posts. Aprovecha y crea el primero.'))}K.on('or',function(b,o){or=o;K.$$('[data-or]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});dr()});dr()})();</script>`;
+    const post = `<article class="bx"><h2><span data-pc></span><span data-pn>Post</span></h2><div class="po"><h1 data-t>Post</h1><p><small>Creado por <a href="${url('sobre')}" data-au>${esc(n)}</a></small></p><div data-b></div><p class="tg" data-tg></p><div class="pt"><b>Dar puntos:</b><span data-gv></span></div><p><button type="button" data-fav>Agregar a favoritos</button> <button type="button" data-cp>Compartir</button> <button type="button" data-nx>Post siguiente</button> <button type="button" data-den>Denunciar</button></p></div></article><section class="bx"><h2>Comentarios</h2><div><ul class="cm" data-c></ul><form data-cf><textarea name="t" rows="3" maxlength="400" aria-label="Comentario" placeholder="Agradece, no seas lurker"></textarea><p><button>Comentar</button> <button type="button" data-q>+10 y a favoritos</button></p></form></div></section>`;
+    const postJs = `<script>(function(){var id=new URLSearchParams(location.search).get('p')||'presentacion',A=T.all(),p=A.filter(function(x){return x.id===id})[0]||A[0],ix=A.indexOf(p);document.title='Taringa! - '+p.t;
+K.$('[data-pc]').textContent=p.cat;K.$('[data-t]').textContent=p.t;if(p.mine){K.$('[data-au]').textContent='ti';var bx=K.$('[data-b]');bx.appendChild(BB(p.src))}else K.$('[data-b]').innerHTML=p.h;
+p.tags.forEach(function(t){var a=K.el('a','',t);a.href='${BASE}?q='+encodeURIComponent(t);K.$('[data-tg]').appendChild(a)});
+function pts(){K.$('[data-pn]').textContent=T.pts(p)+' puntos';var g=K.$('[data-gv]'),y=T.u.given[p.id];g.textContent='';if(y){g.textContent='Ya le diste '+y+'. ';var b=K.el('button','','Quitar');b.type='button';b.dataset.un='1';g.appendChild(b);return}for(var i=1;i<=10;i++){var k=K.el('button','',i);k.type='button';k.dataset.gp=i;k.disabled=i>T.u.left;g.appendChild(k);g.appendChild(document.createTextNode(' '))}if(!T.u.left)g.appendChild(document.createTextNode('Se te acabaron los puntos de hoy.'))}pts();
+K.on('gp',function(b,v){T.u.given[p.id]=+v;T.u.left-=+v;T.save();T.xp(+v);pts();TOP('p');K.toast('Diste '+v+' puntos')});K.on('un',function(){var v=T.u.given[p.id];delete T.u.given[p.id];T.u.left+=v;T.save();T.xp(-v);pts();TOP('p')});
+function fv(){var y=T.u.fav.indexOf(p.id)>=0;K.$('[data-fav]').textContent=y?'En favoritos (quitar)':'Agregar a favoritos'}fv();K.on('fav',function(){var i=T.u.fav.indexOf(p.id);i<0?T.u.fav.push(p.id):T.u.fav.splice(i,1);T.save();fv()});
+K.on('cp',function(){if(navigator.clipboard)navigator.clipboard.writeText(location.href);K.toast('Enlace copiado')});K.on('nx',function(){location.href=T.go(A[(ix+1)%A.length])});
+K.on('den',function(b){b.textContent='Denuncia enviada';K.toast('Un moderador la revisará cuando termine su asado')});
+var N=['ElPibe_del_Cyber','Sra_Marta55','xXLinuxeroXx','PelaoDeEnvigado','LaTurca'],F=['Primero!','Buen post, +10','Es repost, pero te lo perdono','Lo leí todo, crack. Van puntos','Gracias, me sirvió para la tarea','¿Anda en Windows XP?','Se cayó el link. Ah no, era mi internet','Reco y a favoritos'],seed=p.id.length+ix,base=[0,1,2].map(function(i){return [N[(seed+i)%N.length],F[(seed*3+i*2)%F.length]]}),m=K.mem('c-'+p.id,[]),l=K.$('[data-c]');
+function li(n,t,i){var e=K.el('li'),a=K.el('span','av',n[0].toUpperCase());a.style.background=T.col(n);var d=K.el('div');d.appendChild(K.el('b','',n));d.appendChild(K.el('p','',t));var b=K.el('button','',i==null?'Citar':'Borrar');b.type='button';if(i==null)b.dataset.ci=n+': '+t;else b.dataset.bo=i;d.appendChild(b);e.appendChild(a);e.appendChild(d);return e}
+function dc(){l.textContent='';base.forEach(function(x){l.appendChild(li(x[0],x[1]))});m.forEach(function(x,i){l.appendChild(li(x[0],x[1],i))})}dc();
+function add(t){m.push(['Tú',t]);K.mem('c-'+p.id,0,m);dc();T.xp(2);setTimeout(function(){m.push([N[Math.floor(Math.random()*N.length)],/\\?/.test(t)?'Usa el buscador, novato. Igual te ayudo: mira el perfil.':/gracias/i.test(t)?'De nada, para eso estamos':/primero/i.test(t)?'Llegaste tarde, ya había un primero':'@Tú coincido, van mis 10']);K.mem('c-'+p.id,0,m);dc()},1400)}
+K.on('ci',function(b,v){var t=K.$('[data-cf] textarea');t.value='«'+v+'»\\n'+t.value;t.focus()});K.on('bo',function(b,i){m.splice(+i,1);K.mem('c-'+p.id,0,m);dc()});K.on('q',function(){add('+10 y a favoritos');if(T.u.fav.indexOf(p.id)<0){T.u.fav.push(p.id);T.save();fv()}});
+K.$('[data-cf]').addEventListener('submit',function(e){e.preventDefault();var v=this.t.value.trim();if(!v){K.toast('Los comentarios vacíos no dan experiencia');this.t.focus();return}this.t.value='';add(v)})})();</script>`;
+    /* BBCode → nodos DOM. Nunca pasa por innerHTML: el texto del visitante es texto. */
+    const BB = `<script>function BB(s){var root=document.createElement('div'),st=[root],re=/\\[(\\/?)(b|i|u|big|color|quote)(?:=(#[0-9a-f]{3,6}|[a-z]{3,12}))?\\]|(\\n)/gi,i=0,m;function tx(t){if(t)st[st.length-1].appendChild(document.createTextNode(t))}while((m=re.exec(s))){tx(s.slice(i,m.index));i=re.lastIndex;if(m[4]){st[st.length-1].appendChild(document.createElement('br'));continue}var k=m[2].toLowerCase();if(m[1]){for(var j=st.length-1;j>0;j--)if(st[j]._k===k){st.length=j;break}}else{var e=document.createElement({b:'b',i:'i',u:'u',big:'p',color:'span',quote:'blockquote'}[k]);e._k=k;if(k==='big')e.className='big';if(k==='color'&&m[3])e.style.color=m[3];st[st.length-1].appendChild(e);st.push(e)}}tx(s.slice(i));return root}</script>`;
+    const crear = `<h1>Crear post</h1><section class="bx"><h2>Nuevo post</h2><div><form class="f" data-np><label for="nt">Título</label><input type="text" id="nt" name="t" maxlength="90"><label for="nb">Contenido</label><div class="bb">${[['b', 'Negrita'], ['i', 'Cursiva'], ['u', 'Subrayado'], ['big', 'Título'], ['color=red', 'Rojo'], ['quote', 'Cita']].map(([k, l]) => `<button type="button" data-bb="${k}">${l}</button>`).join('')}</div><textarea id="nb" name="b" rows="8" maxlength="4000" placeholder="[b]Hola taringueros[/b], les traigo un aporte..."></textarea><label for="nc">Categoría</label><select id="nc" name="c">${[...new Set(ps.map(x => x.cat))].sort().map(c => `<option>${esc(c)}</option>`).join('')}</select><label for="ng">Etiquetas, separadas por comas</label><input type="text" id="ng" name="g" maxlength="80"><p><button>Publicar</button> <button type="button" data-ej>Usar un ejemplo</button></p></form></div></section><section class="bx"><h2>Vista previa</h2><div class="po" data-pv>Escribe y se ve aquí.</div></section><section class="bx"><h2>Tus posts</h2><ul class="ps" data-mi></ul></section>`;
+    const crearJs = `<script>(function(){var f=K.$('[data-np]'),b=f.b,pv=K.$('[data-pv]');function pr(){pv.textContent='';var h=K.el('h1','',f.t.value||'Sin título');pv.appendChild(h);pv.appendChild(BB(b.value||'...'))}['t','b'].forEach(function(k){f[k].addEventListener('input',pr)});f.c.addEventListener('change',function(){K.toast('Irá en '+f.c.value)});f.g.addEventListener('input',function(){var n=f.g.value.split(',').filter(function(x){return x.trim()}).length;f.g.title=n+' etiqueta(s)'});
+K.on('bb',function(x,k){var a=b.selectionStart,z=b.selectionEnd,c=k.split('=')[0];b.value=b.value.slice(0,a)+'['+k+']'+b.value.slice(a,z)+'[/'+c+']'+b.value.slice(z);b.focus();b.selectionStart=a+k.length+2;b.selectionEnd=z+k.length+2;pr()});K.on('ej',function(){f.t.value='Cómo ganar puntos en Taringa! [100% real]';b.value='[big]Paso 1[/big]\\nHaz un buen post.\\n\\n[big]Paso 2[/big]\\nNo pidas puntos. [color=red]Está prohibido.[/color]\\n\\n[quote]El que pide puntos no los merece[/quote]';f.g.value='puntos, tutorial, real';pr()});
+function mi(){var l=K.$('[data-mi]');l.textContent='';T.mine().forEach(function(p){var r=T.row(p),x=K.el('button','','Borrar');x.type='button';x.dataset.dl=p.id;r.appendChild(x);l.appendChild(r)});if(!l.firstChild)l.appendChild(K.el('li','','Todavía no has publicado nada.'))}mi();K.on('dl',function(x,id){K.mem('mios',0,T.mine().filter(function(p){return p.id!==id}));mi()});
+f.addEventListener('submit',function(e){e.preventDefault();var t=f.t.value.trim(),s=b.value.trim();if(t.length<4||s.length<10){K.toast('Un moderador lo borraría: ponle título y algo de contenido');(t.length<4?f.t:b).focus();return}if(/puntos/i.test(t)&&/dame|den|regal/i.test(t)){K.toast('Post eliminado. Motivo: pedir puntos.');return}var m=T.mine();m.unshift({id:'mio-'+Date.now(),cat:f.c.value,t:t,h:'',src:s,mine:true,tags:f.g.value.split(',').map(function(x){return x.trim()}).filter(Boolean).slice(0,6),pts:1,n:Date.now()});K.mem('mios',0,m.slice(0,15));T.xp(10);mi();TOP('n');f.reset();pr();K.toast('¡Publicado! +10 de experiencia')})})();</script>`;
+    const perfil = `<h1>${esc(n)}</h1><section class="bx"><h2>Información</h2><div class="po"><p>${esc(p.profile.roleFull)}</p><p>${esc(p.profile.lead)}</p><ul>${p.facts.map(f => `<li><b>${esc(f.k)}:</b> ${esc(f.v)}</li>`).join('')}</ul></div></section><section class="bx"><h2><span>Sus posts</span><span class="tb"><button type="button" data-pf="i" aria-pressed="true">De Iván</button><button type="button" data-pf="f" aria-pressed="false">Tus favoritos</button></span></h2><ul class="ps" data-l></ul></section>`;
+    const perfilJs = `<script>(function(){function dr(m){var l=K.$('[data-l]');l.textContent='';(m==='i'?T.P.filter(function(p){return /^(pres|tray|como|stack|fuera|cont)/.test(p.id)}):T.all().filter(function(p){return T.u.fav.indexOf(p.id)>=0})).forEach(function(p){l.appendChild(T.row(p))});if(!l.firstChild)l.appendChild(K.el('li','','Aún no tienes favoritos. Entra a un post y agrégalo.'));K.$$('[data-pf]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.pf===m)})}K.on('pf',function(b,m){dr(m)});dr('i')})();</script>`;
+    const con = `<h1>${esc(p.copy.contactHeading)}</h1><section class="bx"><h2>Mensaje privado</h2><div class="po"><p>${esc(p.copy.contactBody)}</p><p><a class="dl" href="${esc(p.links.linkedin)}" target="_blank" rel="noopener noreferrer">Escribir en LinkedIn</a> <a class="dl" href="${esc(p.links.github)}" target="_blank" rel="noopener noreferrer">Ver GitHub</a></p><p>${esc(p.profile.location)}</p></div></section>${list('').replace('<h1 data-h></h1>', '')}`;
     return [
-      { path: '', title: `${name} — Taringa! (2010)`,
-        body: chrome(p, '', page('', `&iexcl;Hola! Soy ${name}, ${esc(p.profile.roleShort)}`, homeBody(p))) },
-      { path: 'trabajo', title: `Trabajo — ${name} (Taringa! 2010)`,
-        body: chrome(p, 'trabajo', page('trabajo', esc(p.copy.casesTitle), trabajoBody(p))) },
-      { path: 'sobre', title: `Sobre mí — ${name} (Taringa! 2010)`,
-        body: chrome(p, 'sobre', page('sobre', `${esc(p.copy.aboutTitle)}: ${esc(p.copy.aboutHeading)}`, sobreBody(p))) },
-      { path: 'proyectos', title: `Proyectos — ${name} (Taringa! 2010)`,
-        body: chrome(p, 'proyectos', page('proyectos', esc(p.copy.projectsTitle), proyectosBody(p))) },
-      { path: 'contacto', title: `Contacto — ${name} (Taringa! 2010)`,
-        body: chrome(p, 'contacto', page('contacto', `${esc(p.copy.contactTitle)} — ${esc(p.copy.contactHeading)}`, contactoBody(p))) },
+      { path: '', title: `Taringa! - ${n}`, body: page(ps, '', list('Posts')) + listJs('') },
+      { path: 'trabajo', title: 'Taringa! - Trabajo', body: page(ps, 'trabajo', list(esc(p.copy.casesTitle))) + listJs('caso-') },
+      { path: 'proyectos', title: 'Taringa! - Aportes', body: page(ps, 'proyectos', list(esc(p.copy.projectsTitle))) + listJs('proy-') },
+      { path: 'sobre', title: `Taringa! - Perfil de ${n}`, body: page(ps, 'sobre', perfil) + perfilJs },
+      { path: 'contacto', title: 'Taringa! - Contacto', body: page(ps, 'contacto', con) + listJs('') },
+      { path: 'crear', title: 'Taringa! - Crear post', body: page(ps, 'crear', crear) + BB + crearJs },
+      { path: 'post', title: 'Taringa! - Post', body: page(ps, 'post', post) + BB + postJs },
     ];
   },
 };
-
-/* ── Estilo (igual en todas las páginas) ───────────────────────────────────────
-   Azul royal de Taringa sobre fondo gris claro, cajas blancas con cabecera azul,
-   enlaces azules, Arial/Tahoma. El post manda a la izquierda; sidebar a la derecha. */
-
-const STYLE = `<style>
-/* ── /versions/taringa-2010/ — el portafolio como un post de Taringa! (~2010) ───
-   GENERADA desde src/data/portfolio.mjs — no editar a mano. */
-:root{
-  /* Azul royal de Taringa! (logo «TARINGA!» blanco sobre rectángulo azul). Los
-     nombres --tg-green* son internos: aquí llevan la paleta AZUL de la marca. */
-  --tg-green:#2456b8; --tg-green-d:#16397d; --tg-green-dd:#0f2f6b; --tg-head:#3568d6;
-  --tg-link:#15659e; --tg-link-h:#0f4c78; --tg-text:#3a3a3a; --tg-muted:#888d96;
-  --tg-line:#d6ddea; --tg-soft:#f2f5fc; --tg-pale:#eef2fb; --tg-bg:#e4e8f0;
-  --tg-pts:#1f4fb0; --tg-orange:#e0792a;
-}
-*{box-sizing:border-box}
-body{margin:0;color:var(--tg-text);line-height:1.45;font-size:12px;
-  font-family:Arial,Tahoma,Verdana,Helvetica,sans-serif;background:var(--tg-bg)}
-a{color:var(--tg-link);text-decoration:none}
-a:hover{text-decoration:underline;color:var(--tg-link-h)}
-.skin{max-width:900px;margin:0 auto;background:#fff;border:1px solid #c7cdbd;
-  box-shadow:0 0 16px rgba(60,80,30,.22)}
-
-/* ── cabecera azul royal con el logotipo Taringa! ─────────────────────────────── */
-.topbar{background:linear-gradient(var(--tg-head),var(--tg-green));border-bottom:3px solid var(--tg-green-dd);
-  padding:9px 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.logo{font-family:"Trebuchet MS",Arial,sans-serif;font-weight:800;font-size:26px;color:#fff;
-  text-decoration:none;letter-spacing:-.5px;line-height:1;text-shadow:0 1px 0 rgba(0,0,0,.18)}
-.logo:hover{text-decoration:none}
-.logo .bang{color:#fff;margin-left:1px}
-.bang{color:var(--tg-green)}
-.search{margin-left:4px;display:flex;align-items:center;gap:0;flex:1 1 220px;max-width:360px}
-.search input{font:inherit;font-size:12px;border:1px solid var(--tg-green-dd);border-right:0;
-  padding:4px 8px;flex:1 1 auto;min-width:0;background:#fff;color:#444;border-radius:4px 0 0 4px}
-.search button{font:inherit;font-size:12px;font-weight:700;color:var(--tg-green-dd);background:#eef2fb;
-  border:1px solid var(--tg-green-dd);padding:4px 12px;cursor:pointer;border-radius:0 4px 4px 0}
-.search button:hover{background:#fff}
-.newpost{margin-left:auto;background:#fff;color:var(--tg-green-d);font-weight:700;
-  border:1px solid var(--tg-green-dd);padding:4px 12px;border-radius:4px}
-.newpost:hover{background:var(--tg-pale);text-decoration:none}
-
-/* ── barra de navegación (azul oscuro) ────────────────────────────────────────── */
-.navbar{background:var(--tg-green-d);border-bottom:1px solid var(--tg-green-dd);
-  padding:0 8px;display:flex;align-items:center;gap:0;flex-wrap:wrap}
-.navbar a{color:#dbe6fb;font-weight:700;padding:6px 13px;border-right:1px solid rgba(255,255,255,.18)}
-.navbar a:hover{background:rgba(255,255,255,.14);text-decoration:none;color:#fff}
-.navbar a.on{background:#fff;color:var(--tg-green-d)}
-.navextra{margin-left:auto;color:#cdddf7;font-size:10px;padding:6px 8px}
-.navextra a{color:#cdddf7;font-weight:700}
-.navextra a:hover{color:#fff;text-decoration:underline}
-
-/* ── cuerpo: post + sidebar ───────────────────────────────────────────────────── */
-.page{display:flex;gap:14px;padding:14px;align-items:flex-start;background:var(--tg-soft)}
-.col.main{flex:1 1 auto;min-width:0}
-.col.side{flex:0 0 232px;max-width:232px}
-
-/* ── el post ──────────────────────────────────────────────────────────────────── */
-.post{background:#fff;border:1px solid var(--tg-line);border-radius:7px;padding:14px 16px;overflow:hidden}
-.postcom{margin:0 0 6px;color:var(--tg-muted);font-size:11px}
-.posttitle{font-family:"Trebuchet MS",Arial,sans-serif;font-size:22px;line-height:1.2;color:#2f2f2f;
-  font-weight:800;margin:0 0 10px}
-.postby{display:flex;align-items:center;gap:9px;padding-bottom:11px;border-bottom:1px solid var(--tg-pale);margin-bottom:11px}
-.postbyinfo{min-width:0}
-.byline{margin:0;color:#555}
-.byline .user{font-weight:700;color:var(--tg-link)}
-.bymeta{margin:1px 0 0;color:var(--tg-muted);font-size:10px}
-.lvl{display:inline-block;background:var(--tg-green);color:#fff;font-weight:700;font-size:9px;
-  border-radius:9px;padding:0 6px;vertical-align:middle}
-
-/* avatar cuadrado de color */
-.tgav{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;flex:0 0 38px;
-  font-size:14px;font-weight:800;color:#fff;border:2px solid #fff;outline:1px solid var(--tg-line);
-  border-radius:5px;font-family:"Trebuchet MS",Arial,sans-serif}
-.tgav.sm{width:34px;height:34px;flex-basis:34px;font-size:13px}
-.tgav.big{width:66px;height:66px;flex-basis:66px;font-size:24px;margin:0 auto 7px}
-
-/* ── barra de acciones del post (PUNTOS, el alma de Taringa) ───────────────────── */
-.posttools{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:0 0 13px}
-.pt{display:inline-flex;align-items:center;gap:5px;background:var(--tg-soft);border:1px solid var(--tg-line);
-  color:var(--tg-link);font-weight:700;font-size:11px;padding:6px 11px;border-radius:5px;cursor:pointer;
-  font-family:inherit;line-height:1}
-.pt:hover{background:var(--tg-pale);text-decoration:none}
-.pt.pts{background:linear-gradient(#3568d6,var(--tg-green-d));color:#fff;border-color:var(--tg-green-dd)}
-.pt.pts:hover{background:linear-gradient(#3568d6,var(--tg-green))}
-.pt.pts .arrow{font-size:9px}
-.pt.pts .ptnum{background:rgba(255,255,255,.28);border-radius:9px;padding:0 7px;font-size:11px}
-.pt.pts.given{background:#eef2fb;color:var(--tg-green-d);border-color:var(--tg-line);cursor:default}
-.pt.pts.given .ptnum{background:var(--tg-green);color:#fff}
-.pt.on{background:var(--tg-green);color:#fff;border-color:var(--tg-green-dd)}
-.posttools.wide .pt{padding:9px 13px}
-
-/* ── cuerpo del post ──────────────────────────────────────────────────────────── */
-.postbody p{margin:0 0 9px}
-.postbody .lead{color:#56565e}
-.psub{font-family:"Trebuchet MS",Arial,sans-serif;font-size:14px;color:var(--tg-green-d);font-weight:800;
-  margin:16px 0 7px;padding-bottom:3px;border-bottom:1px solid var(--tg-pale)}
-
-/* tabla de intereses (etiqueta | valor) */
-.itable{width:100%;border-collapse:collapse}
-.itable th{color:var(--tg-green-d);text-align:left;vertical-align:top;font-weight:700;
-  width:28%;padding:4px 10px 4px 0}
-.itable td{vertical-align:top;padding:4px 0;border-bottom:1px solid var(--tg-pale);color:#4a4a4a}
-
-/* listas */
-ul.plain{list-style:none;padding:0;margin:0}
-ul.plain li{padding:6px 0;border-bottom:1px solid var(--tg-pale)}
-ul.plain li:last-child{border-bottom:0}
-ul.plain li b{color:var(--tg-green-d)}
-ul.plain .r{font-weight:700;color:#333}
-ul.plain .t{color:var(--tg-muted)}
-.stackrow{margin:0 0 8px}
-.stackrow b{color:var(--tg-green-d)}
-.loc{color:var(--tg-muted);margin-top:10px}
-
-/* casos de trabajo (post con imágenes) */
-.wcase{display:flex;gap:13px;padding:11px 0;border-top:1px solid var(--tg-pale)}
-.wcase:first-of-type{border-top:0}
-.shotcell{flex:0 0 170px;text-align:center}
-.shot{width:160px;height:118px;object-fit:cover;object-position:top center;border:1px solid #fff;
-  outline:1px solid var(--tg-line);border-radius:4px}
-.phones{display:inline-flex;gap:3px;justify-content:center;flex-wrap:wrap}
-.shot.phone{width:44px;height:92px;border-width:1px}
-.wbody{flex:1 1 auto;min-width:0}
-.cname{font-size:14px;font-weight:700;color:var(--tg-green-d);margin:0 0 1px}
-.cmeta{color:var(--tg-muted);font-size:10px;text-transform:uppercase;letter-spacing:.04em;margin:0 0 6px}
-
-/* ── etiquetas / tags ─────────────────────────────────────────────────────────── */
-.tags{margin:13px 0 0;padding-top:11px;border-top:1px solid var(--tg-pale);line-height:2}
-.tags.inline{margin:6px 0 0;padding-top:0;border-top:0}
-.tagslabel{color:var(--tg-muted);font-size:10px;text-transform:uppercase;letter-spacing:.05em;margin-right:4px}
-.tag{display:inline-block;font-size:10px;font-weight:700;color:var(--tg-green-d);background:var(--tg-pale);
-  border:1px solid #cdddf7;padding:1px 8px;margin:1px;border-radius:9px}
-.tag:hover{background:var(--tg-green);color:#fff;text-decoration:none}
-
-/* ── comentarios / shouts ─────────────────────────────────────────────────────── */
-.comments{margin-top:14px;padding-top:12px;border-top:2px solid var(--tg-pale)}
-.commentstitle{font-family:"Trebuchet MS",Arial,sans-serif;font-size:15px;color:#2f2f2f;font-weight:800;margin:0 0 3px}
-.hint{color:var(--tg-muted);font-size:10px;margin:0 0 11px}
-.commentlist{list-style:none;margin:0;padding:0}
-.tgcomment{display:flex;gap:11px;padding:11px 0;border-top:1px solid var(--tg-pale)}
-.tgcomment:first-child{border-top:0}
-.cbody{flex:1 1 auto;min-width:0}
-.chead{margin:0 0 3px}
-.chead .user{font-weight:700;color:var(--tg-link)}
-.cmeta{color:var(--tg-muted);font-size:10px;margin-left:6px}
-.cpts{display:inline-block;margin-left:7px;background:var(--tg-pale);color:var(--tg-pts);font-weight:700;
-  font-size:10px;border:1px solid #cdddf7;border-radius:9px;padding:0 7px}
-.ctext{margin:0 0 4px;color:#4a4a4a}
-.cactions{margin:0;font-size:10px;color:var(--tg-muted)}
-.cactions a{color:var(--tg-link);font-weight:700}
-
-/* ── sidebar del portal ───────────────────────────────────────────────────────── */
-.mod{border:1px solid var(--tg-line);background:#fff;border-radius:7px;overflow:hidden;margin-bottom:12px}
-.modhead{background:linear-gradient(var(--tg-head),var(--tg-green));color:#fff;font-weight:700;font-size:11px;
-  padding:6px 11px;font-family:"Trebuchet MS",Arial,sans-serif;text-shadow:0 1px 0 rgba(0,0,0,.12)}
-.modbody{padding:9px 11px}
-
-/* tarjeta de usuario */
-.usercard{text-align:center;padding-bottom:3px}
-.username{margin:0 0 1px}
-.username .user{font-family:"Trebuchet MS",Arial,sans-serif;font-size:15px;font-weight:800;color:var(--tg-green-d)}
-.userrole{margin:0 0 5px;color:var(--tg-muted);font-size:10px}
-.userbadge{margin:0 0 9px;color:#56565e;font-weight:700;font-size:11px}
-.userstats{list-style:none;display:flex;justify-content:space-between;margin:0 0 10px;padding:9px 0;
-  border-top:1px solid var(--tg-pale);border-bottom:1px solid var(--tg-pale)}
-.userstats li{flex:1 1 0;text-align:center}
-.userstats b{display:block;color:var(--tg-green-d);font-size:14px;font-family:"Trebuchet MS",Arial,sans-serif}
-.userstats span{color:var(--tg-muted);font-size:9px;text-transform:uppercase;letter-spacing:.04em}
-.followbtn{display:block;background:linear-gradient(#3568d6,var(--tg-green-d));color:#fff;font-weight:700;
-  border:1px solid var(--tg-green-dd);padding:6px;border-radius:5px;text-align:center}
-.followbtn:hover{background:linear-gradient(#3568d6,var(--tg-green));text-decoration:none}
-.followbtn.on{background:#eef2fb;color:var(--tg-green-d)}
-.userlinks{list-style:none;margin:9px 0 0;padding:9px 0 0;border-top:1px solid var(--tg-pale)}
-.userlinks li{padding:4px 0}
-
-/* posts relacionados + top posts */
-.rellist{list-style:none;margin:0;padding:0}
-.rellist li{padding:5px 0 5px 13px;position:relative;border-bottom:1px solid var(--tg-pale)}
-.rellist li:last-child{border-bottom:0}
-.rellist li::before{content:"\\00BB";color:var(--tg-green);position:absolute;left:0;font-weight:700}
-.toplist{list-style:none;margin:0;padding:0}
-.toppost{display:flex;align-items:center;gap:7px;padding:6px 0;border-bottom:1px solid var(--tg-pale)}
-.toppost:last-child{border-bottom:0}
-.rank{flex:0 0 18px;width:18px;height:18px;display:flex;align-items:center;justify-content:center;
-  background:var(--tg-green);color:#fff;font-weight:800;font-size:10px;border-radius:4px}
-.tplink{flex:1 1 auto;min-width:0;font-weight:700}
-.tppts{color:var(--tg-pts);font-weight:700;font-size:10px;white-space:nowrap}
-.sidenote{color:var(--tg-muted);font-size:10px;line-height:1.5;margin:4px 2px 0}
-
-/* ── pie ──────────────────────────────────────────────────────────────────────── */
-.foot{background:var(--tg-pale);border-top:1px solid var(--tg-line);padding:13px 15px;color:#66666f;
-  font-size:10px;line-height:1.6}
-.foot .net{font-family:"Trebuchet MS",Arial,sans-serif;font-weight:800;color:var(--tg-green-d);
-  margin:0 0 8px;font-size:15px;letter-spacing:-.3px}
-.foot .net .bang{color:var(--tg-green)}
-.foot .net .slogan{font-weight:400;font-style:italic;font-size:10px;color:var(--tg-muted);margin-left:6px}
-.foot b{color:#4e4e58}
-.foot a{text-decoration:underline}
-
-@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
-@media (max-width:680px){
-  .page{flex-direction:column}
-  .col.side{flex:none;max-width:none;width:100%;order:2}
-  .col.main{order:1}
-  .wcase{flex-direction:column}
-  .shotcell{flex:none;text-align:left}
-  .search{margin-left:0;flex-basis:100%;max-width:none;order:3}
-  .newpost{margin-left:auto}
-  .navextra{margin-left:0;width:100%}
-}
-.tag.on{font-weight:700;text-decoration:underline}
-</style>
-
-`;
-
-const SCRIPT = `<script>
-(function(){
-  // «Dar puntos»: el gesto central de Taringa. Suma uno (una vez por visitante,
-  // recordado en localStorage) e inhabilita el botón, como cuando ya diste puntos.
-  document.querySelectorAll('[data-points]').forEach(function(btn){
-    var key=btn.getAttribute('data-key')||'taringa-pts';
-    var base=parseInt(btn.getAttribute('data-base'),10)||0;
-    var numEl=btn.querySelector('.ptnum');
-    var given=false, n=base;
-    try{
-      given = window.localStorage.getItem(key)==='1';
-      if(given){ n=base+1; }
-    }catch(e){}
-    function paint(){
-      if(numEl) numEl.textContent=n.toLocaleString('es');
-      if(given){ btn.classList.add('given'); btn.setAttribute('aria-disabled','true');
-        btn.childNodes[0] && (btn.innerHTML='<span class="arrow">\\u2714</span> Puntos dados <b class="ptnum">'+n.toLocaleString('es')+'</b>'); }
-    }
-    paint();
-    btn.addEventListener('click',function(){
-      if(given) return;
-      given=true; n=base+1;
-      try{ window.localStorage.setItem(key,'1'); }catch(e){}
-      paint();
-    });
-  });
-
-  // «A favoritos»: marca/desmarca (gesto funcional sin navegar).
-  document.querySelectorAll('[data-fav]').forEach(function(a){
-    a.addEventListener('click',function(ev){
-      ev.preventDefault();
-      var on=a.classList.toggle('on');
-      a.innerHTML = on ? '\\u2605 En favoritos' : '\\u2606 A favoritos';
-    });
-  });
-
-  // «Seguir»: sigue/deja de seguir.
-  document.querySelectorAll('[data-follow]').forEach(function(a){
-    a.addEventListener('click',function(ev){
-      ev.preventDefault();
-      var on=a.classList.toggle('on');
-      a.innerHTML = on ? '\\u2714 Siguiendo' : '\\u002B Seguir';
-    });
-  });
-
-  // «Compartir» y acciones de comentario: gesto breve sin navegar.
-  document.querySelectorAll('[data-share]').forEach(function(a){
-    a.addEventListener('click',function(ev){ ev.preventDefault();
-      a.innerHTML='\\u2714 \\u00A1Compartido!'; });
-  });
-  document.querySelectorAll('[data-cpoint]').forEach(function(a){
-    a.addEventListener('click',function(ev){ ev.preventDefault();
-      if(a.dataset.done) return; a.dataset.done='1'; a.textContent='+1 \\u2714'; });
-  });
-  document.querySelectorAll('[data-reply]').forEach(function(a){
-    a.addEventListener('click',function(ev){ ev.preventDefault();
-      if(a.dataset.done) return; a.dataset.done='1'; a.textContent='Respondido \\u2714'; });
-  });
-
-  // Etiquetas: buscan esa palabra en la página, como en el sitio original.
-  document.querySelectorAll('[data-tag]').forEach(function(a){
-    a.addEventListener('click',function(ev){ ev.preventDefault();
-      var s=document.querySelector('.search input'); if(!s) return;
-      document.querySelectorAll('[data-tag]').forEach(function(x){ x.classList.toggle('on',x===a); });
-      s.value=a.textContent.trim(); s.dispatchEvent(new Event('input',{bubbles:true}));
-      s.scrollIntoView({block:'center'}); s.focus({preventScroll:true}); });
-  });
-
-  // Buscador de la cabecera: filtra EN VIVO el contenido del post en todas las
-  // páginas — comentarios (trayectoria), casos de trabajo, filas de listas, la
-  // tabla de intereses y el ranking de Top posts.
-  var search=document.querySelector('.search input');
-  if(search){
-    var sels=['.tgcomment','.wcase','.postbody ul.plain > li','.itable tr','.toppost'];
-    var items=[];
-    sels.forEach(function(sel){ items=items.concat([].slice.call(document.querySelectorAll(sel))); });
-    var hint=document.getElementById('chint');
-    var hintDefault=hint?hint.textContent:'';
-    function norm(s){ return (s||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,''); }
-    function run(){
-      var raw=search.value.trim(), q=norm(raw), shown=0;
-      items.forEach(function(el){
-        var ok=!q || norm(el.textContent).indexOf(q)>=0;
-        el.style.display=ok?'':'none'; if(ok) shown++;
-      });
-      if(hint) hint.textContent = q
-        ? (shown+' resultado'+(shown===1?'':'s')+' para \\u00ab'+raw+'\\u00bb.')
-        : hintDefault;
-    }
-    search.addEventListener('input',run);
-    var sf=search.closest('form');
-    if(sf) sf.addEventListener('submit',function(ev){ ev.preventDefault(); run(); });
-  }
-})();
-</script>`;
