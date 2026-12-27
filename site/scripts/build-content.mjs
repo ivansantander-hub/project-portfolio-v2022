@@ -820,7 +820,7 @@ for (const r of versionRenderers) {
     }
     mkdirSync(dirname(outPath), { recursive: true });
     const fm = ['---', 'layout: Blank', `title: ${pg.title}`, '---', ''].join('\n');
-    writeFileSync(outPath, fm + seal(r.slug, landmarks(pg.body, pg.title)) + FULLSCREEN, 'utf8');
+    writeFileSync(outPath, fm + seal(r.slug, landmarks(pg.body, pg.title), r.lector) + FULLSCREEN, 'utf8');
     versionsWritten.push(rel);
   }
 }
@@ -843,7 +843,7 @@ for (const r of versionRenderers) {
   }
   landing = landing
     .replace('<!--VERSIONS_CATALOG-->', () => renderCatalog(versions))
-    .replace('<!--VERSIONS_FILTERS-->', renderFilters)
+    .replace('<!--VERSIONS_FILTERS-->', () => renderFilters(versions))
     .replace(/<!--VERSIONS_TOTAL-->/g, String(versions.length));
   writeFileSync(landingPath, landing + FULLSCREEN, 'utf8');
   /* Prototipo del juego propio. */

@@ -287,9 +287,9 @@ var first=key(location.hash);if(first)W.addEventListener('load',function(){setTi
 })`;
 
 /** Deja el HTML de una versión sin salidas y con el lector puesto. */
-export function seal(/** @type {string} */ slug, /** @type {string} */ body) {
+export function seal(/** @type {string} */ slug, /** @type {string} */ body, /** @type {{m:'in'|'over', s:string[], b?:string, keep?:string, css?:string}|undefined} */ vista = VIEWS[slug]) {
   const os = /window\.OS=/.test(body);
-  if (!os && !VIEWS[slug]) throw new Error(`Falta "${slug}" en VIEWS (src/data/versions/_lector.mjs): ¿dónde se abre un caso?`);
+  if (!os && !vista) throw new Error(`Falta "${slug}" en VIEWS (src/data/versions/_lector.mjs) o `lector` en su renderizador: ¿dónde se abre un caso?`);
   const html = body
     .replace(/(<a\b[^>]*?\bhref=")(https?:\/\/[^"]+)"/gi, (_, a, u) => `${a}${siteUrl(u.replace(/&amp;/g, '&'))}"`)
     .replace(/(\bhref=\\?["'])\/(\\?["'])/gi, '$1#todo$2')
@@ -297,7 +297,7 @@ export function seal(/** @type {string} */ slug, /** @type {string} */ body) {
     .replace(/<a\b([^>]*?\bhref="\/cv\/[^"]+")\s+target="_blank"/gi, '<a download$1')
     .replace(/(<a\b[^>]*?\bhref="#(?:caso-|todo|sitio=)[^>]*?)\s+target="?_\w+"?/gi, '$1')
     .replace(/(<a\b[^>]*?\bhref="#(?:caso-|todo|sitio=)[^>]*?)\s+rel="noopener noreferrer"/gi, '$1');
-  const v = VIEWS[slug];
+  const v = vista;
   const conf = os ? 'null' : JSON.stringify({ m: v.m, s: v.s, b: v.b, keep: v.keep });
   return `<style>${CSS}${v?.css || ''}</style><script>${CLIENT}(${conf});</script>${html}`;
 }

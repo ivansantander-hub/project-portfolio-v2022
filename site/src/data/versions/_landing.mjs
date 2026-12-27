@@ -23,6 +23,7 @@ const CATEGORIES = [
   { id: 'site', dir: '~/sitios-iconicos', aria: 'Versiones inspiradas en sitios web icónicos', noun: 'sitio', nounPlural: 'sitios' },
   { id: 'app', dir: '~/aplicaciones-iconicas', aria: 'Versiones inspiradas en programas icónicos', noun: 'programa', nounPlural: 'programas' },
   { id: 'device', dir: '~/aparatos', aria: 'Versiones inspiradas en teléfonos, consolas y terminales', noun: 'aparato', nounPlural: 'aparatos' },
+  { id: 'game', dir: '~/videojuegos', aria: 'El portafolio dentro de videojuegos icónicos', noun: 'juego', nounPlural: 'juegos' },
 ];
 
 /** Una fila: año + nombre + flecha. La miniatura solo se pide en la vista de galería. */
@@ -47,6 +48,7 @@ function group(
   const label = n === 1 ? cat.noun : cat.nounPlural;
   const range = yearRange(sorted.map(v => v.year));
   const count = `${n} ${label}${range ? ' \u00b7 ' + range : ''}`;
+  if (!n) return '';
   return `    <div class="grp">${cat.dir} <span class="c">\u2500\u2500 <span data-count data-noun="${cat.noun}" data-noun-plural="${cat.nounPlural}">${count}</span></span></div>
     <nav aria-label="${esc(cat.aria)}">
 ${sorted.map(row).join('\n')}
@@ -54,7 +56,7 @@ ${sorted.map(row).join('\n')}
 }
 
 /** Botones para saltar a una sección; «tiempo» mezcla todas en una sola línea. */
-export const renderFilters = () => `<div class="jump" role="group" aria-label="Secciones">${[['', 'todo'], ...CATEGORIES.map(c => [c.dir, c.dir.slice(2)]), ['tiempo', 'línea del tiempo']].map(([k, l], i) => `<button type="button" data-jump="${esc(k)}" aria-pressed="${!i}">${esc(l)}</button>`).join('')}<button type="button" id="azar">sorpréndeme</button></div>`;
+export const renderFilters = (/** @type {import('../portfolio.types.d.ts').VersionCatalogEntry[]} */ versions) => `<div class="jump" role="group" aria-label="Secciones">${[['', 'todo'], ...CATEGORIES.filter(c => versions.some(v => v.category === c.id)).map(c => [c.dir, c.dir.slice(2)]), ['tiempo', 'línea del tiempo']].map(([k, l], i) => `<button type="button" data-jump="${esc(k)}" aria-pressed="${!i}">${esc(l)}</button>`).join('')}<button type="button" id="azar">sorpréndeme</button></div>`;
 
 /**
  * El bloque completo del catálogo (los grupos de versiones + el grupo externo
@@ -69,5 +71,5 @@ export function renderCatalog(versions) {
       <a class="row" href="/juego/" data-shot="/img/versions/juego.jpg" data-hint="25 carros, 25 pistas, nitro, jefes y una historia. Todo dibujado con c\u00f3digo."><img class="th" src="/img/versions/juego.jpg" alt="" width="640" height="400" loading="lazy"><span class="yr">\u25b6</span><span class="nm">Carritos \u2014 una carrera dibujada a l\u00e1piz</span><span class="ar">\u2192</span></a>
       <a class="row" href="/taller/" data-shot="/img/versions/taller.jpg" data-hint="Acertijos en 3D: cada forma de dibujar el mundo cambia sus reglas. Prototipo de un cuarto."><img class="th" src="/img/versions/taller.jpg" alt="" width="640" height="400" loading="lazy"><span class="yr">\u25b6</span><span class="nm">El taller \u2014 acertijos en l\u00e1piz, p\u00edxel y plano (prototipo)</span><span class="ar">\u2192</span></a>
     </nav>`;
-  return blocks.concat(games).join('\n\n');
+  return blocks.filter(Boolean).concat(games).join('\n\n');
 }
