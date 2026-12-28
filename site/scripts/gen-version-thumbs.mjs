@@ -33,7 +33,7 @@ const server = createServer((req, res) => {
 }).listen(0);
 await new Promise(r => server.once('listening', r));
 
-const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, args: ['--enable-unsafe-swiftshader'] /* WebGL sin tarjeta gráfica */ });
 const queue = [...list];
 await Promise.all(Array.from({ length: 6 }, async () => {
   for (let v; (v = queue.shift());) {

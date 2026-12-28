@@ -136,6 +136,20 @@ import itunes2003 from './itunes-2003.mjs';
 import ares2004 from './ares-2004.mjs';
 import googleEarth2005 from './google-earth-2005.mjs';
 import skype2005 from './skype-2005.mjs';
+import pong1972 from './pong-1972.mjs';
+import spaceInvaders1978 from './space-invaders-1978.mjs';
+import asteroids1979 from './asteroids-1979.mjs';
+import pacMan1980 from './pac-man-1980.mjs';
+import tetris1984 from './tetris-1984.mjs';
+import mario1985 from './mario-1985.mjs';
+import zelda1986 from './zelda-1986.mjs';
+import monkeyIsland1990 from './monkey-island-1990.mjs';
+import streetFighter1991 from './street-fighter-1991.mjs';
+import doom1993 from './doom-1993.mjs';
+import pokemon1996 from './pokemon-1996.mjs';
+import gta1997 from './gta-1997.mjs';
+import losSims2000 from './los-sims-2000.mjs';
+import minecraft2011 from './minecraft-2011.mjs';
 
 /**
  * Crea una entrada de catálogo. `slug` se toma del renderizador para que nunca
@@ -285,6 +299,20 @@ export const versions = [
   entry(blackberry2006, 2006, 'device', 'BlackBerry', 'Rueda la bolita, manda un PING y apaga la luz roja.'),
   entry(wii2006, 2006, 'device', 'Wii', 'Tumba los bolos, arma un Mii y mete un disco en la ranura.'),
   entry(android2008, 2008, 'device', 'Android 1.0 · HTC Dream', 'Instala un proyecto, saca el teclado y escribe reboot.'),
+  entry(pong1972, 1972, 'game', 'Pong', 'Un peloteo que es una conversación: la respuesta viene escrita detrás de la pelota.'),
+  entry(spaceInvaders1978, 1978, 'game', 'Space Invaders', 'Los invasores son palabras de folleto. Bórralas sin tumbar lo que sí es cierto.'),
+  entry(asteroids1979, 1979, 'game', 'Asteroids', 'Parte los monolitos: sus piezas no se pierden, se conectan en un diagrama.'),
+  entry(pacMan1980, 1980, 'game', 'Pac-Man', 'Cada cuadra del laberinto es un caso, y se enciende si le das la vuelta completa.'),
+  entry(tetris1984, 1984, 'game', 'Tetris', 'En el terminal verde donde nació. Cada etapa es un sistema viejo por simplificar.'),
+  entry(mario1985, 1985, 'game', 'Super Mario Bros.', 'Cinco mundos, cinco trabajos: en cada uno el juego cambia según lo que se hacía allí.'),
+  entry(zelda1986, 1986, 'game', 'The Legend of Zelda', 'Las cuevas son casos, los calabozos son trabajos y al fondo espera un monolito.'),
+  entry(monkeyIsland1990, 1990, 'game', 'The Secret of Monkey Island', 'Nueve verbos, un duelo de «peros» y un puente que se cambia por partes.'),
+  entry(streetFighter1991, 1991, 'game', 'Street Fighter II', 'Los rivales son problemas de equipo y los golpes, formas de trabajar.'),
+  entry(doom1993, 1993, 'game', 'DOOM', 'Limpia producción sala por sala: cada pantalla que revive es un proyecto.'),
+  entry(pokemon1996, 1996, 'game', 'Pokémon Rojo y Azul', 'Cada proyecto es una criatura que ataca con los puntos de su propio caso.'),
+  entry(gta1997, 1997, 'game', 'GTA', 'Una ciudad inspirada en Medellín, sin armas, con un proyecto en cada techo.'),
+  entry(losSims2000, 2000, 'game', 'Los Sims', 'Un día de trabajo remoto: tinto, baño a tiempo y tres entregas.'),
+  entry(minecraft2011, 2011, 'game', 'Minecraft', 'Pica tecnologías y fabrica con ellas los proyectos reales.'),
 
 ];
 

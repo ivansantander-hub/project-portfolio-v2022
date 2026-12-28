@@ -138,7 +138,7 @@ const probe = async only => {
   return { bad, n: L.length, dialog: !!w.__dialog, out: [...new Set(w.__out)] };
 };
 
-const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, args: ['--enable-unsafe-swiftshader'] /* WebGL sin tarjeta gráfica */ });
 let fails = 0;
 const queue = [...slugs];
 await Promise.all(Array.from({ length: Math.min(Number(process.env.JOBS || 5), queue.length) }, async () => {
