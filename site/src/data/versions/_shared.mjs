@@ -21,3 +21,10 @@ export const siteUrl = (/** @type {string} */ url) => (url[0] === '#' ? url : `#
 
 /** La dirección tal cual, para las versiones que la escriben como texto. */
 export const plainUrl = (/** @type {string} */ href) => decodeURIComponent(href.replace('#sitio=', ''));
+
+/**
+ * Los proyectos dentro de un `<canvas>`: no se ven, pero un lector de pantalla y el teclado sí los encuentran.
+ * El lienzo que los lleva usa `role="group"`: con `role="img"` lo de adentro se ignora.
+ */
+export const canvasList = (/** @type {{projects: {slug: string, title: string}[]}} */ p) =>
+  `<ul>${p.projects.map(x => `<li><a href="#caso-${x.slug}">${esc(x.title)}</a></li>`).join('')}</ul>`;

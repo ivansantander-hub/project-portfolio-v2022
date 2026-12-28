@@ -495,3 +495,13 @@ vida los muestra como "Intereses" y sigue cabiendo en una página.
   Super 8, el tiempo solo corre en Cine; Talonaria, las puertas abren si la balanza cuadra; Modo 7, guardas, cargas y un eco repite
   lo que hiciste; Avatar Studio, se corta y se pega un pedazo del mundo.
 - Los cinco se terminan con un piloto automático a 60 y 120 pasos por segundo. Falta que una persona juegue del 2 al 5.
+
+## 2026-12-27 — Catorce videojuegos icónicos con el portafolio adentro
+
+- Categoría nueva `videojuegos` en `/versions/`: Pong, Space Invaders, Asteroids, Pac-Man, Tetris, Super Mario Bros., Zelda,
+  Monkey Island, Street Fighter II, DOOM, Pokémon, GTA, Los Sims y Minecraft. En cada uno la mecánica cuenta el portafolio.
+- Personajes, niveles y melodías son propios; del original solo se toma el género y el ambiente, con la nota «sin relación con la marca».
+- Todos tienen «Ver sin jugar». GTA va sin armas.
+- `check-version` y `thumbs` ahora prenden WebGL por software: sin eso, Minecraft se revisaba en la pantalla de «no tiene WebGL».
+- Los del segundo grupo (1990 a 2011) repiten la misma base (letra, sonido, mandos y reloj): un arreglo ahí se hace en los siete.
+- Los terminan los bots, que no dicen si divierten. Iván los juega y decide cuáles se quedan.

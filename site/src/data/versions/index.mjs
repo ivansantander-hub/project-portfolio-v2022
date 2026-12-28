@@ -143,6 +143,13 @@ import pacMan1980 from './pac-man-1980.mjs';
 import tetris1984 from './tetris-1984.mjs';
 import mario1985 from './mario-1985.mjs';
 import zelda1986 from './zelda-1986.mjs';
+import monkeyIsland1990 from './monkey-island-1990.mjs';
+import streetFighter1991 from './street-fighter-1991.mjs';
+import doom1993 from './doom-1993.mjs';
+import pokemon1996 from './pokemon-1996.mjs';
+import gta1997 from './gta-1997.mjs';
+import losSims2000 from './los-sims-2000.mjs';
+import minecraft2011 from './minecraft-2011.mjs';
 
 /**
  * Crea una entrada de catálogo. `slug` se toma del renderizador para que nunca
@@ -299,6 +306,13 @@ export const versions = [
   entry(tetris1984, 1984, 'game', 'Tetris', 'En el terminal verde donde nació. Cada etapa es un sistema viejo por simplificar.'),
   entry(mario1985, 1985, 'game', 'Super Mario Bros.', 'Cinco mundos, cinco trabajos: en cada uno el juego cambia según lo que se hacía allí.'),
   entry(zelda1986, 1986, 'game', 'The Legend of Zelda', 'Las cuevas son casos, los calabozos son trabajos y al fondo espera un monolito.'),
+  entry(monkeyIsland1990, 1990, 'game', 'The Secret of Monkey Island', 'Nueve verbos, un duelo de «peros» y un puente que se cambia por partes.'),
+  entry(streetFighter1991, 1991, 'game', 'Street Fighter II', 'Los rivales son problemas de equipo y los golpes, formas de trabajar.'),
+  entry(doom1993, 1993, 'game', 'DOOM', 'Limpia producción sala por sala: cada pantalla que revive es un proyecto.'),
+  entry(pokemon1996, 1996, 'game', 'Pokémon Rojo y Azul', 'Cada proyecto es una criatura que ataca con los puntos de su propio caso.'),
+  entry(gta1997, 1997, 'game', 'GTA', 'Una ciudad inspirada en Medellín, sin armas, con un proyecto en cada techo.'),
+  entry(losSims2000, 2000, 'game', 'Los Sims', 'Un día de trabajo remoto: tinto, baño a tiempo y tres entregas.'),
+  entry(minecraft2011, 2011, 'game', 'Minecraft', 'Pica tecnologías y fabrica con ellas los proyectos reales.'),
 
 ];
 
