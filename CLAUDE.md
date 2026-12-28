@@ -166,7 +166,8 @@ If a slug changes, add the old one to `public/serve.json` redirects.
 
 ### Design tokens & theming
 
-`public/css/quarks/tokens.css` (`@layer tokens`) defines the whole system: fluid type scale via
+Never use `@layer`, and keep `color-mix()` inside `@supports` with a plain fallback: older browsers (a Raspberry Pi) drop the whole block.
+`public/css/quarks/tokens.css` defines the whole system: fluid type scale via
 `clamp()`, spacing scale, named z-index layers, motion durations/easings. **The UI is
 intentionally monochrome** — color/accent comes from a live canvas shader
 (`public/js/shader.js`) reading the active palette, not from a flat CSS palette; layering a

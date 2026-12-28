@@ -505,3 +505,10 @@ vida los muestra como "Intereses" y sigue cabiendo en una página.
 - `check-version` y `thumbs` ahora prenden WebGL por software: sin eso, Minecraft se revisaba en la pantalla de «no tiene WebGL».
 - Los del segundo grupo (1990 a 2011) repiten la misma base (letra, sonido, mandos y reloj): un arreglo ahí se hace en los siete.
 - Los terminan los bots, que no dicen si divierten. Iván los juega y decide cuáles se quedan.
+
+## 2026-12-27 — La portada sin estilos en una Raspberry Pi
+
+- Iván abrió el sitio en el Chromium viejo de una Raspberry y salió sin estilos: todo el CSS estaba dentro de `@layer` y un
+  navegador anterior a 2022 bota el bloque entero. Se quitaron las capas (manda el orden del archivo) y `color-mix()` va en `@supports`.
+- De paso: Geist nunca cargaba, para nadie. `quarks/fonts.css` la buscaba en `/css/fonts/` y está en `/fonts/`.
+- `tests/navegadores-viejos.spec.js` simula ese navegador y revisa que la letra llegue.
